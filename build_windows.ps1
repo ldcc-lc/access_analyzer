@@ -35,7 +35,7 @@ $Arguments = @(
     "--workpath", (Join-Path $ProjectRoot "build\work"),
     "--distpath", (Join-Path $ProjectRoot "dist"),
     "--specpath", (Join-Path $ProjectRoot "build"),
-    "--add-data", "$(Join-Path $ProjectRoot 'documentos base\plantilla informe.xlsx');documentos base",
+    "--add-data", "$(Join-Path $ProjectRoot 'plantilla\plantilla informe.xlsx');plantilla",
     "--add-data", "$(Join-Path $ProjectRoot 'assets\logo_bdp.jpeg');assets",
     "--add-data", "$(Join-Path $ProjectRoot 'assets\icono.ico');assets",
     "interfaz.py"
