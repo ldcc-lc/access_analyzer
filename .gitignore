@@ -5,6 +5,9 @@ __pycache__/
 .pytest_cache/
 build/
 dist/
+# Utilidades de mantenimiento y pruebas locales; no son necesarias para ejecutar la app.
+/scripts/
+/tests/
 data/entrada/*
 !data/entrada/.gitkeep
 data/salida/*

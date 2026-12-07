@@ -22,7 +22,7 @@ from openpyxl.utils import get_column_letter
 
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_TEMPLATE = ROOT / "documentos base" / "plantilla informe.xlsx"
+DEFAULT_TEMPLATE = ROOT / "plantilla" / "plantilla informe.xlsx"
 DEFAULT_OUTPUT = ROOT / "data" / "salida" / "informe_accesos.xlsx"
 
 # Hoja de observaciones del análisis -> tipo de observación de la plantilla.
@@ -463,12 +463,22 @@ def _load_false_positives(path: str | Path | None) -> list[dict]:
     def index(*names):
         return next((columns[name] for name in names if name in columns), None)
 
-    positions = (
-        index("sistema"), index("tipo"), index("usuario", "usuario/login", "login"),
-        index("cargo/s", "cargos", "cargo"), index("valor esperado"),
-        index("valor encontrado"), index("descripcion", "descripción"),
+    positions = {
+        "system": index("sistema"),
+        "type": index("tipo"),
+        "user": index("usuario", "usuario/login", "login"),
+        "name": index("nombre", "nombre completo", "nombre de usuario",
+                      "nombre del usuario"),
+        "cargo": index("cargo/s", "cargos", "cargo"),
+        "expected": index("valor esperado"),
+        "found": index("valor encontrado"),
+        "description": index("descripcion", "descripción"),
+    }
+    required_positions = (
+        positions["system"], positions["type"], positions["user"],
+        positions["cargo"], positions["expected"], positions["found"],
     )
-    if any(position is None for position in positions[:6]):
+    if any(position is None for position in required_positions):
         workbook.close()
         raise ValueError(
             "El Excel de falsos positivos debe incluir las columnas Sistema, Tipo, "
@@ -477,16 +487,27 @@ def _load_false_positives(path: str | Path | None) -> list[dict]:
 
     records_by_key = {}
     for row in rows:
-        values = tuple(_cell_value(row, position) if position is not None else ""
-                       for position in positions)
-        system, type_name, user, cargo, expected, found, description = values
+        def value(field):
+            cell_value = _cell_value(row, positions[field])
+            return "" if cell_value is None else cell_value
+
+        system = value("system")
+        type_name = value("type")
+        user = value("user")
+        name = value("name")
+        cargo = value("cargo")
+        expected = value("expected")
+        found = value("found")
+        description = value("description")
         if not _false_positive_key(system) or not _false_positive_type(type_name) \
                 or not _false_positive_key(user):
             continue
         key = _false_positive_match_key(system, type_name, user, cargo, expected, found)
         records_by_key.setdefault(key, {
             "key": key,
-            "values": (system, type_name, user, cargo, expected, found, description),
+            "values": (
+                system, type_name, user, name, cargo, expected, found, description
+            ),
         })
     workbook.close()
     return list(records_by_key.values())
@@ -523,9 +544,11 @@ def _filter_false_positives(systems, false_positives):
 def _fill_false_positive_sheet(workbook, records):
     title = "Falsos Positivos"
     sheet = workbook[title] if title in workbook.sheetnames else workbook.create_sheet(title)
-    headers = ("SISTEMA", "TIPO", "USUARIO", "CARGO/S", "VALOR ESPERADO",
-               "VALOR ENCONTRADO", "DESCRIPCIÓN")
-    widths = (22, 24, 28, 42, 30, 30, 44)
+    headers = (
+        "SISTEMA", "TIPO", "USUARIO", "NOMBRE", "CARGO/S",
+        "VALOR ESPERADO", "VALOR ENCONTRADO", "DESCRIPCIÓN",
+    )
+    widths = (22, 24, 28, 36, 42, 30, 30, 44)
     for row in sheet.iter_rows(min_row=1, max_row=max(1, sheet.max_row),
                                min_col=1, max_col=len(headers)):
         for cell in row:
@@ -785,7 +808,7 @@ def _wrapped_line_count(value, width):
 # Calcula altura suficiente para que el contenido envuelto sea visible.
 def _fit_observation_row_height(sheet, row):
     lines = 1
-    for col in range(9, 14):
+    for col in range(9, 15):
         cell = sheet.cell(row, col)
         if cell.alignment.wrap_text:
             width = sheet.column_dimensions[cell.column_letter].width
@@ -807,7 +830,7 @@ def _make_system_blocks(sheet, systems):
 
     # Guardar las seis filas de ejemplo (10 a 15) como prototipos de estilo.
     prototype_styles = {
-        row: [copy(sheet.cell(row, col)._style) for col in range(1, 14)]
+        row: [copy(sheet.cell(row, col)._style) for col in range(1, 15)]
         for row in range(10, 16)
     }
     prototype_heights = {row: sheet.row_dimensions[row].height for row in range(10, 16)}
@@ -825,7 +848,7 @@ def _make_system_blocks(sheet, systems):
 
     # Limpiar las filas de ejemplo y preparar una fila por observación.
     for row in sheet.iter_rows(min_row=10, max_row=9 + total_rows,
-                               min_col=1, max_col=13):
+                               min_col=1, max_col=14):
         for cell in row:
             cell.value = None
 
@@ -840,7 +863,7 @@ def _make_system_blocks(sheet, systems):
             style_row = 10 + (offset % 6)
             if target_row > 15:
                 sheet.row_dimensions[target_row].height = prototype_heights[style_row]
-            for col in range(1, 14):
+            for col in range(1, 15):
                 sheet.cell(target_row, col)._style = copy(prototype_styles[style_row][col - 1])
 
             # El sistema se repite en cada fila para que el filtro de Excel
@@ -860,15 +883,16 @@ def _make_system_blocks(sheet, systems):
                 sheet.cell(target_row, 8).value = len(observations)
             if item:
                 style_row = TYPE_TEMPLATE_ROW[item["type"]]
-                for col in range(9, 14):
+                for col in range(9, 15):
                     cell = sheet.cell(target_row, col)
                     cell._style = copy(prototype_styles[style_row][col - 1])
                 sheet.cell(target_row, 9).value = TYPE_LABEL[item["type"]]
                 sheet.cell(target_row, 10).value = item["login"]
-                sheet.cell(target_row, 11).value = item["cargo"]
-                sheet.cell(target_row, 12).value = item["expected"]
-                sheet.cell(target_row, 13).value = item["found"]
-                for col in range(9, 14):
+                sheet.cell(target_row, 11).value = item["name"]
+                sheet.cell(target_row, 12).value = item["cargo"]
+                sheet.cell(target_row, 13).value = item["expected"]
+                sheet.cell(target_row, 14).value = item["found"]
+                for col in range(9, 15):
                     cell = sheet.cell(target_row, col)
                     alignment = copy(cell.alignment)
                     alignment.wrap_text = True
@@ -883,7 +907,7 @@ def _make_system_blocks(sheet, systems):
                 login_cell.alignment = login_alignment
                 _fit_observation_row_height(sheet, target_row)
             else:
-                for col in range(9, 14):
+                for col in range(9, 15):
                     sheet.cell(target_row, col).fill = PatternFill(fill_type=None)
 
         # El resumen se mantiene combinado por sistema; la columna SISTEMA
@@ -906,7 +930,7 @@ def _make_system_blocks(sheet, systems):
     sheet.auto_filter.ref = f"A9:A{max(9, current_row - 1)}"
     # Mantener el filtro de SISTEMA sin inmovilizar filas ni columnas.
     sheet.freeze_panes = None
-    sheet.print_area = f"A1:M{max(9, current_row - 1)}"
+    sheet.print_area = f"A1:N{max(9, current_row - 1)}"
 
 
 # Lee el analisis, filtra excepciones y llena las secciones de la plantilla final.

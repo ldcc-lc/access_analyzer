@@ -6,17 +6,26 @@ El análisis señala diferencias y casos pendientes para revisión. Sus resultad
 
 ## Funciones
 
-La interfaz tiene cinco áreas principales:
+La interfaz ofrece seis vistas principales:
 
 | Área | Qué hace | Entradas principales |
 | --- | --- | --- |
 | **Analizar sistemas** | Compara uno o más sistemas seleccionados, internos o externos (ASFI/INFOCRED). Funciona también con un único sistema externo. Genera un Excel de análisis con resumen, observaciones, detalle y errores. | Matriz, SALAR, Dominio y TXT de al menos un sistema; temporales opcionales. |
-| **Generar reporte** | Toma un Excel de análisis y rellena la plantilla institucional. Separa las revisiones SALAR-Matriz y Dominio-Matriz cuando la plantilla contiene ambas hojas. | Excel de análisis, plantilla incluida en `documentos base` y falsos positivos opcionales. |
+| **Generar reporte** | Toma un Excel de análisis y rellena la plantilla institucional. Separa las revisiones SALAR-Matriz y Dominio-Matriz cuando la plantilla contiene ambas hojas. | Excel de análisis, `plantilla/plantilla informe.xlsx` y falsos positivos opcionales. |
+| **Comparar matrices** | Compara los cargos y accesos de la hoja principal y detecta cambios celda por celda en las demás hojas. Permite ver los cambios o guardar un informe Excel. | Matriz anterior y matriz nueva (`.xlsx` o `.xlsm`). |
+| **Comparar SGA con Matriz** | Muestra los cargos faltantes y valores distintos, ignora el orden de roles múltiples y muestra el total de cargos únicos de cada lista. | Filas copiadas desde Excel y pegadas con Ctrl+V en los cuadros SGA y Matriz. |
 | **Telefonía** | Compara nombres y números entre Dominio y el inventario de internos de Isabel. Sugiere altas, bajas y revisiones de titularidad. | TXT de Dominio y TXT de internos Isabel. |
-| **Conversor PDF ASFI a Excel** | Extrae correo, nombre y roles de un PDF de ASFI. | PDF del reporte ASFI con texto seleccionable. |
-| **Conversor PDF Síntesis a Excel** | Reconstruye registros de operadores de un PDF de Síntesis. | PDF con el formato de reporte esperado por el procesador. |
+| **Conversores PDF a Excel** | Extrae usuarios y roles de ASFI o reconstruye operadores de Síntesis. | El PDF de ASFI o Síntesis con el formato esperado. |
 
 En las vistas que generan archivos, primero se procesa la información y después se elige dónde guardar el Excel. Tras guardarlo, la vista limpia los archivos seleccionados. Los conversores PDF también muestran cuántas filas o registros se generaron.
+
+### Comparar matrices
+
+Selecciona la matriz anterior y la nueva. **Mostrar cambios** llena la tabla de la interfaz; **Generar reporte** crea un Excel con los cambios de `Matriz de Accesos` y de las demás hojas del libro. La comparación principal agrupa accesos relacionados con cargos, sistemas o carpetas, y la hoja de cambios adicionales conserva las referencias de celda y fila.
+
+### Comparar SGA con Matriz
+
+Copia desde Excel las filas de cargos de cada fuente y pégalas en los cuadros con **Ctrl+V**. La comparación muestra únicamente cargos que faltan en un lado o valores distintos; el orden de varios roles separados por coma o punto y coma no genera una diferencia. Junto a los resultados aparecen los totales de cargos únicos de SGA y Matriz. El engranaje permite agregar equivalencias, como `Habilitado = X` o dos nombres alternativos de un cargo; las reglas se guardan en las preferencias de la aplicación.
 
 ## Cómo se analiza el acceso
 
@@ -96,7 +105,7 @@ El libro de revisión es la fuente para la opción **Generar reporte**. Sus hoja
 
 ## Informe final
 
-La opción **Generar reporte** no vuelve a analizar los TXT. Lee el Excel de análisis ya producido, adapta las distintas hojas a una estructura común y llena la plantilla `documentos base/plantilla informe.xlsx`.
+La opción **Generar reporte** no vuelve a analizar los TXT. Lee el Excel de análisis ya producido, adapta las distintas hojas a una estructura común y llena la plantilla `plantilla/plantilla informe.xlsx`.
 
 - **Reporte Salar-Matriz** agrupa los casos asociados a SALAR.
 - **Reporte Dominio-Matriz** agrupa los casos de personas solo en Dominio cuyo cargo tiene regla en la matriz.
@@ -104,7 +113,7 @@ La opción **Generar reporte** no vuelve a analizar los TXT. Lee el Excel de an�
 - Las categorías se presentan como Altas, Accesos Temporales, Bajas, Fin Acceso Temporal, Roles u Otros, con filas agrupadas por sistema y conteos.
 - Las hojas auxiliares organizan Usuarios Externos, Cargos Salar sin Matriz, Salar sin Dominio y errores de carga.
 - Los usuarios externos de Dominio con diferencia de acceso pueden producir Altas o Roles en el reporte general según el valor esperado y encontrado.
-- Los falsos positivos son opcionales. Solo se aplica una excepción si coinciden sistema, tipo, usuario, cargo y valores esperado/encontrado; las excepciones aplicadas quedan documentadas en la plantilla.
+- Los falsos positivos son opcionales. Solo se aplica una excepción si coinciden sistema, tipo, usuario/login, cargo y valores esperado/encontrado. La columna `Nombre` es opcional e informativa; no cambia la coincidencia. Las excepciones aplicadas quedan documentadas en la plantilla con el nombre proporcionado.
 
 El Excel generado abre en **Reporte Salar-Matriz** y muestra las pestañas desde la primera hoja, aunque la plantilla se haya guardado mostrando hojas posteriores.
 
@@ -112,15 +121,24 @@ El informe deja vacías las celdas que representan ausencia de acceso o una cuen
 
 ## Telefonía
 
-El análisis de Telefonía es independiente de las matrices de roles. Lee nombres y teléfonos de Dominio y de Isabel/Internos; extrae las secuencias de dígitos y agrupa registros por nombre normalizado. Puede generar estas observaciones:
+Telefonía compara **nombre (campo 1), teléfono (11) y login (13)** de Dominio con **nombre (1) y teléfono (2)** de Internos. Los campos se pueden ajustar desde los engranajes. Dominio se agrupa por login para conservar separadas las cuentas con el mismo nombre. Un login sin nombre consistente o un registro sin login requiere revisión cuando no existe una coincidencia exacta de nombre y teléfonos.
 
-- **Dar de Alta en Isabel**: una persona de Dominio tiene un número que todavía no está en el inventario de internos.
-- **Dar de Baja en Isabel**: una persona con interno no aparece en Dominio.
-- **Teléfono con diferente usuario**: ambas fuentes tienen el mismo número, pero los titulares no son equivalentes.
-- **Usuarios con doble interno Isabel**: una persona tiene más de un interno; las abreviaciones se agrupan cuando hay un único nombre completo candidato.
-- **Nombres Genéricos Isabel**: una etiqueta como un área o una agencia está cargada como titular; el número se usa para mostrar posibles titulares en Dominio.
+En Internos se agrupan únicamente los nombres completos normalizados, ignorando acentos, mayúsculas y espacios. Por ejemplo, dos filas `Ana Lira | 123` y `Ana Lira | 321` se comparan como `123-321`. Los números se comparan como conjuntos: el orden, las repeticiones y los separadores `-` o `,` no generan diferencias. Las abreviaciones no se fusionan automáticamente.
 
-Las columnas de nombre y teléfono son configurables. Por defecto, Dominio usa campos 1 y 11; Isabel/Internos, campos 1 y 2. El resultado es un Excel con la hoja `Observaciones`.
+La búsqueda prioriza el nombre completo, luego los nombres parciales cuyas palabras están todas presentes y, finalmente, una sola palabra con una letra diferente. Compartir únicamente algunos nombres o apellidos no basta. **Nombre completo y conjunto de teléfonos no vacíos idénticos = coincidencia confirmada (`Coincide`)**: esta regla se evalúa antes de las alertas por logins, homónimos, nombres genéricos o teléfonos compartidos. Los números de distintos logins no se combinan para confirmar una coincidencia. Los valores separados por `|` representan candidatos alternativos, no cuentas fusionadas.
+
+- **Añadir a Dominio**: nombre completo coincidente con teléfono vacío en Dominio. También se sugiere cuando existe un solo candidato con una letra diferente (como Pérez/Peres), sin omisiones de palabras ni conflictos; el motivo pide verificar la escritura del nombre.
+- **Actualizar teléfono en Dominio**: los conjuntos difieren; el detalle enumera los números faltantes y los que solo aparecen en Dominio.
+- **Revisión manual**: nombres parciales, reordenados o aproximados, varios candidatos, homónimos con distintos logins, identidades incompletas o números compartidos con otro titular, cuando no se ha confirmado una coincidencia exacta de nombre y teléfonos.
+- **Falso positivo**: el nombre coincide parcialmente y el conjunto de teléfonos no vacíos es idéntico, con un único candidato y sin conflictos de identidad o titularidad. Se conserva solo en el reporte.
+- **Posible usuario baja**: no se encontró el nombre ni un candidato similar en Dominio. Requiere confirmar identidad y baja; estos archivos no prueban una baja histórica.
+- **Nombre genérico**: áreas, agencias y servicios como «Operaciones Aiquile».
+- **Añadir a Internos**: Dominio tiene un teléfono que falta en el registro de Internos, sin conflictos con otro titular.
+- Los casos de la categoría **Sin teléfono** se omiten de la tabla y de todas las hojas del reporte.
+
+**Mostrar análisis** presenta la tabla sin pedir guardar: categoría, nombre y login de Dominio, teléfonos de ambas fuentes, nombre de Internos y motivo. Incluye contadores y una opción para mostrar también las coincidencias. **Generar reporte** calcula la revisión y permite guardar un Excel con `Observaciones` e `Inventario completo`, incluyendo las filas de origen. **Limpiar archivos** vacía las entradas y los resultados. Ninguna acción modifica los TXT.
+
+**Posible usuario baja**, **Nombre genérico** y **Falso positivo** aparecen únicamente en el Excel, incluso al activar las coincidencias en la tabla. Los contadores distinguen observaciones de la tabla y casos exclusivos del reporte. Si hay una coincidencia completa o parcial de nombre y falta el teléfono en Dominio, se resalta en amarillo toda la celda de ese teléfono, tanto en la tabla como en el Excel. `Inventario completo` incluye las coincidencias y los casos exclusivos del reporte, excluyendo la categoría `Sin teléfono`.
 
 ## Conversores PDF a Excel
 
@@ -169,13 +187,26 @@ Se recomienda Python 3.11 o posterior.
 
 ### Windows (PowerShell)
 
-Desde la carpeta raíz del proyecto:
+Abre PowerShell en la carpeta raíz del proyecto. Para crear el entorno, instalar las dependencias y abrir la aplicación gráfica:
 
 ```powershell
 py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe interfaz.py
 ```
 
-También puedes activar el entorno primero y luego ejecutar `python interfaz.py`.
+Para generar el ejecutable de Windows:
+
+```powershell
+py -3 ejecutable.py
+```
+
+El script instala las dependencias de compilación en `.venv-build-windows` y deja el ejecutable en `dist/AnalizadorDeAccesos.exe`. Para abrirlo:
+
+```powershell
+.\dist\AnalizadorDeAccesos.exe
+```
+
+La compilación necesita `plantilla/plantilla informe.xlsx` y los recursos de `assets/`; deben estar presentes en el proyecto. La plantilla también se incluye dentro del ejecutable.
 

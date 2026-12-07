@@ -50,7 +50,7 @@ class TemporalesConfig:
 
 
 DOMINIO_CONFIG = PersonasConfig(
-    13, (1,), 4, 13, campo_oficina=10, campo_gerencia=3, campo_correo=5)
+    13, (1,), 4, 13, campo_oficina=10, campo_gerencia=3, campo_correo=12)
 SALAR_CONFIG = PersonasConfig(20, (1, 2, 3, 4, 5), 17, 20, 15, 14, 19,
                               campo_carnet=7)
 

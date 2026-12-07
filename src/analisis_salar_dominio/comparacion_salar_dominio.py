@@ -144,7 +144,7 @@ def _domain_config(config: PersonasConfig) -> PersonasConfig:
         campo_login=config.campo_login,
         campo_oficina=config.campo_oficina or 10,
         campo_gerencia=config.campo_gerencia or 3,
-        campo_correo=config.campo_correo or 5,
+        campo_correo=config.campo_correo or 12,
     )
 
 

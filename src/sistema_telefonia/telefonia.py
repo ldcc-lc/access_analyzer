@@ -4,9 +4,8 @@ from __future__ import annotations
 import csv
 import re
 import unicodedata
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass, field
-from difflib import SequenceMatcher
 from functools import lru_cache
 from pathlib import Path
 
@@ -25,6 +24,7 @@ class Registro:
     nombre: str
     telefonos: tuple[str, ...]
     fila: int
+    login: str = ""
 
 
 # Indica las columnas de nombre y telefono que se deben leer.
@@ -32,6 +32,7 @@ class Registro:
 class TelefoniaConfig:
     campo_nombre: int
     campo_telefono: int
+    campo_login: int | None = None
 
 
 # Agrupa filas de una persona y consolida sus variantes de nombre y telefonos.
@@ -42,6 +43,7 @@ class Grupo:
     telefonos: set[str] = field(default_factory=set)
     filas: list[int] = field(default_factory=list)
     registros: int = 0
+    logins: set[str] = field(default_factory=set)
 
     # Devuelve el nombre preferido del grupo para presentarlo en el reporte.
     @property
@@ -89,7 +91,8 @@ def normalizar_nombre(nombre: str) -> str:
 
 # Lee registros de telefonia, conservando la fila y validando los campos configurados.
 def _leer_registros(path: str | Path, campos_esperados: int,
-                    columna_nombre: int, columna_telefono: int) -> list[Registro]:
+                    columna_nombre: int, columna_telefono: int,
+                    columna_login: int | None = None) -> list[Registro]:
     # Lee TXT de telefonía, conserva fila de origen y extrae todos los números del campo.
     archivo = Path(path)
     try:
@@ -120,18 +123,23 @@ def _leer_registros(path: str | Path, campos_esperados: int,
             continue
         telefono_texto = _reparar_mojibake(fila[columna_telefono - 1]).strip()
         telefonos = tuple(dict.fromkeys(re.findall(r"\d+", telefono_texto)))
-        registros.append(Registro(nombre, telefonos, numero))
+        login = fila[columna_login - 1].strip() if columna_login else ""
+        if login.casefold() in {"null", "none", "-"}:
+            login = ""
+        registros.append(Registro(nombre, telefonos, numero, login))
     if not registros:
         raise ErrorTelefonia(f"{archivo.name}: no se encontraron registros con nombre.")
     return registros
 
 
 # Agrupa filas con nombres equivalentes y une sus telefonos.
-def _agrupar(registros: list[Registro]) -> dict[str, Grupo]:
+def _agrupar(registros: list[Registro], por_login: bool = False) -> dict[str, Grupo]:
     # Une filas con el mismo nombre normalizado y consolida sus teléfonos.
     grupos: dict[str, Grupo] = {}
     for registro in registros:
-        clave = normalizar_nombre(registro.nombre)
+        clave_nombre = normalizar_nombre(registro.nombre)
+        clave = (f"login:{registro.login.casefold()}" if registro.login else
+                 f"sin-login:{registro.fila}") if por_login else clave_nombre
         if not clave:
             continue
         grupo = grupos.setdefault(clave, Grupo(clave))
@@ -140,6 +148,8 @@ def _agrupar(registros: list[Registro]) -> dict[str, Grupo]:
         grupo.telefonos.update(registro.telefonos)
         grupo.filas.append(registro.fila)
         grupo.registros += 1
+        if registro.login:
+            grupo.logins.add(registro.login.casefold())
     return grupos
 
 
@@ -148,35 +158,8 @@ def _tokens(nombre: str) -> set[str]:
     return set(normalizar_nombre(nombre).split())
 
 
-def _nombres_equivalentes(nombre_a: str, nombre_b: str) -> bool:
-    """Reconoce igualdad, abreviaciones con al menos dos tokens y typos leves."""
-    clave_a, clave_b = normalizar_nombre(nombre_a), normalizar_nombre(nombre_b)
-    if not clave_a or not clave_b:
-        return False
-    if clave_a == clave_b:
-        return True
-    tokens_a, tokens_b = set(clave_a.split()), set(clave_b.split())
-    if len(tokens_a) >= 2 and len(tokens_b) >= 2:
-        if tokens_a <= tokens_b or tokens_b <= tokens_a:
-            return True
-        comunes = tokens_a & tokens_b
-        if len(comunes) >= 2:
-            return SequenceMatcher(None, clave_a, clave_b).ratio() >= 0.9
-        # El cálculo difuso es costoso; solo se intenta si al menos una palabra
-        # larga coincide y las longitudes son compatibles con un typo menor.
-        if (len(comunes) == 1 and len(next(iter(comunes))) >= 4
-                and min(len(clave_a), len(clave_b))
-                / max(len(clave_a), len(clave_b)) >= 0.82):
-            return SequenceMatcher(None, clave_a, clave_b).ratio() >= 0.94
-        return False
-    if len(tokens_a) == len(tokens_b) == 1:
-        return (min(len(clave_a), len(clave_b)) / max(len(clave_a), len(clave_b))
-                >= 0.82
-                and SequenceMatcher(None, clave_a, clave_b).ratio() >= 0.96)
-    return False
-
-
 # Reconoce etiquetas de area o titulares genericos que no identifican a una persona.
+@lru_cache(maxsize=8192)
 def _es_generico(nombre: str) -> bool:
     clave = normalizar_nombre(nombre)
     if not clave:
@@ -196,52 +179,56 @@ def _es_generico(nombre: str) -> bool:
                for token in tokens)
 
 
-def _grupos_persona_internos(grupos: dict[str, Grupo]) -> list[Grupo]:
-    """Une abreviaciones con un solo nombre completo posible en Internos."""
-    # Excluye nombres genéricos y une abreviaciones solo si tienen un único nombre completo candidato.
-    personas = [grupo for grupo in grupos.values()
-                if not any(_es_generico(nombre) for nombre in grupo.nombres)]
-    padre = list(range(len(personas)))
-
-    # Encuentra la raiz de un conjunto en la estructura usada para unir abreviaciones.
-    def raiz(indice: int) -> int:
-        while padre[indice] != indice:
-            padre[indice] = padre[padre[indice]]
-            indice = padre[indice]
-        return indice
-
-    tokens = [_tokens(grupo.nombre) for grupo in personas]
-    candidatos = [[] for _ in personas]
-    for i, tokens_i in enumerate(tokens):
-        if len(tokens_i) < 2:
-            continue
-        for j, tokens_j in enumerate(tokens):
-            if i == j or len(tokens_j) <= len(tokens_i):
-                continue
-            if tokens_i <= tokens_j:
-                candidatos[i].append(j)
-    for a, indices in enumerate(candidatos):
-        if len(indices) == 1:
-            b = indices[0]
-            ra, rb = raiz(a), raiz(b)
-            if ra != rb:
-                padre[rb] = ra
-
-    conjuntos: dict[int, Grupo] = {}
-    for indice, grupo in enumerate(personas):
-        destino = conjuntos.setdefault(raiz(indice), Grupo(grupo.clave))
-        for nombre in grupo.nombres:
-            if nombre not in destino.nombres:
-                destino.nombres.append(nombre)
-        destino.telefonos.update(grupo.telefonos)
-        destino.filas.extend(grupo.filas)
-        destino.registros += grupo.registros
-    return list(conjuntos.values())
+# El orden y los separadores no cambian el conjunto de internos.
+def _telefonos(telefonos: set[str]) -> str:
+    return "-".join(sorted(telefonos, key=lambda numero: (len(numero), numero)))
 
 
-# Indexa cada telefono con las personas o grupos que lo tienen asignado.
+def _error_de_una_letra(a: str, b: str) -> bool:
+    if min(len(a), len(b)) < 4 or abs(len(a) - len(b)) > 1 or a == b:
+        return False
+    if len(a) == len(b):
+        return sum(x != y for x, y in zip(a, b)) == 1
+    corto, largo = sorted((a, b), key=len)
+    return any(largo[:i] + largo[i + 1:] == corto for i in range(len(largo)))
+
+
+def _variacion_minima(a: str, b: str) -> bool:
+    """Solo una letra distinta en una palabra, sin omitir ni reordenar nombres."""
+    ta, tb = normalizar_nombre(a).split(), normalizar_nombre(b).split()
+    if len(ta) != len(tb) or len(ta) < 2:
+        return False
+    diferencias = [(x, y) for x, y in zip(ta, tb) if x != y]
+    return len(diferencias) == 1 and _error_de_una_letra(*diferencias[0])
+
+
+def _nivel_coincidencia_nombre(a: str, b: str) -> int:
+    """Prioriza el nombre completo, todas las palabras del parcial y un typo leve.
+
+    Compartir solo algunos nombres o apellidos no identifica a la misma persona.
+    Se admite como máximo una palabra con una letra distinta; las demás palabras
+    del nombre más corto deben estar presentes, sin reutilizar ninguna.
+    """
+    ca, cb = normalizar_nombre(a), normalizar_nombre(b)
+    if not ca or not cb:
+        return 0
+    if ca == cb:
+        return 3
+    corto, largo = sorted((ca.split(), cb.split()), key=len)
+    if len(corto) < 2:
+        return 0
+    palabras_corto, palabras_largo = Counter(corto), Counter(largo)
+    faltantes = list((palabras_corto - palabras_largo).elements())
+    if not faltantes:
+        return 2
+    restantes = (palabras_largo - palabras_corto).elements()
+    if len(faltantes) == 1 and any(
+            _error_de_una_letra(faltantes[0], palabra) for palabra in restantes):
+        return 1
+    return 0
+
+
 def _mapa_telefonos(grupos: dict[str, Grupo]) -> dict[str, list[Grupo]]:
-    # Indexa titulares por teléfono para detectar números compartidos o asignados a otra persona.
     mapa: dict[str, list[Grupo]] = defaultdict(list)
     for grupo in grupos.values():
         for telefono in grupo.telefonos:
@@ -249,213 +236,263 @@ def _mapa_telefonos(grupos: dict[str, Grupo]) -> dict[str, list[Grupo]]:
     return mapa
 
 
-# Devuelve nombres asociados a un conjunto de telefonos sin repetirlos.
-def _nombres_por_telefonos(telefonos: set[str], mapa: dict[str, list[Grupo]]) -> list[str]:
-    nombres = []
-    vistos = set()
-    for telefono in sorted(telefonos):
-        for grupo in mapa.get(telefono, []):
-            for nombre in grupo.nombres:
-                clave = normalizar_nombre(nombre)
-                if clave not in vistos:
-                    vistos.add(clave)
-                    nombres.append(nombre)
-    return nombres
+CAMPOS_RESULTADO = (
+    ("categoria", "Categoría"),
+    ("nombre_dominio", "Nombre (Dominio)"),
+    ("login_dominio", "Login (Dominio)"),
+    ("telefono_dominio", "Teléfono (Dominio)"),
+    ("nombre_isabel", "Nombre (Internos)"),
+    ("telefono_isabel", "Teléfono (Internos)"),
+    ("detalle", "Detalle / motivo"),
+    ("filas_dominio", "Filas de Dominio"),
+    ("filas_internos", "Filas de Internos"),
+)
+COLORES_CATEGORIA = {
+    "Añadir a Dominio": "D9EAD3",
+    "Actualizar teléfono en Dominio": "FCE4D6",
+    "Añadir a Internos": "DDEBF7",
+    "Posible usuario baja": "F4CCCC",
+    "Revisión manual": "FFF0C2",
+    "Nombre genérico": "E4DFEC",
+    "Falso positivo": "DDEBF7",
+}
+CATEGORIAS_SOLO_REPORTE = frozenset({
+    "Posible usuario baja", "Nombre genérico", "Falso positivo",
+})
+COLOR_TELEFONO_FALTANTE = "FFD966"
 
 
-# Indexa grupos por palabras de sus nombres para acelerar las busquedas.
-def _indice_nombres(grupos: dict[str, Grupo]) -> dict[str, set[str]]:
-    indice: dict[str, set[str]] = defaultdict(set)
-    for grupo in grupos.values():
-        for nombre in grupo.nombres:
-            for token in _tokens(nombre):
-                indice[token].add(grupo.clave)
-    return indice
-
-
-# Reduce candidatos por tokens y confirma equivalencia de nombres.
-def _buscar_nombres(nombre: str, grupos: dict[str, Grupo],
-                    indice: dict[str, set[str]]) -> list[Grupo]:
-    # Reduce candidatos por tokens y luego verifica equivalencia de nombres.
-    posibles = set()
-    for token in _tokens(nombre):
-        posibles.update(indice.get(token, ()))
-    return [grupos[clave] for clave in posibles
-            if any(_nombres_equivalentes(nombre, otro)
-                   for otro in grupos[clave].nombres)]
-
-
-# Construye una observacion de telefonia con sus dos fuentes y numeros.
-def _fila(categoria: str, nombre_dominio: str = "", nombre_isabel: str = "",
-          telefono_dominio: str = "", telefono_isabel: str = "") -> dict[str, str]:
+def _fila(categoria: str, dominios: list[Grupo], interno: Grupo | None,
+          detalle: str) -> dict[str, str | bool]:
+    # Las alternativas ambiguas conservan cada nombre junto a su login en el detalle.
     return {
         "categoria": categoria,
-        "nombre_dominio": nombre_dominio,
-        "nombre_isabel": nombre_isabel,
-        "telefono_dominio": telefono_dominio,
-        "telefono_isabel": telefono_isabel,
+        "nombre_dominio": " | ".join(" / ".join(g.nombres) for g in dominios),
+        "login_dominio": " | ".join(", ".join(sorted(g.logins)) or "Sin login" for g in dominios),
+        "telefono_dominio": " | ".join(_telefonos(g.telefonos) or "Sin teléfono" for g in dominios),
+        "nombre_isabel": " / ".join(interno.nombres) if interno else "",
+        "telefono_isabel": _telefonos(interno.telefonos) if interno else "",
+        "detalle": detalle,
+        "filas_dominio": ", ".join(str(f) for g in dominios for f in g.filas),
+        "filas_internos": ", ".join(map(str, interno.filas)) if interno else "",
+        "resaltar_telefono_dominio": bool(interno and any(
+            not g.telefonos for g in dominios)),
     }
 
 
-# Aplica reglas para nombres genericos, numeros compartidos, altas y bajas.
 def _analizar(dominio_registros: list[Registro], internos_registros: list[Registro]):
-    # Aplica reglas de titulares, números faltantes, duplicados y bajas en orden de prioridad.
-    dominio = _agrupar(dominio_registros)
+    dominio = _agrupar(dominio_registros, por_login=True)
     internos = _agrupar(internos_registros)
-    mapa_dominio = _mapa_telefonos(dominio)
-    mapa_internos = _mapa_telefonos(internos)
-    indice_nombres_dominio = _indice_nombres(dominio)
-    indice_nombres_internos = _indice_nombres(internos)
-    observaciones = []
+    mapa_dom, mapa_int = _mapa_telefonos(dominio), _mapa_telefonos(internos)
+    exactos: dict[str, list[Grupo]] = defaultdict(list)
+    for grupo in dominio.values():
+        for nombre in {normalizar_nombre(n) for n in grupo.nombres}:
+            exactos[nombre].append(grupo)
+    candidatos: dict[str, list[Grupo]] = {}
+    confirmadas: dict[str, list[Grupo]] = {}
+    vinculados: dict[str, set[str]] = defaultdict(set)
+    for clave, interno in internos.items():
+        # Nombre completo y todos los teléfonos iguales confirman la coincidencia
+        # antes de evaluar homónimos, logins incompletos o números compartidos.
+        confirmadas[clave] = [g for g in exactos.get(clave, [])
+                              if interno.telefonos and g.telefonos == interno.telefonos]
+        posibles = confirmadas[clave] or exactos.get(clave, [])
+        if _es_generico(interno.nombre) and not confirmadas[clave]:
+            continue
+        if not posibles:
+            puntuados = [
+                (max(_nivel_coincidencia_nombre(interno.nombre, nombre)
+                     for nombre in g.nombres), g)
+                for g in dominio.values() if not _es_generico(g.nombre)
+            ]
+            mejor_nivel = max((nivel for nivel, _ in puntuados), default=0)
+            posibles = [g for nivel, g in puntuados if nivel == mejor_nivel and nivel > 0]
+        candidatos[clave] = posibles
+        for g in posibles:
+            vinculados[g.clave].add(clave)
 
-    # 1. Nombres genéricos registrados en Internos.
-    for grupo in internos.values():
-        if not any(_es_generico(nombre) for nombre in grupo.nombres):
-            continue
-        nombres_dom = _nombres_por_telefonos(grupo.telefonos, mapa_dominio)
-        observaciones.append(_fila(
-            "Nombres Genéricos Isabel", " | ".join(nombres_dom),
-            " | ".join(grupo.nombres),
-            ", ".join(sorted({t for t in grupo.telefonos if t in mapa_dominio})),
-            ", ".join(sorted(grupo.telefonos))))
+    def conflictos(telefonos, permitidos_dom, permitidos_int):
+        motivos = []
+        for telefono in sorted(telefonos):
+            otros_dom = [g for g in mapa_dom.get(telefono, []) if g.clave not in permitidos_dom]
+            otros_int = [g for g in mapa_int.get(telefono, []) if g.clave not in permitidos_int]
+            if otros_dom:
+                titulares = "; ".join(f"{g.nombre} ({', '.join(sorted(g.logins)) or 'sin login'})" for g in otros_dom)
+                motivos.append(f"El teléfono {telefono} también figura en Dominio para {titulares}.")
+            if otros_int:
+                motivos.append(f"El teléfono {telefono} también figura en Internos para "
+                               + "; ".join(g.nombre for g in otros_int) + ".")
+        return motivos
 
-    # 2. Personas de Internos con más de un número, agrupando abreviaciones
-    # inequívocas como "Marcelo Lopez" y "Rene Marcelo Lopez Sanchez".
-    personas = _grupos_persona_internos(internos)
-    for persona in personas:
-        if len(persona.telefonos) < 2:
+    resultados = []
+    for clave, interno in internos.items():
+        if confirmadas[clave]:
+            resultados.append(_fila(
+                "Coincide", confirmadas[clave], interno,
+                "Coincidencia confirmada: nombre completo y conjunto de teléfonos idénticos."))
             continue
-        nombres_dom = _nombres_por_telefonos(persona.telefonos, mapa_dominio)
-        observaciones.append(_fila(
-            "Usuarios con doble interno Isabel", " | ".join(nombres_dom),
-            " | ".join(persona.nombres),
-            ", ".join(sorted({t for t in persona.telefonos if t in mapa_dominio})),
-            ", ".join(sorted(persona.telefonos))))
+        if _es_generico(interno.nombre):
+            resultados.append(_fila("Nombre genérico", [], interno,
+                "Titular de área, oficina o servicio; confirmar el responsable. "
+                + " ".join(conflictos(interno.telefonos, set(), {clave}))))
+            continue
+        posibles = candidatos[clave]
+        motivos = []
+        if len(posibles) > 1:
+            motivos.append("Hay varias cuentas posibles en Dominio: " + "; ".join(
+                f"{g.nombre} ({', '.join(sorted(g.logins)) or 'sin login'})" for g in posibles) + ".")
+        for g in posibles:
+            if not g.logins:
+                motivos.append("El registro de Dominio no tiene login; no se puede confirmar la identidad.")
+            if len({normalizar_nombre(n) for n in g.nombres}) > 1:
+                motivos.append("Un mismo login tiene distintos nombres en Dominio.")
+            if len(vinculados[g.clave]) > 1:
+                motivos.append("Varios nombres de Internos podrían corresponder a esta cuenta: "
+                               + "; ".join(internos[k].nombre for k in sorted(vinculados[g.clave])) + ".")
+        telefonos_dom = set().union(*(g.telefonos for g in posibles))
+        motivos.extend(conflictos(interno.telefonos | telefonos_dom,
+                                  {g.clave for g in posibles}, {clave}))
+        if motivos:
+            categoria, detalle = "Revisión manual", " ".join(dict.fromkeys(motivos))
+        elif not posibles:
+            if len(_tokens(interno.nombre)) < 2:
+                categoria, detalle = "Revisión manual", "Nombre incompleto sin coincidencia en Dominio."
+            else:
+                categoria, detalle = "Posible usuario baja", (
+                    "No se encontró el nombre ni un candidato similar en Dominio. "
+                    "Confirmar la identidad y la baja antes de retirar el interno; "
+                    "la ausencia actual no demuestra una baja histórica.")
+        else:
+            exacta = clave in exactos
+            if not exacta:
+                if interno.telefonos and interno.telefonos == telefonos_dom:
+                    categoria, detalle = "Falso positivo", (
+                        "El nombre coincide parcialmente y el conjunto de teléfonos es idéntico "
+                        "en ambas fuentes. Candidato único sin conflictos de identidad o titularidad.")
+                elif (not telefonos_dom and interno.telefonos
+                        and _variacion_minima(interno.nombre, posibles[0].nombre)):
+                    categoria, detalle = "Añadir a Dominio", (
+                        "Candidato único con una letra diferente en el nombre y teléfono vacío en Dominio. "
+                        "Verificar la escritura del nombre antes de añadir: " + _telefonos(interno.telefonos) + ".")
+                else:
+                    categoria, detalle = "Revisión manual", (
+                        "El nombre es parcial, está reordenado o es aproximado. "
+                        "Confirmar la identidad y revisar los teléfonos.")
+            elif not interno.telefonos and not telefonos_dom:
+                categoria, detalle = "Sin teléfono", "La persona no tiene teléfono en ninguna fuente."
+            elif not interno.telefonos:
+                categoria, detalle = "Añadir a Internos", "Internos no tiene teléfono; confirmar el número registrado en Dominio."
+            elif not telefonos_dom:
+                categoria, detalle = "Añadir a Dominio", "Nombre completo coincidente. Añadir: " + _telefonos(interno.telefonos) + "."
+            else:
+                categoria = "Actualizar teléfono en Dominio"
+                partes = []
+                if interno.telefonos - telefonos_dom:
+                    partes.append("Faltan en Dominio: " + _telefonos(interno.telefonos - telefonos_dom) + ".")
+                if telefonos_dom - interno.telefonos:
+                    partes.append("Solo en Dominio: " + _telefonos(telefonos_dom - interno.telefonos) + "; confirmar su retiro.")
+                detalle = " ".join(partes)
+        resultados.append(_fila(categoria, posibles, interno, detalle))
 
-    # 3. El teléfono es la clave para detectar titulares diferentes.
-    todos_telefonos = sorted(set(mapa_dominio) & set(mapa_internos))
-    for telefono in todos_telefonos:
-        grupos_dom, grupos_int = mapa_dominio[telefono], mapa_internos[telefono]
-        nombres_dom = [n for g in grupos_dom for n in g.nombres]
-        nombres_int = [n for g in grupos_int for n in g.nombres]
-        if not nombres_dom or not nombres_int:
+    for g in dominio.values():
+        if g.clave in vinculados:
             continue
-        if all(_nombres_equivalentes(nd, ni)
-               for nd in nombres_dom for ni in nombres_int):
-            continue
-        observaciones.append(_fila(
-            "Teléfono con diferente usuario",
-            " | ".join(dict.fromkeys(nombres_dom)),
-            " | ".join(dict.fromkeys(nombres_int)), telefono, telefono))
+        motivos = conflictos(g.telefonos, {g.clave}, set())
+        if not g.logins or len({normalizar_nombre(n) for n in g.nombres}) > 1:
+            motivos.append("Identidad de Dominio sin login o con distintos nombres para un mismo login.")
+        if any(len(exactos[normalizar_nombre(n)]) > 1 for n in g.nombres):
+            motivos.append("El mismo nombre está asociado a distintos logins en Dominio.")
+        if _es_generico(g.nombre):
+            categoria, detalle = "Nombre genérico", "Cuenta de área o servicio en Dominio. " + " ".join(motivos)
+        elif motivos:
+            categoria, detalle = "Revisión manual", " ".join(motivos)
+        elif g.telefonos:
+            categoria, detalle = "Añadir a Internos", "Cuenta sin nombre coincidente en Internos; confirmar el alta del teléfono."
+        else:
+            categoria, detalle = "Sin teléfono", "Cuenta sin teléfono en Dominio y sin registro coincidente en Internos."
+        resultados.append(_fila(categoria, [g], None, detalle))
 
-    # 4. Números asignados a personas activas de Dominio que todavía no están
-    #    registrados en Isabel. Los números ya existentes en Isabel se dejan
-    #    para la categoría de titular diferente, evitando duplicar alertas.
-    todos_telefonos_isabel = set(mapa_internos)
-    for persona in dominio.values():
-        if any(_es_generico(nombre) for nombre in persona.nombres):
-            continue
-        telefonos_faltantes = persona.telefonos - todos_telefonos_isabel
-        if not telefonos_faltantes:
-            continue
-        personas_isabel = [
-            grupo for nombre in persona.nombres
-            for grupo in _buscar_nombres(nombre, internos, indice_nombres_internos)
-        ]
-        nombres_isabel = list(dict.fromkeys(
-            nombre for grupo in personas_isabel for nombre in grupo.nombres))
-        telefonos_isabel_persona = set(
-            telefono for grupo in personas_isabel for telefono in grupo.telefonos)
-        observaciones.append(_fila(
-            "Dar de Alta en Isabel", " | ".join(persona.nombres),
-            " | ".join(nombres_isabel),
-            ", ".join(sorted(telefonos_faltantes)),
-            ", ".join(sorted(telefonos_isabel_persona))))
-
-    # 5. Si la persona de Internos ya no aparece en Dominio, sugerir su baja.
-    # Los genéricos se excluyen porque no son usuarios personales.
-    for persona in personas:
-        nombres_en_dominio = [
-            grupo for nombre in persona.nombres
-            for grupo in _buscar_nombres(nombre, dominio, indice_nombres_dominio)
-        ]
-        if nombres_en_dominio:
-            continue
-        nombres_dom = _nombres_por_telefonos(persona.telefonos, mapa_dominio)
-        observaciones.append(_fila(
-            "Dar de Baja en Isabel", " | ".join(nombres_dom),
-            " | ".join(persona.nombres),
-            ", ".join(sorted({t for t in persona.telefonos if t in mapa_dominio})),
-            ", ".join(sorted(persona.telefonos))))
-
+    # Los casos sin teléfono no forman parte de ninguna vista ni hoja del reporte.
+    resultados = [r for r in resultados if r["categoria"] != "Sin teléfono"]
     resumen = {
-        "observaciones": len(observaciones),
-        "nombres_duplicados": sum(
-            1 for persona in personas if len(persona.telefonos) > 1),
-        "ambiguas": 0,
+        "observaciones": sum(r["categoria"] != "Coincide" for r in resultados),
+        "observaciones_tabla": sum(
+            r["categoria"] != "Coincide" and r["categoria"] not in CATEGORIAS_SOLO_REPORTE
+            for r in resultados),
+        "solo_reporte": sum(r["categoria"] in CATEGORIAS_SOLO_REPORTE for r in resultados),
+        "coincidencias": sum(r["categoria"] == "Coincide" for r in resultados),
+        "ambiguas": sum(r["categoria"] == "Revisión manual" for r in resultados),
+        "nombres_duplicados": sum(g.registros > 1 for g in internos.values()),
+        "total_dominio": len(dominio), "total_internos": len(internos),
+        "registros_dominio": len(dominio_registros), "registros_internos": len(internos_registros),
+        "categorias": dict(Counter(r["categoria"] for r in resultados)),
     }
-    return resumen, observaciones
+    return resumen, resultados
+
+
+def analizar_telefonia(dominio_path: str | Path, internos_path: str | Path,
+                       config_dominio: TelefoniaConfig = TelefoniaConfig(1, 11, 13),
+                       config_isabel: TelefoniaConfig = TelefoniaConfig(1, 2)) -> dict:
+    """Devuelve la revisión sin crear archivos ni modificar las fuentes."""
+    registros = []
+    for path, config in ((dominio_path, config_dominio), (internos_path, config_isabel)):
+        posiciones = [config.campo_nombre, config.campo_telefono]
+        if config.campo_login is not None:
+            posiciones.append(config.campo_login)
+        if any(not isinstance(p, int) or p < 1 for p in posiciones):
+            raise ErrorTelefonia("Las posiciones de los campos deben ser enteros mayores que cero.")
+        registros.append(_leer_registros(path, max(posiciones), config.campo_nombre,
+                                         config.campo_telefono, config.campo_login))
+    resumen, inventario = _analizar(*registros)
+    return {"resumen": resumen, "inventario": inventario,
+            "observaciones": [r for r in inventario if r["categoria"] != "Coincide"]}
+
+
+def guardar_reporte_telefonia(analisis: dict, salida: str | Path) -> Path:
+    libro = Workbook()
+    for titulo, registros in (("Observaciones", analisis["observaciones"]),
+                               ("Inventario completo", analisis["inventario"])):
+        hoja = libro.active if titulo == "Observaciones" else libro.create_sheet()
+        hoja.title = titulo
+        hoja.append([titulo_campo for _, titulo_campo in CAMPOS_RESULTADO])
+        for registro in registros:
+            hoja.append([registro.get(campo, "") for campo, _ in CAMPOS_RESULTADO])
+            # Los nombres y logins se escriben como texto, incluso si empiezan por '='.
+            for celda in hoja[hoja.max_row]:
+                celda.data_type = "s"
+            if registro.get("resaltar_telefono_dominio"):
+                hoja.cell(hoja.max_row, 4).fill = PatternFill(
+                    "solid", fgColor=COLOR_TELEFONO_FALTANTE)
+        if not registros:
+            hoja.append(["Sin observaciones"])
+        _formatear_hoja(hoja)
+    destino = Path(salida)
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    libro.save(destino)
+    libro.close()
+    return destino
 
 
 def generar_reporte_telefonia(dominio_path: str | Path, internos_path: str | Path,
                               salida: str | Path,
-                              config_dominio: TelefoniaConfig = TelefoniaConfig(1, 11),
+                              config_dominio: TelefoniaConfig = TelefoniaConfig(1, 11, 13),
                               config_isabel: TelefoniaConfig = TelefoniaConfig(1, 2)
                               ) -> tuple[Path, dict]:
-    """Crea una hoja de observaciones; Isabel (Internos) es la fuente oficial."""
-    # Dominio representa usuarios activos y la lista Internos es el inventario telefónico revisado.
-    dominio = _leer_registros(
-        dominio_path, max(config_dominio.campo_nombre, config_dominio.campo_telefono),
-        config_dominio.campo_nombre, config_dominio.campo_telefono)
-    internos = _leer_registros(
-        internos_path, max(config_isabel.campo_nombre, config_isabel.campo_telefono),
-        config_isabel.campo_nombre, config_isabel.campo_telefono)
-    resumen, observaciones = _analizar(dominio, internos)
-
-    libro = Workbook()
-    hoja = libro.active
-    hoja.title = "Observaciones"
-    encabezados = [
-        "Categoria", "Nombre (Dominio)", "Telefono (Dominio)",
-        "Nombre (Isabel)", "Telefono (Isabel)",
-    ]
-    hoja.append(encabezados)
-    for observacion in observaciones:
-        hoja.append([observacion.get(campo, "") for campo in (
-            "categoria", "nombre_dominio", "telefono_dominio",
-            "nombre_isabel", "telefono_isabel")])
-    if not observaciones:
-        hoja.append(["Sin observaciones", "", "", "", ""])
-    _formatear_hoja(hoja)
-
-    destino = Path(salida)
-    destino.parent.mkdir(parents=True, exist_ok=True)
-    libro.save(destino)
-    return destino, resumen
+    analisis = analizar_telefonia(dominio_path, internos_path, config_dominio, config_isabel)
+    return guardar_reporte_telefonia(analisis, salida), analisis["resumen"]
 
 
-# Aplica formato, filtros, anchos y colores a la hoja de observaciones.
 def _formatear_hoja(hoja):
-    # Aplica filtros, anchos, encabezados y colores por tipo de observación.
     hoja.freeze_panes = "A2"
     hoja.auto_filter.ref = hoja.dimensions
-    anchos = (38, 42, 24, 42, 24)
-    for indice, ancho in enumerate(anchos, 1):
+    for indice, ancho in enumerate((30, 40, 20, 24, 40, 24, 90, 18, 18), 1):
         hoja.column_dimensions[get_column_letter(indice)].width = ancho
     for celda in hoja[1]:
         celda.font = Font(bold=True, color="FFFFFF")
         celda.fill = PatternFill("solid", fgColor="244062")
-    colores_categoria = {
-        "dar de alta en isabel": "D9EAD3",
-        "dar de baja en isabel": "F4CCCC",
-        "nombres genericos isabel": "E4DFEC",
-        "telefono con diferente usuario": "FCE4D6",
-        "usuarios con doble interno isabel": "DDEBF7",
-    }
     for fila in hoja.iter_rows(min_row=2):
         for celda in fila:
             celda.alignment = Alignment(vertical="top", wrap_text=True)
-        categoria = normalizar_nombre(str(fila[0].value or ""))
-        color = colores_categoria.get(categoria)
+        color = COLORES_CATEGORIA.get(fila[0].value)
         if color:
             fila[0].fill = PatternFill("solid", fgColor=color)
