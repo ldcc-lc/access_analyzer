@@ -8,6 +8,7 @@ que los que ya conocemos.
 from __future__ import annotations
 
 import re
+import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -135,6 +136,39 @@ def _agregar_rol(persona: dict[str, Any], rol: str, continuacion: bool = False):
         persona["Roles"].append(rol)
 
 
+def _clave_palabra(texto: str) -> str:
+    texto = unicodedata.normalize("NFKD", texto.casefold())
+    return "".join(caracter for caracter in texto
+                   if not unicodedata.combining(caracter))
+
+
+def _quitar_nombres_conocidos(rol: str, nombres: set[str]) -> str:
+    """Quita del rol frases completas que coinciden con nombres del mismo PDF."""
+    palabras = list(re.finditer(r"[^\W_]+", rol, flags=re.UNICODE))
+    candidatos = set()
+    for nombre in nombres:
+        tokens = tuple(_clave_palabra(token) for token in re.findall(r"[^\W_]+", nombre))
+        # Exige nombre y apellido para no borrar palabras sueltas que puedan ser roles.
+        if len(tokens) >= 2:
+            candidatos.add(tokens)
+    candidatos = sorted(candidatos, key=len, reverse=True)
+    claves = [_clave_palabra(match.group()) for match in palabras]
+    quitar = []
+    indice = 0
+    while indice < len(palabras):
+        coincidencia = next((tokens for tokens in candidatos
+                             if tuple(claves[indice:indice + len(tokens)]) == tokens), None)
+        if coincidencia:
+            fin = indice + len(coincidencia) - 1
+            quitar.append((palabras[indice].start(), palabras[fin].end()))
+            indice = fin + 1
+        else:
+            indice += 1
+    for inicio, fin in reversed(quitar):
+        rol = rol[:inicio] + " " + rol[fin:]
+    return re.sub(r"\s+", " ", rol).strip(" \t,;|-")
+
+
 # Recorre paginas y posiciones de palabras para reconstruir usuarios y roles ASFI.
 def _extraer_personas(pdf) -> dict[str, dict[str, Any]]:
     personas: dict[str, dict[str, Any]] = {}
@@ -230,11 +264,15 @@ def extraer_roles_asfi(ruta_pdf: str | Path) -> list[dict[str, str]]:
     with pdfplumber.open(ruta) as pdf:
         personas = _extraer_personas(pdf)
 
+    nombres_conocidos = {persona["Nombre"] for persona in personas.values()
+                         if persona["Nombre"]}
+
     filas: list[dict[str, str]] = []
     for persona in personas.values():
         for rol in persona["Roles"] or [""]:
             filas.append(
-                {"Correo": persona["Correo"], "Nombre": persona["Nombre"], "Rol": rol}
+                {"Correo": persona["Correo"], "Nombre": persona["Nombre"],
+                 "Rol": _quitar_nombres_conocidos(rol, nombres_conocidos)}
             )
     return filas
 
@@ -250,7 +288,6 @@ def convertir_pdf_a_excel(
     try:
         from openpyxl import Workbook
         from openpyxl.styles import Font, PatternFill
-        from openpyxl.worksheet.table import Table, TableStyleInfo
     except ImportError as error:
         raise RuntimeError(
             "Falta openpyxl. Instala las dependencias del proyecto para crear Excel."
@@ -272,16 +309,5 @@ def convertir_pdf_a_excel(
     hoja.column_dimensions["A"].width = 36
     hoja.column_dimensions["B"].width = 42
     hoja.column_dimensions["C"].width = 58
-    if filas:
-        tabla = Table(displayName="RolesASFI", ref=hoja.dimensions)
-        tabla.tableStyleInfo = TableStyleInfo(
-            name="TableStyleMedium2",
-            showFirstColumn=False,
-            showLastColumn=False,
-            showRowStripes=True,
-            showColumnStripes=False,
-        )
-        hoja.add_table(tabla)
-
     libro.save(destino)
     return destino
