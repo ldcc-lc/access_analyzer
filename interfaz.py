@@ -1,4 +1,4 @@
-"""Interfaz de escritorio para seleccionar archivos y ejecutar la revisión."""
+﻿"""Interfaz de escritorio para seleccionar archivos y ejecutar la revisión."""
 
 from __future__ import annotations
 
@@ -42,7 +42,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 from PySide6.QtGui import QColor, QFontMetrics, QIcon, QPixmap
-from openpyxl import load_workbook
+from openpyxl import Workbook, load_workbook
 
 from main import SISTEMAS
 from src.sistemas_internos.lectores import (
@@ -64,6 +64,7 @@ from src.sistema_telefonia import (
 )
 from src.analisis_matrices import comparar_matrices
 from src.sga_matriz import analizar_sga_matriz_pegado
+from src.sga_matriz.comparador import _leer_texto_delimitado
 from src.conversor_pdf_excel import (
     convertir_pdf_a_excel,
     convertir_pdf_sintesis_a_excel,
@@ -1386,6 +1387,7 @@ class MainWindow(QMainWindow):
         self.telephony_show_matches.toggled.connect(self._populate_telephony_table)
         telephony_results_card.layout().addWidget(self.telephony_show_matches)
         self.telephony_table = QTableWidget(0, 7)
+        self._habilitar_herramientas_tabla(self.telephony_table)
         self.telephony_table.setHorizontalHeaderLabels([title for _, title in CAMPOS_RESULTADO[:7]])
         self.telephony_table.verticalHeader().setVisible(False)
         self.telephony_table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
@@ -1470,6 +1472,7 @@ class MainWindow(QMainWindow):
 
         changes_card = self._card("CAMBIOS ENCONTRADOS")
         self.matrix_changes_table = QTableWidget(0, 5)
+        self._habilitar_herramientas_tabla(self.matrix_changes_table)
         self.matrix_changes_table.setHorizontalHeaderLabels(
             ("Categoría", "Cargo", "Gerencia/Jefatura", "Sistema/Carpeta", "Detalles")
         )
@@ -1604,7 +1607,12 @@ class MainWindow(QMainWindow):
         sga_matrix_results_header.addWidget(self.sga_matrix_sga_count_badge)
         sga_matrix_results_header.addWidget(self.sga_matrix_matrix_count_badge)
         sga_matrix_results_layout.addLayout(sga_matrix_results_header)
+        self.sga_matrix_status_label = QLabel("Pega los listados y pulsa Analizar.")
+        self.sga_matrix_status_label.setObjectName("hint")
+        self.sga_matrix_status_label.setWordWrap(True)
+        sga_matrix_results_layout.addWidget(self.sga_matrix_status_label)
         self.sga_matrix_changes_table = QTableWidget(0, 5)
+        self._habilitar_herramientas_tabla(self.sga_matrix_changes_table)
         self.sga_matrix_changes_table.setHorizontalHeaderLabels(
             ("Categoría", "Tipo", "Cargo", "Valor SGA", "Valor matriz")
         )
@@ -2011,6 +2019,12 @@ class MainWindow(QMainWindow):
         self.nav_pdf_excel_button.setChecked(index == 3)
         self.nav_matrices_button.setChecked(index == 4)
         self.nav_sga_matrix_button.setChecked(index == 5)
+        if index == 2 and self.telephony_analysis:
+            self.status.setText(self.telephony_summary_label.text())
+        elif index == 5:
+            self.status.setText(self.sga_matrix_status_label.text())
+        elif index == 4:
+            self.status.setText("Selecciona ambas matrices y pulsa Mostrar cambios o Generar reporte.")
 
     def _apply_initial_split(self):
         if self.cards_splitter.orientation() == Qt.Orientation.Horizontal:
@@ -2034,6 +2048,98 @@ class MainWindow(QMainWindow):
         heading.setObjectName("sectionTitle")
         layout.addWidget(heading)
         return frame
+
+    def _habilitar_herramientas_tabla(self, table: QTableWidget):
+        buscador = QLineEdit()
+        buscador.setPlaceholderText("Buscar en la tabla…")
+        buscador.setClearButtonEnabled(True)
+        buscador.setObjectName("tableSearch")
+        buscador.textChanged.connect(lambda texto, target=table: self._filtrar_tabla(target, texto))
+        table._search_edit = buscador
+        barra = QWidget()
+        barra_layout = QHBoxLayout(barra)
+        barra_layout.setContentsMargins(0, 0, 0, 0)
+        barra_layout.setSpacing(8)
+        boton_exportar = QPushButton("Exportar a Excel")
+        boton_exportar.setObjectName("secondaryButton")
+        boton_exportar.clicked.connect(lambda _checked=False, target=table: self._exportar_tabla_excel(target))
+        boton_copiar = QPushButton("Copiar selección")
+        boton_copiar.setObjectName("secondaryButton")
+        boton_copiar.clicked.connect(lambda _checked=False, target=table: self._copiar_tabla(target))
+        barra_layout.addWidget(buscador, 1)
+        barra_layout.addWidget(boton_copiar)
+        barra_layout.addWidget(boton_exportar)
+        table._search_bar = barra
+        QTimer.singleShot(0, lambda target=table: self._insertar_buscador_tabla(target))
+
+    @staticmethod
+    def _insertar_buscador_tabla(table: QTableWidget):
+        if not table.parentWidget() or not table._search_bar:
+            return
+        layout = table.parentWidget().layout()
+        if layout and layout.indexOf(table) >= 0:
+            layout.insertWidget(layout.indexOf(table), table._search_bar)
+
+    @staticmethod
+    def _filtrar_tabla(table: QTableWidget, texto: str):
+        query = texto.strip().casefold()
+        visibles = 0
+        for row in range(table.rowCount()):
+            values = [table.item(row, col).text() if table.item(row, col) else ""
+                      for col in range(table.columnCount())]
+            found = not query or any(query in value.casefold() for value in values)
+            table.setRowHidden(row, not found)
+            visibles += found
+        if hasattr(table, "_search_edit"):
+            table._search_edit.setToolTip(
+                f"{visibles} coincidencias" if query else "Buscar en todas las columnas"
+            )
+
+    def _menu_herramientas_tabla(self, table: QTableWidget, position):
+        return
+
+    def _copiar_tabla(self, table: QTableWidget):
+        selected = table.selectedIndexes()
+        if not selected:
+            self.status.setText("Selecciona las celdas que quieres copiar.")
+            return
+        rows = sorted({index.row() for index in selected})
+        cols = sorted({index.column() for index in selected})
+        text = "\n".join("\t".join(
+            table.item(row, col).text() if table.item(row, col) else ""
+            for col in cols) for row in rows)
+        QApplication.clipboard().setText(text)
+        self.status.setText("Selección copiada al portapapeles.")
+
+    def _exportar_tabla_excel(self, table: QTableWidget):
+        path, _ = QFileDialog.getSaveFileName(
+            self, "Exportar tabla a Excel", "tabla.xlsx", "Libro de Excel (*.xlsx)"
+        )
+        if not path:
+            return
+        destino = Path(path)
+        if destino.suffix.casefold() != ".xlsx":
+            destino = destino.with_suffix(".xlsx")
+        book = Workbook()
+        sheet = book.active
+        sheet.title = "Datos"
+        sheet.append([table.horizontalHeaderItem(c).text()
+                      if table.horizontalHeaderItem(c) else f"Columna {c + 1}"
+                      for c in range(table.columnCount())])
+        for row in range(table.rowCount()):
+            sheet.append([table.item(row, col).text() if table.item(row, col)
+                          else (table.cellWidget(row, col).text()
+                                if isinstance(table.cellWidget(row, col), QPushButton) else "")
+                          for col in range(table.columnCount())])
+        sheet.freeze_panes = "A2"
+        sheet.auto_filter.ref = sheet.dimensions
+        for column in sheet.columns:
+            letter = column[0].column_letter
+            width = min(60, max(12, max(len(str(cell.value or "")) for cell in column) + 2))
+            sheet.column_dimensions[letter].width = width
+        book.save(destino)
+        book.close()
+        self.status.setText(f"Tabla exportada: {destino.name}")
 
     # Helpers visuales para filas de archivo, mensajes y selección de salida.
     def _file_row(
@@ -2609,6 +2715,7 @@ class MainWindow(QMainWindow):
         headers = group["headers"]
         details = group["details"]
         table = QTableWidget(len(details), len(headers))
+        self._habilitar_herramientas_tabla(table)
         table.setHorizontalHeaderLabels(headers)
         table.verticalHeader().setVisible(False)
         table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
@@ -2714,7 +2821,9 @@ class MainWindow(QMainWindow):
             self.analyze_sga_matrix_button.setEnabled(True)
 
     def _set_sga_matrix_status(self, message: str, severity: str):
-        self.status.setText(message)
+        self.sga_matrix_status_label.setText(message)
+        if self.views.currentIndex() == 5:
+            self.status.setText(message)
         self.status.setProperty("severity", severity)
         self.status.style().unpolish(self.status)
         self.status.style().polish(self.status)
@@ -2749,8 +2858,15 @@ class MainWindow(QMainWindow):
         if not hasattr(self, "sga_matrix_changes_table"):
             return
         self.sga_matrix_changes_table.setRowCount(0)
-        self.sga_matrix_sga_count_badge.setText("SGA: — cargos")
-        self.sga_matrix_matrix_count_badge.setText("Matriz: — cargos")
+        for content, origin, badge in (
+            (self.sga_compare_text.toPlainText(), "el SGA", self.sga_matrix_sga_count_badge),
+            (self.sga_matrix_compare_text.toPlainText(), "la matriz", self.sga_matrix_matrix_count_badge),
+        ):
+            try:
+                count = len({cargo.casefold().strip() for _, cargo, _ in _leer_texto_delimitado(content, origin)}) if content.strip() else 0
+                badge.setText(f"{'SGA' if origin == 'el SGA' else 'Matriz'}: {count} cargos")
+            except ValueError:
+                badge.setText("SGA: — cargos" if origin == "el SGA" else "Matriz: — cargos")
         self._set_sga_matrix_status(
             "Datos modificados. Pulsa Analizar para revisar las diferencias.", ""
         )
