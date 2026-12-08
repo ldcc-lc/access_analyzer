@@ -183,17 +183,29 @@ La matriz interna usa por defecto la hoja `Matriz de Accesos` y el cargo en la c
 
 ## Instalación y ejecución
 
-Se recomienda Python 3.11 o posterior.
+Para preparar el proyecto en otra computadora Windows necesitas Git y Python 3.11 o posterior. La plantilla institucional y los recursos gráficos están incluidos en el repositorio. Los archivos de trabajo institucionales, matrices, TXT y PDF no se publican en Git; cópialos a la computadora destino desde su ubicación autorizada.
 
 ### Windows (PowerShell)
 
-Abre PowerShell en la carpeta raíz del proyecto. Para crear el entorno, instalar las dependencias y abrir la aplicación gráfica:
+Desde la carpeta del proyecto, crea un entorno de Python e instala las dependencias:
 
 ```powershell
 py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Inicia la interfaz:
+
+```powershell
 .\.venv\Scripts\python.exe interfaz.py
+```
+
+Si prefieres activar el entorno primero, ejecuta estos comandos desde la raíz del proyecto:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python interfaz.py
 ```
 
 Para generar el ejecutable de Windows:
@@ -202,11 +214,19 @@ Para generar el ejecutable de Windows:
 py -3 ejecutable.py
 ```
 
+Con el entorno `.venv` activado, también puedes generarlo con:
+
+```powershell
+python ejecutable.py
+```
+
 El script instala las dependencias de compilación en `.venv-build-windows` y deja el ejecutable en `dist/AnalizadorDeAccesos.exe`. Para abrirlo:
 
 ```powershell
 .\dist\AnalizadorDeAccesos.exe
 ```
+
+El ejecutable se puede iniciar desde la consola con `.\dist\AnalizadorDeAccesos.exe`, aunque `.venv` esté activado; no necesita usar el Python del entorno.
 
 La compilación necesita `plantilla/plantilla informe.xlsx` y los recursos de `assets/`; deben estar presentes en el proyecto. La plantilla también se incluye dentro del ejecutable.
 
