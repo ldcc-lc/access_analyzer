@@ -13,6 +13,7 @@ from openpyxl import load_workbook
 
 _TIPO_HEADERS = ("tipo", "categoria", "rubro", "regimen")
 _CARGO_HEADERS = ("cargo", "puesto", "denominacion", "nombrecargo")
+_GERENCIA_HEADERS = ("gerencia", "jefatura", "unidad")
 _VALOR_HEADERS = (
     "estado", "valor", "rol", "acceso", "habilitado", "marca", "activo"
 )
@@ -34,14 +35,17 @@ _NO_ACCESO_KEYS = {_clave(item) for item in _NO_ACCESO}
 
 def _tipo_visible(value) -> str:
     text = _texto(value)
-    return "General" if text in {"", "-", "—", "–"} else text
+    return text
 
 
 def _es_encabezado(row) -> bool:
     values = {_clave(value) for value in row if _texto(value)}
     has_cargo = any(any(token in value for token in _CARGO_HEADERS) for value in values)
-    has_value = any(any(token in value for token in _VALOR_HEADERS) for value in values)
-    return has_cargo and has_value
+    has_comparable = any(
+        any(token in value for token in (*_GERENCIA_HEADERS, *_VALOR_HEADERS))
+        for value in values
+    )
+    return has_cargo and has_comparable
 
 
 def _registros_con_encabezado(rows, header_index: int):
@@ -58,6 +62,7 @@ def _registros_con_encabezado(rows, header_index: int):
     if cargo_col is None:
         return []
     tipo_col = find_column(_TIPO_HEADERS)
+    gerencia_col = find_column(_GERENCIA_HEADERS)
     valor_col = find_column(_VALOR_HEADERS)
     records = []
     for row in rows[header_index + 1:]:
@@ -66,9 +71,15 @@ def _registros_con_encabezado(rows, header_index: int):
         cargo = _texto(row[cargo_col])
         if not cargo:
             continue
-        tipo = _tipo_visible(row[tipo_col] if tipo_col is not None and tipo_col < len(row) else "")
+        tipo = _tipo_visible(
+            row[tipo_col] if tipo_col is not None and tipo_col < len(row) else ""
+        )
+        gerencia = (
+            _texto(row[gerencia_col])
+            if gerencia_col is not None and gerencia_col < len(row) else ""
+        )
         valor = _texto(row[valor_col]) if valor_col is not None and valor_col < len(row) else ""
-        records.append((tipo, cargo, valor))
+        records.append((tipo, cargo, gerencia, valor))
     return records
 
 
@@ -82,14 +93,20 @@ def _registros_sin_encabezado(rows):
         if not values:
             continue
         if len(values) == 1:
-            tipo, cargo, valor = "General", _texto(values[0]), ""
+            tipo, cargo, gerencia, valor = "General", _texto(values[0]), "", ""
         elif len(values) == 2:
-            tipo, cargo, valor = "General", _texto(values[0]), _texto(values[1])
+            tipo, cargo, gerencia, valor = (
+                "General", _texto(values[0]), "", _texto(values[1])
+            )
+        elif len(values) == 3:
+            tipo, cargo = _tipo_visible(values[0]), _texto(values[1])
+            gerencia, valor = "", _texto(values[2])
         else:
             tipo, cargo = _tipo_visible(values[0]), _texto(values[1])
-            valor = " | ".join(_texto(item) for item in values[2:] if _texto(item))
+            gerencia = _texto(values[2])
+            valor = " | ".join(_texto(item) for item in values[3:] if _texto(item))
         if cargo and _clave(cargo) not in {"cargo", "puesto", "tipo"}:
-            records.append((tipo, cargo, valor))
+            records.append((tipo, cargo, gerencia, valor))
     return records
 
 
@@ -109,7 +126,7 @@ def _leer_excel(path: Path):
                     tipo = _tipo_visible(sheet.cell(row_number, 1).value)
                     cargo = _texto(sheet.cell(row_number, 2).value)
                     if cargo:
-                        records.append((tipo, cargo, "X"))
+                        records.append((tipo, cargo, "", "X"))
                 continue
 
             # Trabaja solo con celdas que contienen datos: algunos libros tienen
@@ -214,10 +231,10 @@ def _alias_groups(pairs):
 def _indexar(records, cargo_aliases):
     indexed = defaultdict(list)
     display = {}
-    for tipo, cargo, valor in records:
+    for tipo, cargo, gerencia, valor in records:
         cargo_key = _clave(cargo)
         key = (_clave(tipo), cargo_aliases.get(cargo_key, cargo_key))
-        indexed[key].append(valor)
+        indexed[key].append((gerencia, valor))
         display[key] = (tipo, cargo)
     return indexed, display
 
@@ -246,11 +263,18 @@ def _valor_key(value: str, value_aliases):
     return _valor_atom_key(value, value_aliases)
 
 
+def _unir_campos(records, field_index):
+    return "; ".join(dict.fromkeys(value for record in records
+                                     if (value := record[field_index])))
+
+
 def _comparar_registros(
-    sga_records, matrix_records, equivalencias_valores, equivalencias_cargos
+    sga_records, matrix_records, equivalencias_valores, equivalencias_cargos,
+    equivalencias_gerencias=(),
 ):
     value_aliases = _alias_groups(equivalencias_valores)
     cargo_aliases = _alias_groups(equivalencias_cargos)
+    gerencia_aliases = _alias_groups(equivalencias_gerencias)
     sga, sga_display = _indexar(sga_records, cargo_aliases)
     matrix, matrix_display = _indexar(matrix_records, cargo_aliases)
     changes = []
@@ -259,26 +283,35 @@ def _comparar_registros(
         sga_values = sga.get(key, [])
         matrix_values = matrix.get(key, [])
         tipo, cargo = sga_display.get(key) or matrix_display[key]
+        gerencia_sga = _unir_campos(sga_values, 0)
+        gerencia_matriz = _unir_campos(matrix_values, 0)
+        valor_sga = _unir_campos(sga_values, 1)
+        valor_matriz = _unir_campos(matrix_values, 1)
         if not sga_values:
-            changes.append({
-                "categoria": "Falta en SGA", "tipo": tipo, "cargo": cargo,
-                "valor_sga": "", "valor_matriz": "; ".join(matrix_values),
-            })
-            continue
-        if not matrix_values:
-            changes.append({
-                "categoria": "Falta en matriz", "tipo": tipo, "cargo": cargo,
-                "valor_sga": "; ".join(sga_values), "valor_matriz": "",
-            })
-            continue
-        sga_keys = {_valor_key(value, value_aliases) for value in sga_values}
-        matrix_keys = {_valor_key(value, value_aliases) for value in matrix_values}
+            category = "Falta en SGA"
+        elif not matrix_values:
+            category = "Falta en matriz"
+        else:
+            sga_roles = {_valor_key(value, value_aliases) for _, value in sga_values}
+            matrix_roles = {_valor_key(value, value_aliases) for _, value in matrix_values}
+            sga_gerencias = {
+                gerencia_aliases.get(_clave(gerencia), _clave(gerencia))
+                for gerencia, _ in sga_values if _texto(gerencia)
+            }
+            matrix_gerencias = {
+                gerencia_aliases.get(_clave(gerencia), _clave(gerencia))
+                for gerencia, _ in matrix_values if _texto(gerencia)
+            }
+            gerencia_difiere = sga_gerencias != matrix_gerencias
+            category = (
+                "Coincide"
+                if sga_roles == matrix_roles and not gerencia_difiere
+                else "Valor distinto"
+            )
         changes.append({
-            "categoria": "Coincide" if sga_keys == matrix_keys else "Valor distinto",
-            "tipo": tipo,
-            "cargo": cargo,
-            "valor_sga": "; ".join(sga_values),
-            "valor_matriz": "; ".join(matrix_values),
+            "categoria": category, "tipo": tipo, "cargo": cargo,
+            "gerencia_sga": gerencia_sga, "gerencia_matriz": gerencia_matriz,
+            "valor_sga": valor_sga, "valor_matriz": valor_matriz,
         })
     return changes
 
@@ -288,6 +321,7 @@ def comparar_sga_matriz(
     matriz_path: str | Path,
     equivalencias_valores=(),
     equivalencias_cargos=(),
+    equivalencias_gerencias=(),
 ):
     """Compara listados leídos desde archivos."""
     return _comparar_registros(
@@ -295,7 +329,55 @@ def comparar_sga_matriz(
         _leer_archivo(Path(matriz_path)),
         equivalencias_valores,
         equivalencias_cargos,
+        equivalencias_gerencias,
     )
+
+
+def analizar_sga_matriz_registros(
+    sga_records, matrix_records, equivalencias_valores=(), equivalencias_cargos=(),
+    equivalencias_gerencias=(),
+):
+    """Compara registros (tipo, cargo, gerencia, rol) ya ordenados por columnas."""
+    sga_records = [
+        (_tipo_visible(tipo), _texto(cargo), _texto(gerencia), _texto(rol))
+        for tipo, cargo, gerencia, rol in sga_records if _texto(cargo)
+    ]
+    matrix_records = [
+        (_tipo_visible(tipo), _texto(cargo), _texto(gerencia), _texto(rol))
+        for tipo, cargo, gerencia, rol in matrix_records if _texto(cargo)
+    ]
+    if not sga_records:
+        raise ValueError("No hay cargos en la tabla SGA.")
+    if not matrix_records:
+        raise ValueError("No hay cargos en la tabla de la matriz.")
+    return {
+        "cambios": _comparar_registros(
+            sga_records, matrix_records, equivalencias_valores, equivalencias_cargos,
+            equivalencias_gerencias
+        ),
+        "total_sga": len({_clave(cargo) for _, cargo, _, _ in sga_records}),
+        "total_matriz": len({_clave(cargo) for _, cargo, _, _ in matrix_records}),
+    }
+
+
+def analizar_sga_matriz_archivos(
+    sga_path: str | Path,
+    matriz_path: str | Path,
+    equivalencias_valores=(),
+    equivalencias_cargos=(),
+    equivalencias_gerencias=(),
+):
+    """Lee dos libros directamente, sin depender del texto del portapapeles."""
+    sga_records = _leer_archivo(Path(sga_path))
+    matrix_records = _leer_archivo(Path(matriz_path))
+    return {
+        "cambios": _comparar_registros(
+            sga_records, matrix_records, equivalencias_valores, equivalencias_cargos,
+            equivalencias_gerencias
+        ),
+        "total_sga": len({_clave(cargo) for _, cargo, _, _ in sga_records}),
+        "total_matriz": len({_clave(cargo) for _, cargo, _, _ in matrix_records}),
+    }
 
 
 def comparar_sga_matriz_pegado(
@@ -303,6 +385,7 @@ def comparar_sga_matriz_pegado(
     matriz_text: str,
     equivalencias_valores=(),
     equivalencias_cargos=(),
+    equivalencias_gerencias=(),
 ):
     """Compara tablas tabuladas copiadas y pegadas desde ambas aplicaciones."""
     return analizar_sga_matriz_pegado(
@@ -310,6 +393,7 @@ def comparar_sga_matriz_pegado(
         matriz_text,
         equivalencias_valores,
         equivalencias_cargos,
+        equivalencias_gerencias,
     )["cambios"]
 
 
@@ -318,6 +402,7 @@ def analizar_sga_matriz_pegado(
     matriz_text: str,
     equivalencias_valores=(),
     equivalencias_cargos=(),
+    equivalencias_gerencias=(),
 ):
     """Devuelve diferencias y totales de cargos únicos de ambas fuentes."""
     sga_records = _leer_texto_delimitado(sga_text, "el SGA")
@@ -328,7 +413,8 @@ def analizar_sga_matriz_pegado(
             matrix_records,
             equivalencias_valores,
             equivalencias_cargos,
+            equivalencias_gerencias,
         ),
-        "total_sga": len({_clave(cargo) for _, cargo, _ in sga_records}),
-        "total_matriz": len({_clave(cargo) for _, cargo, _ in matrix_records}),
+        "total_sga": len({_clave(cargo) for _, cargo, _, _ in sga_records}),
+        "total_matriz": len({_clave(cargo) for _, cargo, _, _ in matrix_records}),
     }

@@ -108,6 +108,13 @@ def generar_reporte(resultado: dict, archivos: dict, salida: str | Path,
                 [_fila_temporal(o, incluir_oficina)
                  for o in temporales])
             _colorear_categorias(obs_temporales, temporales, fuente_personas)
+            # Conserva el resaltado del Excel temporal para identificar qu? cargos se comparan.
+            for row_number, observacion in enumerate(temporales, 2):
+                for column, key in ((5, "cargo_actual_pintado"),
+                                    (6, "cargo_designado_pintado")):
+                    if observacion.get(key):
+                        obs_temporales.cell(row_number, column).fill = PatternFill(
+                            "solid", fgColor="00FF00")
         normales = [o for o in filas_sistema if o["categoria"] not in temporal_cats]
         _colorear_categorias(obs, normales, fuente_personas)
 

@@ -276,7 +276,7 @@ def _fila(categoria: str, dominios: list[Grupo], interno: Grupo | None,
         "filas_dominio": ", ".join(str(f) for g in dominios for f in g.filas),
         "filas_internos": ", ".join(map(str, interno.filas)) if interno else "",
         "resaltar_telefono_dominio": bool(interno and any(
-            not g.telefonos for g in dominios)),
+            g.telefonos != interno.telefonos for g in dominios)),
     }
 
 
@@ -450,22 +450,55 @@ def analizar_telefonia(dominio_path: str | Path, internos_path: str | Path,
 
 def guardar_reporte_telefonia(analisis: dict, salida: str | Path) -> Path:
     libro = Workbook()
-    for titulo, registros in (("Observaciones", analisis["observaciones"]),
-                               ("Inventario completo", analisis["inventario"])):
-        hoja = libro.active if titulo == "Observaciones" else libro.create_sheet()
+    inventario_fields = [campo for campo, _ in CAMPOS_RESULTADO[:7]]
+    campos_internos = ("categoria", "nombre_isabel", "telefono_isabel")
+    inventario = list(analisis.get("inventario", ()))
+    categoria_generico = "Nombre gen\u00e9rico"
+
+    hojas = (
+        ("Inventario completo", inventario, inventario_fields),
+        (
+            "Usuarios Baja",
+            [r for r in inventario if r.get("categoria") == "Posible usuario baja"],
+            campos_internos,
+        ),
+        (
+            "Doble Interno",
+            [
+                r for r in inventario
+                if len([t for t in str(r.get("telefono_isabel", "")).split("-") if t]) > 1
+            ],
+            campos_internos,
+        ),
+        (
+            "Nombre Generico",
+            [r for r in inventario if r.get("categoria") == categoria_generico],
+            campos_internos,
+        ),
+    )
+
+    for indice, (titulo, registros, campos) in enumerate(hojas):
+        hoja = libro.active if indice == 0 else libro.create_sheet()
         hoja.title = titulo
-        hoja.append([titulo_campo for _, titulo_campo in CAMPOS_RESULTADO])
+        etiquetas = dict(CAMPOS_RESULTADO)
+        hoja.append([
+            etiquetas[campo].replace("Internos", "Isabel")
+            if campo in campos_internos else etiquetas[campo]
+            for campo in campos
+        ])
         for registro in registros:
-            hoja.append([registro.get(campo, "") for campo, _ in CAMPOS_RESULTADO])
-            # Los nombres y logins se escriben como texto, incluso si empiezan por '='.
+            hoja.append([registro.get(campo, "") for campo in campos])
             for celda in hoja[hoja.max_row]:
                 celda.data_type = "s"
-            if registro.get("resaltar_telefono_dominio"):
-                hoja.cell(hoja.max_row, 4).fill = PatternFill(
-                    "solid", fgColor=COLOR_TELEFONO_FALTANTE)
+            if "telefono_dominio" in campos and registro.get("resaltar_telefono_dominio"):
+                columna = campos.index("telefono_dominio") + 1
+                hoja.cell(hoja.max_row, columna).fill = PatternFill(
+                    "solid", fgColor=COLOR_TELEFONO_FALTANTE
+                )
         if not registros:
-            hoja.append(["Sin observaciones"])
+            hoja.append(["Sin registros"])
         _formatear_hoja(hoja)
+
     destino = Path(salida)
     destino.parent.mkdir(parents=True, exist_ok=True)
     libro.save(destino)

@@ -1,14 +1,17 @@
-﻿"""Interfaz de escritorio para seleccionar archivos y ejecutar la revisión."""
+"""Interfaz de escritorio para seleccionar archivos y ejecutar la revisión."""
 
 from __future__ import annotations
 
 import os
 import json
+import csv
+from io import StringIO
 import shutil
 import sys
 import tempfile
 from collections import defaultdict
 from dataclasses import fields, replace
+from html.parser import HTMLParser
 from datetime import date
 from pathlib import Path
 
@@ -58,12 +61,16 @@ from src.sistemas_externos.asfi import ASFIConfig
 from src.sistemas_externos.comun import SistemaExternoConfig
 from src.sistemas_externos.infocred import INFOCREDConfig
 from src.sistema_telefonia import (
-    CAMPOS_RESULTADO, COLORES_CATEGORIA, CATEGORIAS_SOLO_REPORTE,
-    COLOR_TELEFONO_FALTANTE, TelefoniaConfig,
-    analizar_telefonia, guardar_reporte_telefonia,
+    CAMPOS_RESULTADO,
+    COLORES_CATEGORIA,
+    CATEGORIAS_SOLO_REPORTE,
+    COLOR_TELEFONO_FALTANTE,
+    TelefoniaConfig,
+    analizar_telefonia,
+    guardar_reporte_telefonia,
 )
 from src.analisis_matrices import comparar_matrices
-from src.sga_matriz import analizar_sga_matriz_pegado
+from src.sga_matriz import analizar_sga_matriz_registros
 from src.sga_matriz.comparador import _leer_texto_delimitado
 from src.conversor_pdf_excel import (
     convertir_pdf_a_excel,
@@ -93,6 +100,117 @@ def _crear_ruta_temporal_excel(prefijo: str) -> Path:
 
 
 # Widgets reutilizables para selección de archivos, rutas y configuraciones.
+class _ClipboardTableParser(HTMLParser):
+    """Convierte la tabla HTML copiada desde Excel en filas y celdas seguras."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.table_depth = 0
+        self.in_row = False
+        self.in_cell = False
+        self.cell_parts = []
+        self.current_row = []
+        self.rows = []
+
+    def handle_starttag(self, tag, attrs):
+        tag = tag.casefold()
+        if tag == "table":
+            self.table_depth += 1
+        elif self.table_depth and tag == "tr":
+            self.in_row = True
+            self.current_row = []
+        elif self.in_row and tag in {"td", "th"}:
+            self.in_cell = True
+            self.cell_parts = []
+        elif self.in_cell and tag in {"br", "p", "div"}:
+            self.cell_parts.append(" ")
+
+    def handle_endtag(self, tag):
+        tag = tag.casefold()
+        if tag in {"td", "th"} and self.in_cell:
+            self.current_row.append(" ".join("".join(self.cell_parts).split()))
+            self.in_cell = False
+        elif tag == "tr" and self.in_row:
+            while self.current_row and not self.current_row[-1]:
+                self.current_row.pop()
+            if any(self.current_row):
+                self.rows.append(self.current_row)
+            self.in_row = False
+        elif tag == "table" and self.table_depth:
+            self.table_depth -= 1
+
+    def handle_data(self, data):
+        if self.in_cell:
+            self.cell_parts.append(data)
+
+
+class TablePasteTextEdit(QPlainTextEdit):
+    """Al pegar desde Excel conserva celdas y aplana saltos de l\u00ednea internos."""
+
+    def insertFromMimeData(self, source):
+        if source.hasHtml():
+            parser = _ClipboardTableParser()
+            parser.feed(source.html())
+            if parser.rows:
+                self.insertPlainText("\n".join("\t".join(row) for row in parser.rows))
+                return
+        super().insertFromMimeData(source)
+
+
+class SgaPasteTable(QTableWidget):
+    """Tabla editable que pega rangos Excel respetando filas y columnas."""
+
+    COLUMN_HEADERS = ("Tipo", "Cargo", "Gerencia/Jefatura", "Rol")
+
+    def __init__(self, parent=None):
+        super().__init__(12, 4, parent)
+        self.setHorizontalHeaderLabels(self.COLUMN_HEADERS)
+        self.verticalHeader().setVisible(False)
+        self.setAlternatingRowColors(True)
+        self.setWordWrap(True)
+        self.setTextElideMode(Qt.TextElideMode.ElideNone)
+        self.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectItems)
+        self.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
+        self.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        self.setMinimumHeight(220)
+
+    def keyPressEvent(self, event):
+        if (event.key() == Qt.Key.Key_V
+                and event.modifiers() & Qt.KeyboardModifier.ControlModifier):
+            mime = QApplication.clipboard().mimeData()
+            rows = []
+            if mime.hasHtml():
+                parser = _ClipboardTableParser()
+                parser.feed(mime.html())
+                rows = parser.rows
+            if not rows and mime.hasText():
+                try:
+                    rows = list(csv.reader(StringIO(mime.text()), delimiter="\t"))
+                except csv.Error:
+                    rows = []
+            if rows:
+                self._insert_rows(rows)
+                return
+        super().keyPressEvent(event)
+
+    def _insert_rows(self, rows):
+        start_row = max(0, self.currentRow())
+        start_column = max(0, self.currentColumn())
+        for offset, values in enumerate(rows):
+            row = start_row + offset
+            if row >= self.rowCount():
+                self.insertRow(self.rowCount())
+            for column_offset, value in enumerate(values):
+                column = start_column + column_offset
+                if column >= self.columnCount():
+                    continue
+                if value is None or not str(value).strip():
+                    self.takeItem(row, column)
+                else:
+                    self.setItem(row, column, QTableWidgetItem(str(value).strip()))
+        self.resizeRowsToContents()
+
+
 class DropPathEdit(QLineEdit):
     """Zona compacta para arrastrar un archivo; nunca muestra su ruta."""
 
@@ -202,9 +320,7 @@ class SalarHistoryDialog(QDialog):
     def _browse(self):
         window = self.parent()
         last_directory = getattr(window, "_last_dialog_directory", None)
-        initial_directory = (
-            str(last_directory()) if callable(last_directory) else ""
-        )
+        initial_directory = str(last_directory()) if callable(last_directory) else ""
         current_path = self.file_edit.file_path().strip()
         if current_path and Path(current_path).is_file():
             initial_directory = str(Path(current_path).parent)
@@ -415,8 +531,11 @@ class SourceConfigDialog(QDialog):
         for field in fields(config):
             if field.name == "nombre_sistema":
                 continue
-            if (isinstance(config, TelefoniaConfig) and field.name == "campo_login"
-                    and config.campo_login is None):
+            if (
+                isinstance(config, TelefoniaConfig)
+                and field.name == "campo_login"
+                and config.campo_login is None
+            ):
                 continue
             value = getattr(config, field.name)
             if isinstance(value, tuple):
@@ -470,9 +589,11 @@ class SourceConfigDialog(QDialog):
                 ):
                     values[name] = None
                     continue
-                if (isinstance(self.config, SistemaExternoConfig)
-                        and name in {"campo_nombre", "campo_estado"}
-                        and not value):
+                if (
+                    isinstance(self.config, SistemaExternoConfig)
+                    and name in {"campo_nombre", "campo_estado"}
+                    and not value
+                ):
                     values[name] = None
                     continue
                 if not value.isdigit() or (
@@ -521,9 +642,11 @@ class SourceConfigDialog(QDialog):
                 )
                 edit.setFocus()
                 return
-            elif (name == "estado_inactivo"
-                    and isinstance(self.config, SistemaExternoConfig)
-                    and values.get("campo_estado") is None):
+            elif (
+                name == "estado_inactivo"
+                and isinstance(self.config, SistemaExternoConfig)
+                and values.get("campo_estado") is None
+            ):
                 values[name] = ""
                 continue
             elif not value:
@@ -561,8 +684,12 @@ class SourceConfigDialog(QDialog):
             return
         if isinstance(self.config, SistemaExternoConfig) and any(
             value is not None and value > values["campos_txt"]
-            for value in (values["campo_correo"], values["campo_nombre"],
-                          values["campo_rol"], values["campo_estado"])
+            for value in (
+                values["campo_correo"],
+                values["campo_nombre"],
+                values["campo_rol"],
+                values["campo_estado"],
+            )
         ):
             QMessageBox.warning(
                 self,
@@ -570,9 +697,11 @@ class SourceConfigDialog(QDialog):
                 "Los campos configurados deben caber dentro del TXT.",
             )
             return
-        if (isinstance(self.config, SistemaExternoConfig)
-                and values["campo_estado"] is not None
-                and not values["estado_inactivo"].strip()):
+        if (
+            isinstance(self.config, SistemaExternoConfig)
+            and values["campo_estado"] is not None
+            and not values["estado_inactivo"].strip()
+        ):
             QMessageBox.warning(
                 self,
                 "Configuración inválida",
@@ -723,7 +852,9 @@ class MatrixComparisonWorker(QThread):
 
     def run(self):
         try:
-            output, count = comparar_matrices(self.old_file, self.new_file, self.output_file)
+            output, count = comparar_matrices(
+                self.old_file, self.new_file, self.output_file
+            )
             self.completed.emit(str(output), count)
         except Exception as exc:
             self.output_file.unlink(missing_ok=True)
@@ -782,10 +913,10 @@ class SintesisExcelWorker(QThread):
 class SgaMatrixEquivalencesDialog(QDialog):
     """Permite definir textos equivalentes entre las dos fuentes."""
 
-    def __init__(self, value_pairs, cargo_pairs, parent=None):
+    def __init__(self, value_pairs, cargo_pairs, gerencia_pairs=(), parent=None):
         super().__init__(parent)
         self.setWindowTitle("Coincidencias entre SGA y matriz")
-        self.resize(760, 650)
+        self.resize(800, 760)
         layout = QVBoxLayout(self)
         layout.setSpacing(10)
 
@@ -808,6 +939,12 @@ class SgaMatrixEquivalencesDialog(QDialog):
             "EQUIVALENCIAS DE CARGOS",
             ("Cargo SGA", "Cargo matriz"),
             cargo_pairs,
+        )
+        self.gerencia_table = self._add_section(
+            layout,
+            "EQUIVALENCIAS DE GERENCIA/JEFATURA",
+            ("Gerencia/Jefatura SGA", "Gerencia/Jefatura matriz"),
+            gerencia_pairs,
         )
 
         buttons = QDialogButtonBox()
@@ -843,7 +980,9 @@ class SgaMatrixEquivalencesDialog(QDialog):
 
         actions = QHBoxLayout()
         add_button = QPushButton("Agregar equivalencia")
-        add_button.clicked.connect(lambda _checked=False, target=table: self._append_pair(target))
+        add_button.clicked.connect(
+            lambda _checked=False, target=table: self._append_pair(target)
+        )
         actions.addWidget(add_button)
         remove_button = QPushButton("Quitar seleccionada")
         remove_button.clicked.connect(
@@ -884,6 +1023,7 @@ class SgaMatrixEquivalencesDialog(QDialog):
         return {
             "valores": self._read_pairs(self.value_table),
             "cargos": self._read_pairs(self.cargo_table),
+            "gerencias": self._read_pairs(self.gerencia_table),
         }
 
 
@@ -931,6 +1071,7 @@ class MainWindow(QMainWindow):
         defaults = {
             "valores": [("Habilitado", "X")],
             "cargos": [],
+            "gerencias": [],
         }
         for name in defaults:
             stored = self.settings.value(f"sga_matriz/equivalencias_{name}", "")
@@ -995,8 +1136,11 @@ class MainWindow(QMainWindow):
         self.settings.beginGroup(f"fuentes/{name}")
         changes = {}
         for field in fields(default):
-            if (isinstance(default, TelefoniaConfig) and field.name == "campo_login"
-                    and default.campo_login is None):
+            if (
+                isinstance(default, TelefoniaConfig)
+                and field.name == "campo_login"
+                and default.campo_login is None
+            ):
                 continue
             if not self.settings.contains(field.name):
                 continue
@@ -1009,10 +1153,13 @@ class MainWindow(QMainWindow):
                     )
                 else:
                     value = tuple(int(part) for part in value)
-            elif (field.name in {
-                "campo_oficina", "campo_gerencia", "campo_correo", "campo_carnet",
+            elif field.name in {
+                "campo_oficina",
+                "campo_gerencia",
+                "campo_correo",
+                "campo_carnet",
                 "campo_estado",
-            } or (field.name == "campo_nombre" and current is None)):
+            } or (field.name == "campo_nombre" and current is None):
                 value = (
                     int(value)
                     if str(value or "").strip()
@@ -1363,7 +1510,9 @@ class MainWindow(QMainWindow):
         self.show_telephony_button.setObjectName("analyzeButton")
         self.show_telephony_button.setMinimumHeight(46)
         self.show_telephony_button.clicked.connect(self._show_telephony_analysis)
-        telephony_actions.addWidget(self.show_telephony_button, 1, Qt.AlignmentFlag.AlignTop)
+        telephony_actions.addWidget(
+            self.show_telephony_button, 1, Qt.AlignmentFlag.AlignTop
+        )
         self.generate_telephony_button = QPushButton("▣   Generar reporte")
         self.generate_telephony_button.setObjectName("analyzeButton")
         self.generate_telephony_button.setMinimumHeight(46)
@@ -1379,7 +1528,9 @@ class MainWindow(QMainWindow):
         telephony_card.layout().addLayout(telephony_actions)
         telephony_page_layout.addWidget(telephony_card, 0, Qt.AlignmentFlag.AlignTop)
         telephony_results_card = self._card("RESULTADOS DE LA REVISIÓN")
-        self.telephony_summary_label = QLabel("Carga Dominio e Internos y pulsa Mostrar análisis.")
+        self.telephony_summary_label = QLabel(
+            "Carga Dominio e Internos y pulsa Mostrar análisis."
+        )
         self.telephony_summary_label.setObjectName("hint")
         self.telephony_summary_label.setWordWrap(True)
         telephony_results_card.layout().addWidget(self.telephony_summary_label)
@@ -1387,11 +1538,16 @@ class MainWindow(QMainWindow):
         self.telephony_show_matches.toggled.connect(self._populate_telephony_table)
         telephony_results_card.layout().addWidget(self.telephony_show_matches)
         self.telephony_table = QTableWidget(0, 7)
-        self._habilitar_herramientas_tabla(self.telephony_table)
-        self.telephony_table.setHorizontalHeaderLabels([title for _, title in CAMPOS_RESULTADO[:7]])
+        self.telephony_table.setHorizontalHeaderLabels(
+            [title for _, title in CAMPOS_RESULTADO[:7]]
+        )
         self.telephony_table.verticalHeader().setVisible(False)
-        self.telephony_table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
-        self.telephony_table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
+        self.telephony_table.setEditTriggers(
+            QAbstractItemView.EditTrigger.NoEditTriggers
+        )
+        self.telephony_table.setSelectionBehavior(
+            QAbstractItemView.SelectionBehavior.SelectRows
+        )
         self.telephony_table.setAlternatingRowColors(True)
         self.telephony_table.setWordWrap(True)
         self.telephony_table.setTextElideMode(Qt.TextElideMode.ElideNone)
@@ -1400,7 +1556,9 @@ class MainWindow(QMainWindow):
         telephony_header.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
         for column, width in enumerate((185, 240, 130, 155, 240, 155, 420)):
             self.telephony_table.setColumnWidth(column, width)
-        telephony_header.sectionResized.connect(lambda *_: self.telephony_table.resizeRowsToContents())
+        telephony_header.sectionResized.connect(
+            lambda *_: self.telephony_table.resizeRowsToContents()
+        )
         telephony_results_card.layout().addWidget(self.telephony_table, 1)
         telephony_page_layout.addWidget(telephony_results_card, 1)
         self.telephony_domain_edit.fileChanged.connect(self._telephony_input_changed)
@@ -1429,44 +1587,46 @@ class MainWindow(QMainWindow):
         matrix_inputs_layout.setContentsMargins(0, 0, 0, 0)
         matrix_inputs_layout.setSpacing(10)
         self.old_matrix_edit = self._file_row(
-            matrix_inputs, "Matriz Antigua", MATRIX_FILTER,
-            {".xlsx", ".xlsm"}, "EXCEL · .xlsx / .xlsm", label_width=150
+            matrix_inputs,
+            "Matriz Antigua",
+            MATRIX_FILTER,
+            {".xlsx", ".xlsm"},
+            "EXCEL · .xlsx / .xlsm",
+            label_width=150,
         )
         self.new_matrix_edit = self._file_row(
-            matrix_inputs, "Matriz Nueva", MATRIX_FILTER,
-            {".xlsx", ".xlsm"}, "EXCEL · .xlsx / .xlsm", label_width=150
+            matrix_inputs,
+            "Matriz Nueva",
+            MATRIX_FILTER,
+            {".xlsx", ".xlsm"},
+            "EXCEL · .xlsx / .xlsm",
+            label_width=150,
         )
+
+        matrices_card.layout().addWidget(matrix_inputs)
 
         matrices_actions = QHBoxLayout()
-        matrices_actions.setSpacing(14)
-        matrices_actions.addWidget(matrix_inputs, 1)
-
-        self.clear_matrices_button = QPushButton("Limpiar")
-        self.clear_matrices_button.setObjectName("secondaryButton")
-        self.clear_matrices_button.setMinimumHeight(46)
-        self.clear_matrices_button.setMinimumWidth(120)
-        self.clear_matrices_button.clicked.connect(self._clear_matrix_selection)
-        matrices_actions.addWidget(
-            self.clear_matrices_button, 0, Qt.AlignmentFlag.AlignVCenter
-        )
-
-        matrices_action = QVBoxLayout()
-        matrices_action.setSpacing(9)
+        matrices_actions.setSpacing(10)
         self.generate_matrices_button = QPushButton("Generar reporte")
         self.generate_matrices_button.setObjectName("analyzeButton")
         self.generate_matrices_button.setMinimumHeight(46)
         self.generate_matrices_button.clicked.connect(
             lambda: self._generate_matrix_comparison("save")
         )
-        matrices_action.addWidget(self.generate_matrices_button)
+        matrices_actions.addWidget(self.generate_matrices_button, 1)
         self.show_matrix_changes_button = QPushButton("Mostrar cambios")
         self.show_matrix_changes_button.setObjectName("secondaryButton")
         self.show_matrix_changes_button.setMinimumHeight(46)
         self.show_matrix_changes_button.clicked.connect(
             lambda: self._generate_matrix_comparison("show")
         )
-        matrices_action.addWidget(self.show_matrix_changes_button)
-        matrices_actions.addLayout(matrices_action, 0)
+        matrices_actions.addWidget(self.show_matrix_changes_button, 1)
+        self.clear_matrices_button = QPushButton("Limpiar")
+        self.clear_matrices_button.setObjectName("secondaryButton")
+        self.clear_matrices_button.setMinimumHeight(46)
+        self.clear_matrices_button.setMinimumWidth(120)
+        self.clear_matrices_button.clicked.connect(self._clear_matrix_selection)
+        matrices_actions.addWidget(self.clear_matrices_button)
         matrices_card.layout().addLayout(matrices_actions)
         matrices_layout.addWidget(matrices_card, 0, Qt.AlignmentFlag.AlignTop)
 
@@ -1510,8 +1670,9 @@ class MainWindow(QMainWindow):
 
         sga_matrix_inputs_card = self._card("PEGAR LISTADOS PARA COMPARAR")
         sga_matrix_note = QLabel(
-            "Copia las filas desde Excel y pégalas en cada cuadro con Ctrl+V. "
-            "Se mostrarán solo los cargos faltantes y los valores diferentes."
+            "Pega desde Excel dentro de cada tabla. Revisa c\u00f3mo qued\u00f3 cada columna "
+            "y corrige las celdas si hace falta antes de analizar. Tipo, Gerencia/Jefatura "
+            "y Rol pueden quedar vac\u00edos."
         )
         sga_matrix_note.setObjectName("hint")
         sga_matrix_note.setWordWrap(True)
@@ -1527,35 +1688,48 @@ class MainWindow(QMainWindow):
             source_layout = QVBoxLayout(source)
             source_layout.setContentsMargins(0, 0, 0, 0)
             source_layout.setSpacing(5)
+            source_header = QHBoxLayout()
+            source_header.setContentsMargins(0, 0, 0, 0)
             source_label = QLabel(label)
             source_label.setObjectName("fileName")
-            source_layout.addWidget(source_label)
-            edit = QPlainTextEdit()
-            edit.setObjectName("pasteBox")
-            edit.setPlaceholderText(
-                "Pega aquí las filas copiadas desde Excel (Ctrl+V)."
+            source_header.addWidget(source_label)
+            source_header.addStretch(1)
+            clear_table_button = QPushButton("Limpiar")
+            clear_table_button.setObjectName("secondaryButton")
+            clear_table_button.setFixedHeight(30)
+            clear_table_button.setToolTip(f"Vaciar solo la tabla {label}")
+            source_header.addWidget(clear_table_button)
+            source_layout.addLayout(source_header)
+            table = SgaPasteTable()
+            clear_table_button.clicked.connect(
+                lambda _checked=False, target=table: self._clear_sga_matrix_table(target)
             )
-            edit.setToolTip(f"{label}: pega aquí el rango copiado desde Excel.")
-            edit.setMinimumHeight(150)
-            edit.setLineWrapMode(QPlainTextEdit.LineWrapMode.NoWrap)
-            edit.textChanged.connect(self._sga_matrix_input_changed)
-            source_layout.addWidget(edit, 1)
-            return source, edit
+            table.setObjectName("pasteTable")
+            table.setToolTip(
+                f"{label}: pega un rango Excel; se mostrar\u00e1 en sus columnas para revisar."
+            )
+            table.itemChanged.connect(self._sga_matrix_input_changed)
+            source_layout.addWidget(table, 1)
+            return source, table
 
-        sga_source, self.sga_compare_text = add_sga_matrix_source("Listado SGA")
-        matrix_source, self.sga_matrix_compare_text = add_sga_matrix_source(
+        sga_source, self.sga_compare_table = add_sga_matrix_source("Listado SGA")
+        matrix_source, self.sga_matrix_compare_table = add_sga_matrix_source(
             "Listado de la matriz"
         )
         sga_matrix_sources.addWidget(sga_source, 0, 0)
         sga_matrix_sources.addWidget(matrix_source, 0, 1)
 
-        sga_matrix_actions = QVBoxLayout()
-        sga_matrix_actions.setSpacing(8)
+        sga_matrix_sources.setColumnStretch(0, 1)
+        sga_matrix_sources.setColumnStretch(1, 1)
+        sga_matrix_inputs_card.layout().addLayout(sga_matrix_sources)
+
+        sga_matrix_actions = QHBoxLayout()
+        sga_matrix_actions.setSpacing(10)
         self.analyze_sga_matrix_button = QPushButton("Analizar")
         self.analyze_sga_matrix_button.setObjectName("analyzeButton")
         self.analyze_sga_matrix_button.setMinimumHeight(42)
         self.analyze_sga_matrix_button.clicked.connect(self._analyze_sga_matrix)
-        sga_matrix_actions.addWidget(self.analyze_sga_matrix_button)
+        sga_matrix_actions.addWidget(self.analyze_sga_matrix_button, 1)
         self.clear_sga_matrix_button = QPushButton("Limpiar")
         self.clear_sga_matrix_button.setObjectName("secondaryButton")
         self.clear_sga_matrix_button.setMinimumHeight(42)
@@ -1568,18 +1742,13 @@ class MainWindow(QMainWindow):
             "Configurar coincidencias"
         )
         self.sga_matrix_equivalences_button.setToolTip(
-            "Configurar equivalencias entre los valores y cargos de ambas fuentes"
+            "Configurar equivalencias de valores, cargos y gerencias entre ambas fuentes"
         )
         self.sga_matrix_equivalences_button.clicked.connect(
             self._configure_sga_matrix_equivalences
         )
-        sga_matrix_actions.addWidget(
-            self.sga_matrix_equivalences_button, 0, Qt.AlignmentFlag.AlignHCenter
-        )
-        sga_matrix_sources.addLayout(sga_matrix_actions, 0, 2)
-        sga_matrix_sources.setColumnStretch(0, 1)
-        sga_matrix_sources.setColumnStretch(1, 1)
-        sga_matrix_inputs_card.layout().addLayout(sga_matrix_sources)
+        sga_matrix_actions.addWidget(self.sga_matrix_equivalences_button)
+        sga_matrix_inputs_card.layout().addLayout(sga_matrix_actions)
         sga_matrix_layout.addWidget(
             sga_matrix_inputs_card, 0, Qt.AlignmentFlag.AlignTop
         )
@@ -1611,10 +1780,17 @@ class MainWindow(QMainWindow):
         self.sga_matrix_status_label.setObjectName("hint")
         self.sga_matrix_status_label.setWordWrap(True)
         sga_matrix_results_layout.addWidget(self.sga_matrix_status_label)
-        self.sga_matrix_changes_table = QTableWidget(0, 5)
+        self.sga_matrix_changes_table = QTableWidget(0, 6)
         self._habilitar_herramientas_tabla(self.sga_matrix_changes_table)
         self.sga_matrix_changes_table.setHorizontalHeaderLabels(
-            ("Categoría", "Tipo", "Cargo", "Valor SGA", "Valor matriz")
+            (
+                "Categor\u00eda",
+                "Tipo",
+                "Cargo",
+                "Gerencia/Jefatura",
+                "Valor SGA",
+                "Valor matriz",
+            )
         )
         self.sga_matrix_changes_table.verticalHeader().setVisible(False)
         self.sga_matrix_changes_table.setEditTriggers(
@@ -1628,11 +1804,16 @@ class MainWindow(QMainWindow):
         self.sga_matrix_changes_table.setTextElideMode(Qt.TextElideMode.ElideNone)
         self.sga_matrix_changes_table.setMinimumHeight(340)
         sga_matrix_header = self.sga_matrix_changes_table.horizontalHeader()
-        sga_matrix_header.setSectionResizeMode(0, QHeaderView.ResizeMode.ResizeToContents)
-        sga_matrix_header.setSectionResizeMode(1, QHeaderView.ResizeMode.ResizeToContents)
-        sga_matrix_header.setSectionResizeMode(2, QHeaderView.ResizeMode.Stretch)
-        sga_matrix_header.setSectionResizeMode(3, QHeaderView.ResizeMode.Stretch)
-        sga_matrix_header.setSectionResizeMode(4, QHeaderView.ResizeMode.Stretch)
+        sga_matrix_header.setSectionResizeMode(
+            0, QHeaderView.ResizeMode.ResizeToContents
+        )
+        sga_matrix_header.setSectionResizeMode(
+            1, QHeaderView.ResizeMode.ResizeToContents
+        )
+        for column in range(2, 6):
+            sga_matrix_header.setSectionResizeMode(
+                column, QHeaderView.ResizeMode.Stretch
+            )
         sga_matrix_results_layout.addWidget(self.sga_matrix_changes_table, 1)
         sga_matrix_layout.addWidget(sga_matrix_results_card, 1)
 
@@ -1850,6 +2031,14 @@ class MainWindow(QMainWindow):
         # forced to the children’s large size hints.
         primary_panel.setMinimumWidth(0)
         systems_card.setMinimumWidth(0)
+        # Ignora los sizeHint horizontales grandes de las filas internas;
+        # el QSplitter debe poder respetar el reparto solicitado.
+        primary_panel.setSizePolicy(
+            QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred
+        )
+        systems_card.setSizePolicy(
+            QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred
+        )
         self.cards_splitter.setStretchFactor(0, 1)
         self.cards_splitter.setStretchFactor(1, 1)
         self._initial_split_applied = False
@@ -1962,6 +2151,15 @@ class MainWindow(QMainWindow):
         temporal.unlink(missing_ok=True)
         return destino_path
 
+    def showEvent(self, event):
+        super().showEvent(event)
+        # Aplica el reparto inicial cuando la ventana ya tiene su geometr\u00eda visible.
+        # El primer resizeEvent puede ocurrir antes de que el QSplitter reciba su ancho final.
+        if hasattr(self, "cards_splitter"):
+            self._initial_split_applied = False
+            QTimer.singleShot(0, self._apply_initial_split)
+            QTimer.singleShot(100, self._apply_initial_split)
+
     def resizeEvent(self, event):
         super().resizeEvent(event)
         if not hasattr(self, "cards_splitter"):
@@ -2030,7 +2228,7 @@ class MainWindow(QMainWindow):
         if self.cards_splitter.orientation() == Qt.Orientation.Horizontal:
             width = self.cards_splitter.width()
             if width > 0:
-                self.cards_splitter.setSizes([int(width * 0.55), int(width * 0.45)])
+                self.cards_splitter.setSizes([int(width * 0.5), int(width * 0.5)])
                 self._initial_split_applied = True
         else:
             height = self.cards_splitter.height()
@@ -2297,7 +2495,10 @@ class MainWindow(QMainWindow):
 
     def _choose_file(self, edit: DropPathEdit, file_filter: str, label: str):
         path, _ = QFileDialog.getOpenFileName(
-            self, f"Seleccionar {label}", str(self._last_dialog_directory()), file_filter
+            self,
+            f"Seleccionar {label}",
+            str(self._last_dialog_directory()),
+            file_filter,
         )
         if path:
             if Path(path).suffix.casefold() not in edit.extensions:
@@ -2439,13 +2640,19 @@ class MainWindow(QMainWindow):
         old_text = self.old_matrix_edit.file_path().strip()
         new_text = self.new_matrix_edit.file_path().strip()
         if not old_text or not Path(old_text).is_file():
-            QMessageBox.warning(self, "Falta Matriz Antigua", "Selecciona la matriz antigua en Excel.")
+            QMessageBox.warning(
+                self, "Falta Matriz Antigua", "Selecciona la matriz antigua en Excel."
+            )
             return
         if not new_text or not Path(new_text).is_file():
-            QMessageBox.warning(self, "Falta Matriz Actual", "Selecciona la matriz actual en Excel.")
+            QMessageBox.warning(
+                self, "Falta Matriz Actual", "Selecciona la matriz actual en Excel."
+            )
             return
         if Path(old_text).resolve() == Path(new_text).resolve():
-            QMessageBox.warning(self, "Archivos iguales", "Selecciona dos matrices diferentes.")
+            QMessageBox.warning(
+                self, "Archivos iguales", "Selecciona dos matrices diferentes."
+            )
             return
         self.matrix_comparison_action = action
         self.generate_matrices_button.setEnabled(False)
@@ -2456,7 +2663,9 @@ class MainWindow(QMainWindow):
         else:
             self.status.setText("Generando reporte de comparación…")
         output = _crear_ruta_temporal_excel("comparacion_matrices_")
-        self.matrix_worker = MatrixComparisonWorker(Path(old_text), Path(new_text), output)
+        self.matrix_worker = MatrixComparisonWorker(
+            Path(old_text), Path(new_text), output
+        )
         self.matrix_worker.completed.connect(self._matrix_comparison_done)
         self.matrix_worker.failed.connect(self._matrix_comparison_failed)
         self.matrix_worker.start()
@@ -2471,9 +2680,7 @@ class MainWindow(QMainWindow):
             except Exception as exc:
                 Path(output).unlink(missing_ok=True)
                 self.status.setText("No se pudieron mostrar los cambios.")
-                QMessageBox.critical(
-                    self, "Error al mostrar los cambios", str(exc)
-                )
+                QMessageBox.critical(self, "Error al mostrar los cambios", str(exc))
                 return
             Path(output).unlink(missing_ok=True)
             if count:
@@ -2490,7 +2697,11 @@ class MainWindow(QMainWindow):
         if saved is None:
             return
         self.status.setText(f"Comparación guardada: {saved.name} · {count} diferencias")
-        QMessageBox.information(self, "Comparación terminada", f"Se guardó en:\n{saved}\n\nDiferencias: {count}")
+        QMessageBox.information(
+            self,
+            "Comparación terminada",
+            f"Se guardó en:\n{saved}\n\nDiferencias: {count}",
+        )
 
     def _matrix_comparison_failed(self, message: str):
         self.generate_matrices_button.setEnabled(True)
@@ -2516,14 +2727,16 @@ class MainWindow(QMainWindow):
                 category, cargo, department, resource, before, after = row[:6]
                 if not category:
                     continue
-                main_rows.append({
-                    "category": str(category),
-                    "cargo": cargo or "",
-                    "department": department or "",
-                    "resource": resource or "",
-                    "before": before,
-                    "after": after,
-                })
+                main_rows.append(
+                    {
+                        "category": str(category),
+                        "cargo": cargo or "",
+                        "department": department or "",
+                        "resource": resource or "",
+                        "before": before,
+                        "after": after,
+                    }
+                )
 
             other_rows = []
             for row in workbook["Cambios en otras hojas"].iter_rows(
@@ -2532,11 +2745,16 @@ class MainWindow(QMainWindow):
                 category, sheet_name, cell, row_reference, before, after = row[:6]
                 if not category or str(category).casefold() == "sin diferencias":
                     continue
-                other_rows.append({
-                    "category": str(category), "sheet": sheet_name or "",
-                    "cell": cell or "", "row_reference": row_reference or "",
-                    "before": before, "after": after,
-                })
+                other_rows.append(
+                    {
+                        "category": str(category),
+                        "sheet": sheet_name or "",
+                        "cell": cell or "",
+                        "row_reference": row_reference or "",
+                        "before": before,
+                        "after": after,
+                    }
+                )
         finally:
             workbook.close()
 
@@ -2548,8 +2766,10 @@ class MainWindow(QMainWindow):
         new_resources, removed_resources = set(), set()
 
         def job_key(item):
-            return (self._matrix_text_key(item["cargo"]),
-                    self._matrix_text_key(item["department"]))
+            return (
+                self._matrix_text_key(item["cargo"]),
+                self._matrix_text_key(item["department"]),
+            )
 
         def resource_key(item):
             return self._matrix_text_key(item["resource"])
@@ -2573,13 +2793,19 @@ class MainWindow(QMainWindow):
 
         groups = []
 
-        def add_group(category, cargo="", department="", resource="",
-                      headers=(), details=()):
-            groups.append({
-                "category": category, "cargo": cargo or "",
-                "department": department or "", "resource": resource or "",
-                "headers": headers, "details": list(details),
-            })
+        def add_group(
+            category, cargo="", department="", resource="", headers=(), details=()
+        ):
+            groups.append(
+                {
+                    "category": category,
+                    "cargo": cargo or "",
+                    "department": department or "",
+                    "resource": resource or "",
+                    "headers": headers,
+                    "details": list(details),
+                }
+            )
 
         for item in main_rows:
             category = item["category"]
@@ -2592,23 +2818,29 @@ class MainWindow(QMainWindow):
                 related = (added_by_job if added else removed_by_job).get(job, [])
                 action_label = "Valor añadido" if added else "Valor retirado"
                 details = [
-                    (self._matrix_display_value(access["resource"]),
-                     self._matrix_display_value(access["cargo"]),
-                     self._matrix_display_value(access["department"]),
-                     self._matrix_display_value(
-                         access["after"] if added else access["before"]
-                     ))
+                    (
+                        self._matrix_display_value(access["resource"]),
+                        self._matrix_display_value(access["cargo"]),
+                        self._matrix_display_value(access["department"]),
+                        self._matrix_display_value(
+                            access["after"] if added else access["before"]
+                        ),
+                    )
                     for access in related
                 ]
                 add_group(
-                    category, item["cargo"], item["department"],
+                    category,
+                    item["cargo"],
+                    item["department"],
                     "Todos los accesos",
                     ("Sistema/Carpeta", "Cargo", "Gerencia/Jefatura", action_label),
                     details,
                 )
             elif normalized in {
-                "carpeta nueva", "carpeta retirada",
-                "sistema o servicio nuevo", "sistema o servicio retirado",
+                "carpeta nueva",
+                "carpeta retirada",
+                "sistema o servicio nuevo",
+                "sistema o servicio retirado",
             }:
                 added = normalized.endswith("nueva") or normalized.endswith("nuevo")
                 related = (added_by_resource if added else removed_by_resource).get(
@@ -2616,61 +2848,87 @@ class MainWindow(QMainWindow):
                 )
                 action_label = "Valor añadido" if added else "Valor retirado"
                 details = [
-                    (self._matrix_display_value(access["cargo"]),
-                     self._matrix_display_value(access["department"]),
-                     self._matrix_display_value(
-                         access["after"] if added else access["before"]
-                     ))
+                    (
+                        self._matrix_display_value(access["cargo"]),
+                        self._matrix_display_value(access["department"]),
+                        self._matrix_display_value(
+                            access["after"] if added else access["before"]
+                        ),
+                    )
                     for access in related
                 ]
                 display_category = category.replace("Sistema o servicio", "Sistema")
                 add_group(
-                    display_category, resource=item["resource"],
+                    display_category,
+                    resource=item["resource"],
                     headers=("Cargo", "Gerencia/Jefatura", action_label),
                     details=details,
                 )
             elif normalized in {"acceso añadido", "acceso retirado"}:
                 added = normalized == "acceso añadido"
-                represented = (
-                    job in (new_jobs if added else removed_jobs)
-                    or resource in (new_resources if added else removed_resources)
-                )
+                represented = job in (
+                    new_jobs if added else removed_jobs
+                ) or resource in (new_resources if added else removed_resources)
                 if represented:
                     continue
                 add_group(
-                    category, item["cargo"], item["department"], item["resource"],
+                    category,
+                    item["cargo"],
+                    item["department"],
+                    item["resource"],
                     ("Valor antiguo", "Valor actual"),
-                    ((self._matrix_display_value(item["before"]),
-                      self._matrix_display_value(item["after"])),),
+                    (
+                        (
+                            self._matrix_display_value(item["before"]),
+                            self._matrix_display_value(item["after"]),
+                        ),
+                    ),
                 )
             elif normalized == "rol o acceso modificado":
                 add_group(
-                    category, item["cargo"], item["department"], item["resource"],
+                    category,
+                    item["cargo"],
+                    item["department"],
+                    item["resource"],
                     ("Valor antiguo", "Valor actual"),
-                    ((self._matrix_display_value(item["before"]),
-                      self._matrix_display_value(item["after"])),),
+                    (
+                        (
+                            self._matrix_display_value(item["before"]),
+                            self._matrix_display_value(item["after"]),
+                        ),
+                    ),
                 )
             elif normalized == "encabezado modificado":
                 add_group(
-                    "Sistema/Carpeta modificado", resource=item["resource"],
+                    "Sistema/Carpeta modificado",
+                    resource=item["resource"],
                     headers=("Valor antiguo", "Valor actual"),
-                    details=((self._matrix_display_value(item["before"]),
-                              self._matrix_display_value(item["after"])),),
+                    details=(
+                        (
+                            self._matrix_display_value(item["before"]),
+                            self._matrix_display_value(item["after"]),
+                        ),
+                    ),
                 )
 
         by_sheet = defaultdict(list)
         for item in other_rows:
             by_sheet[item["sheet"]].append(item)
-        for sheet_name, items in sorted(by_sheet.items(), key=lambda pair: pair[0].casefold()):
+        for sheet_name, items in sorted(
+            by_sheet.items(), key=lambda pair: pair[0].casefold()
+        ):
             details = [
-                (self._matrix_display_value(item["cell"]),
-                 self._matrix_display_value(item["row_reference"]),
-                 self._matrix_display_value(item["before"]),
-                 self._matrix_display_value(item["after"]))
+                (
+                    self._matrix_display_value(item["cell"]),
+                    self._matrix_display_value(item["row_reference"]),
+                    self._matrix_display_value(item["before"]),
+                    self._matrix_display_value(item["after"]),
+                )
                 for item in items
             ]
             add_group(
-                "Cambio en otras hojas", resource=sheet_name,
+                "Cambio en otras hojas",
+                resource=sheet_name,
                 headers=("Celda", "Fila", "Valor antiguo", "Valor actual"),
                 details=details,
             )
@@ -2680,7 +2938,9 @@ class MainWindow(QMainWindow):
         self.matrix_changes_table.setRowCount(len(groups))
         for row_index, group in enumerate(groups):
             values = (
-                group["category"], group["cargo"], group["department"],
+                group["category"],
+                group["cargo"],
+                group["department"],
                 group["resource"],
             )
             for column, value in enumerate(values):
@@ -2690,8 +2950,9 @@ class MainWindow(QMainWindow):
             details_button = QPushButton("Ver detalles")
             details_button.setObjectName("detailsButton")
             details_button.clicked.connect(
-                lambda _checked=False, selected=group:
-                    self._show_matrix_change_details(selected)
+                lambda _checked=False, selected=group: self._show_matrix_change_details(
+                    selected
+                )
             )
             self.matrix_changes_table.setCellWidget(row_index, 4, details_button)
         self.matrix_changes_table.resizeRowsToContents()
@@ -2704,9 +2965,11 @@ class MainWindow(QMainWindow):
         dialog.setSizeGripEnabled(True)
         layout = QVBoxLayout(dialog)
         heading = QLabel(
-            " · ".join(value for value in (
-                group["cargo"], group["department"], group["resource"]
-            ) if value)
+            " · ".join(
+                value
+                for value in (group["cargo"], group["department"], group["resource"])
+                if value
+            )
         )
         heading.setObjectName("sectionTitle")
         heading.setWordWrap(True)
@@ -2731,7 +2994,9 @@ class MainWindow(QMainWindow):
                 table.setItem(row_index, column, item)
         if not details:
             table.setRowCount(1)
-            table.setItem(0, 0, QTableWidgetItem("No hay accesos asociados a este cambio."))
+            table.setItem(
+                0, 0, QTableWidgetItem("No hay accesos asociados a este cambio.")
+            )
         table.resizeRowsToContents()
         layout.addWidget(table, 1)
 
@@ -2746,30 +3011,45 @@ class MainWindow(QMainWindow):
         self.matrix_changes_table.setRowCount(0)
         self.status.setText("Matrices quitadas.")
 
+    def _sga_matrix_table_records(self, table):
+        records = []
+        for row in range(table.rowCount()):
+            values = [
+                table.item(row, column).text().strip()
+                if table.item(row, column) else ""
+                for column in range(4)
+            ]
+            if not any(values):
+                continue
+            if row == 0 and any(
+                value.casefold() in {"tipo", "cargo", "gerencia/jefatura", "rol"}
+                for value in values
+            ):
+                continue
+            records.append(tuple(values))
+        return records
+
     def _analyze_sga_matrix(self):
-        sga_text = self.sga_compare_text.toPlainText()
-        matrix_text = self.sga_matrix_compare_text.toPlainText()
-        if not sga_text.strip():
-            QMessageBox.warning(
-                self, "Falta el listado SGA", "Pega los datos del SGA en el primer cuadro."
-            )
+        sga_records = self._sga_matrix_table_records(self.sga_compare_table)
+        matrix_records = self._sga_matrix_table_records(self.sga_matrix_compare_table)
+        if not sga_records:
+            QMessageBox.warning(self, "Falta el listado SGA", "Pega las filas en la tabla SGA.")
             return
-        if not matrix_text.strip():
+        if not matrix_records:
             QMessageBox.warning(
-                self,
-                "Falta el listado de matriz",
-                "Pega los datos de la matriz en el segundo cuadro.",
+                self, "Falta el listado de matriz", "Pega las filas en la tabla de la matriz."
             )
             return
 
         self.analyze_sga_matrix_button.setEnabled(False)
         self.status.setText("Comparando cargos y valores del SGA y la matriz…")
         try:
-            comparison = analizar_sga_matriz_pegado(
-                sga_text,
-                matrix_text,
+            comparison = analizar_sga_matriz_registros(
+                sga_records,
+                matrix_records,
                 equivalencias_valores=self.sga_matrix_equivalences["valores"],
                 equivalencias_cargos=self.sga_matrix_equivalences["cargos"],
+                equivalencias_gerencias=self.sga_matrix_equivalences["gerencias"],
             )
             self.sga_matrix_sga_count_badge.setText(
                 f"SGA: {comparison['total_sga']} cargos"
@@ -2778,18 +3058,27 @@ class MainWindow(QMainWindow):
                 f"Matriz: {comparison['total_matriz']} cargos"
             )
             all_rows = comparison["cambios"]
-            changes = [
-                row for row in all_rows if row["categoria"] != "Coincide"
-            ]
+            changes = [row for row in all_rows if row["categoria"] != "Coincide"]
             table = self.sga_matrix_changes_table
             table.setRowCount(len(changes))
-            columns = ("categoria", "tipo", "cargo", "valor_sga", "valor_matriz")
+            columns = (
+                "categoria", "tipo", "cargo", "gerencia_comparada",
+                "valor_sga", "valor_matriz",
+            )
             category_colors = {
                 "Falta en SGA": QColor("#fde2e2"),
                 "Falta en matriz": QColor("#fde2e2"),
                 "Valor distinto": QColor("#fff0c2"),
             }
             for row_index, change in enumerate(changes):
+                gerencia_sga = change.get("gerencia_sga", "")
+                gerencia_matriz = change.get("gerencia_matriz", "")
+                change["gerencia_comparada"] = (
+                    f"SGA: {gerencia_sga}\nMatriz: {gerencia_matriz}"
+                    if gerencia_sga and gerencia_matriz
+                    and gerencia_sga.casefold() != gerencia_matriz.casefold()
+                    else gerencia_sga or gerencia_matriz
+                )
                 for column, field_name in enumerate(columns):
                     value = str(change[field_name])
                     item = QTableWidgetItem(value)
@@ -2803,7 +3092,7 @@ class MainWindow(QMainWindow):
                     "✓ Sin diferencias: los cargos y valores coinciden."
                     if not changes
                     else f"⚠ Atención: {len(changes)} discrepancia(s). "
-                    "Se muestran solo los cargos faltantes y valores distintos."
+                    "Se muestran cargos faltantes y diferencias de gerencia/jefatura o rol."
                 ),
                 "success" if not changes else "warning",
             )
@@ -2815,7 +3104,7 @@ class MainWindow(QMainWindow):
             QMessageBox.critical(
                 self,
                 "Error al comparar SGA y matriz",
-                f"No se pudieron interpretar los datos pegados:\n{exc}",
+                f"No se pudieron interpretar las tablas pegadas:\n{exc}",
             )
         finally:
             self.analyze_sga_matrix_button.setEnabled(True)
@@ -2832,6 +3121,7 @@ class MainWindow(QMainWindow):
         dialog = SgaMatrixEquivalencesDialog(
             self.sga_matrix_equivalences["valores"],
             self.sga_matrix_equivalences["cargos"],
+            self.sga_matrix_equivalences["gerencias"],
             self,
         )
         if dialog.exec() != QDialog.DialogCode.Accepted:
@@ -2848,27 +3138,60 @@ class MainWindow(QMainWindow):
             "",
         )
 
-    def _clear_sga_matrix(self):
-        self.sga_compare_text.clear()
-        self.sga_matrix_compare_text.clear()
-        self.sga_matrix_changes_table.setRowCount(0)
-        self._set_sga_matrix_status("Datos pegados de SGA y matriz limpiados.", "")
+    def _clear_sga_matrix_table(self, table):
+        previous_block = table.blockSignals(True)
+        table.clearContents()
+        table.blockSignals(previous_block)
+        table.clearSelection()
+        table.verticalScrollBar().setValue(table.verticalScrollBar().minimum())
+        table.horizontalScrollBar().setValue(table.horizontalScrollBar().minimum())
+        if table.rowCount() and table.columnCount():
+            table.setCurrentCell(0, 0)
+            table.scrollToTop()
 
-    def _sga_matrix_input_changed(self):
+        for source_table, badge, label in (
+            (self.sga_compare_table, self.sga_matrix_sga_count_badge, "SGA"),
+            (self.sga_matrix_compare_table, self.sga_matrix_matrix_count_badge, "Matriz"),
+        ):
+            cargos = {
+                source_table.item(row, 1).text().strip().casefold()
+                for row in range(source_table.rowCount())
+                if source_table.item(row, 1) and source_table.item(row, 1).text().strip()
+            }
+            badge.setText(
+                f"{label}: {len(cargos)} cargos" if cargos else f"{label}: ? cargos"
+            )
+        self._set_sga_matrix_status("La tabla seleccionada se limpi?.", "")
+
+    def _clear_sga_matrix(self):
+        for table in (self.sga_compare_table, self.sga_matrix_compare_table):
+            table.clearContents()
+            table.clearSelection()
+            table.verticalScrollBar().setValue(table.verticalScrollBar().minimum())
+            table.horizontalScrollBar().setValue(table.horizontalScrollBar().minimum())
+            if table.rowCount() and table.columnCount():
+                table.setCurrentCell(0, 0)
+                table.scrollToTop()
+        self.sga_matrix_changes_table.setRowCount(0)
+        self._sga_matrix_input_changed()
+        self._set_sga_matrix_status("Las tablas de SGA y matriz se limpiaron.", "")
+
+    def _sga_matrix_input_changed(self, *_args):
         if not hasattr(self, "sga_matrix_changes_table"):
             return
         self.sga_matrix_changes_table.setRowCount(0)
-        for content, origin, badge in (
-            (self.sga_compare_text.toPlainText(), "el SGA", self.sga_matrix_sga_count_badge),
-            (self.sga_matrix_compare_text.toPlainText(), "la matriz", self.sga_matrix_matrix_count_badge),
+        for table, badge, label in (
+            (self.sga_compare_table, self.sga_matrix_sga_count_badge, "SGA"),
+            (self.sga_matrix_compare_table, self.sga_matrix_matrix_count_badge, "Matriz"),
         ):
-            try:
-                count = len({cargo.casefold().strip() for _, cargo, _ in _leer_texto_delimitado(content, origin)}) if content.strip() else 0
-                badge.setText(f"{'SGA' if origin == 'el SGA' else 'Matriz'}: {count} cargos")
-            except ValueError:
-                badge.setText("SGA: — cargos" if origin == "el SGA" else "Matriz: — cargos")
+            cargos = {
+                table.item(row, 1).text().strip().casefold()
+                for row in range(table.rowCount())
+                if table.item(row, 1) and table.item(row, 1).text().strip()
+            }
+            badge.setText(f"{label}: {len(cargos)} cargos" if cargos else f"{label}: ? cargos")
         self._set_sga_matrix_status(
-            "Datos modificados. Pulsa Analizar para revisar las diferencias.", ""
+            "Tablas actualizadas. Revisa los campos y pulsa Analizar.", ""
         )
 
     def _generate_telephony_report(self):
@@ -2914,8 +3237,10 @@ class MainWindow(QMainWindow):
         self.telephony_analysis = analysis
         self._populate_telephony_table()
         summary = analysis["resumen"]
-        self.status.setText(f"Telefonía: {summary['observaciones_tabla']} observaciones en tabla · "
-                            f"{summary['solo_reporte']} casos solo en reporte.")
+        self.status.setText(
+            f"Telefonía: {summary['observaciones_tabla']} observaciones en tabla · "
+            f"{summary['solo_reporte']} casos solo en reporte."
+        )
         if self.telephony_action == "save":
             output = None
             try:
@@ -2925,7 +3250,9 @@ class MainWindow(QMainWindow):
                     str(output), "Guardar análisis de telefonía", "revision_telefonia"
                 )
                 if destino_path is not None:
-                    self.status.setText(f"Análisis de telefonía guardado: {destino_path.name}")
+                    self.status.setText(
+                        f"Análisis de telefonía guardado: {destino_path.name}"
+                    )
             except Exception as exc:
                 if output is not None:
                     output.unlink(missing_ok=True)
@@ -2935,9 +3262,14 @@ class MainWindow(QMainWindow):
         if self.telephony_analysis is None:
             return
         summary = self.telephony_analysis["resumen"]
-        key = "inventario" if self.telephony_show_matches.isChecked() else "observaciones"
-        rows = [row for row in self.telephony_analysis[key]
-                if row["categoria"] not in CATEGORIAS_SOLO_REPORTE]
+        key = (
+            "inventario" if self.telephony_show_matches.isChecked() else "observaciones"
+        )
+        rows = [
+            row
+            for row in self.telephony_analysis[key]
+            if row["categoria"] not in CATEGORIAS_SOLO_REPORTE
+        ]
         table = self.telephony_table
         table.setSortingEnabled(False)
         table.setRowCount(len(rows))
@@ -2947,7 +3279,9 @@ class MainWindow(QMainWindow):
                 item = QTableWidgetItem(value)
                 item.setToolTip(value)
                 if column == 0 and row["categoria"] in COLORES_CATEGORIA:
-                    item.setBackground(QColor("#" + COLORES_CATEGORIA[row["categoria"]]))
+                    item.setBackground(
+                        QColor("#" + COLORES_CATEGORIA[row["categoria"]])
+                    )
                 if field == "telefono_dominio" and row.get("resaltar_telefono_dominio"):
                     item.setBackground(QColor("#" + COLOR_TELEFONO_FALTANTE))
                 table.setItem(row_index, column, item)
@@ -2961,7 +3295,11 @@ class MainWindow(QMainWindow):
             f"{summary['solo_reporte']} casos solo en reporte · "
             f"{summary['ambiguas']} para revisión manual · "
             f"{summary['coincidencias']} coincidencias."
-            + (" Sin observaciones para mostrar en la tabla." if not summary['observaciones_tabla'] else "")
+            + (
+                " Sin observaciones para mostrar en la tabla."
+                if not summary["observaciones_tabla"]
+                else ""
+            )
         )
 
     def _telephony_finished(self):
@@ -2973,7 +3311,9 @@ class MainWindow(QMainWindow):
 
     def _telephony_failed(self, message: str):
         self._telephony_input_changed()
-        self.telephony_summary_label.setText("No se pudo completar el análisis. Revisa los archivos y sus campos.")
+        self.telephony_summary_label.setText(
+            "No se pudo completar el análisis. Revisa los archivos y sus campos."
+        )
         self.status.setText("No se pudo generar el análisis de telefonía.")
         QMessageBox.critical(self, "Error en el análisis de telefonía", message)
 
@@ -2985,7 +3325,9 @@ class MainWindow(QMainWindow):
     def _telephony_input_changed(self, *_):
         self.telephony_analysis = None
         self.telephony_table.setRowCount(0)
-        self.telephony_summary_label.setText("Carga Dominio e Internos y pulsa Mostrar análisis.")
+        self.telephony_summary_label.setText(
+            "Carga Dominio e Internos y pulsa Mostrar análisis."
+        )
 
     def _generate_report(self):
         analysis_text = self.report_analysis_edit.file_path().strip()
@@ -3301,3 +3643,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

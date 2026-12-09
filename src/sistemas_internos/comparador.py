@@ -573,6 +573,8 @@ def comparar(personas: list[Persona], cuentas: list[CuentaSistema], reglas: list
                     resultado_roles=resultado_roles,
                     resultado_cargo=resultado_cargo, resultado_oficina=resultado_oficina,
                     esperado_temporal_segmentos=segmentos_esperados,
+                    cargo_actual_pintado=temporal.get("cargo_actual_pintado", False),
+                    cargo_designado_pintado=temporal.get("cargo_designado_pintado", False),
                     origen_cargo=archivo_personas, origen_acceso=archivo_sistema))
 
     # Completa el nombre de la cuenta tal como aparece en el sistema.
@@ -1151,7 +1153,8 @@ def _obs(categoria, login, nombre="", cargo="", sistema="", esperado="", encontr
          fecha_fin="", cargo_designado="", oficina_actual="", oficina_designada="",
          cargo_sistema="", oficina_sistema="", resultado_roles="", resultado_cargo="",
          resultado_oficina="", oficina_salar="", gerencia_sistema="", gerencia_salar="",
-         esperado_temporal_segmentos=None, login_salar="", cargo_en_matriz=None):
+         esperado_temporal_segmentos=None, login_salar="", cargo_en_matriz=None,
+         cargo_actual_pintado=False, cargo_designado_pintado=False):
     # Estandariza observaciones con campos comunes y datos opcionales por categoría.
     return {"categoria": categoria, "login": login, "nombre": nombre, "cargo": cargo,
             "nombre_sistema": nombre_sistema, "login_salar": login_salar,
@@ -1166,5 +1169,7 @@ def _obs(categoria, login, nombre="", cargo="", sistema="", esperado="", encontr
             "resultado_roles": resultado_roles, "resultado_cargo": resultado_cargo,
             "resultado_oficina": resultado_oficina,
             "esperado_temporal_segmentos": esperado_temporal_segmentos,
+            "cargo_actual_pintado": cargo_actual_pintado,
+            "cargo_designado_pintado": cargo_designado_pintado,
             "oficina_salar": oficina_salar, "gerencia_sistema": gerencia_sistema,
             "gerencia_salar": gerencia_salar, "cargo_en_matriz": cargo_en_matriz}

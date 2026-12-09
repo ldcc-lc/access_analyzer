@@ -143,27 +143,54 @@ def _clave_palabra(texto: str) -> str:
 
 
 def _quitar_nombres_conocidos(rol: str, nombres: set[str]) -> str:
-    """Quita del rol frases completas que coinciden con nombres del mismo PDF."""
+    """Quita nombres completos y fragmentos finales de nombres conocidos."""
     palabras = list(re.finditer(r"[^\W_]+", rol, flags=re.UNICODE))
-    candidatos = set()
+    nombres_completos = set()
+    prefijos_nombre = set()
     for nombre in nombres:
-        tokens = tuple(_clave_palabra(token) for token in re.findall(r"[^\W_]+", nombre))
-        # Exige nombre y apellido para no borrar palabras sueltas que puedan ser roles.
-        if len(tokens) >= 2:
-            candidatos.add(tokens)
-    candidatos = sorted(candidatos, key=len, reverse=True)
+        tokens = tuple(
+            _clave_palabra(token) for token in re.findall(r"[^\W_]+", nombre)
+        )
+        if len(tokens) < 2:
+            continue
+        nombres_completos.add(tokens)
+        prefijos_nombre.update(tokens[:ancho] for ancho in range(2, len(tokens)))
+
+    completos_ordenados = sorted(nombres_completos, key=len, reverse=True)
+    prefijos_ordenados = sorted(prefijos_nombre, key=len, reverse=True)
     claves = [_clave_palabra(match.group()) for match in palabras]
     quitar = []
     indice = 0
     while indice < len(palabras):
-        coincidencia = next((tokens for tokens in candidatos
-                             if tuple(claves[indice:indice + len(tokens)]) == tokens), None)
+        coincidencia = next(
+            (
+                tokens for tokens in completos_ordenados
+                if tuple(claves[indice:indice + len(tokens)]) == tokens
+            ),
+            None,
+        )
         if coincidencia:
             fin = indice + len(coincidencia) - 1
             quitar.append((palabras[indice].start(), palabras[fin].end()))
             indice = fin + 1
-        else:
-            indice += 1
+            continue
+
+        # Un nombre cortado por el l?mite de columna suele quedar al final del rol.
+        # Solo se retira si coinciden al menos dos palabras consecutivas del inicio
+        # de un nombre conocido; el resto del texto del rol se conserva.
+        parcial_final = next(
+            (
+                tokens for tokens in prefijos_ordenados
+                if indice + len(tokens) == len(palabras)
+                and tuple(claves[indice:]) == tokens
+            ),
+            None,
+        )
+        if parcial_final:
+            quitar.append((palabras[indice].start(), palabras[-1].end()))
+            break
+        indice += 1
+
     for inicio, fin in reversed(quitar):
         rol = rol[:inicio] + " " + rol[fin:]
     return re.sub(r"\s+", " ", rol).strip(" \t,;|-")

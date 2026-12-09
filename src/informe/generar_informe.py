@@ -322,9 +322,12 @@ def _observation_rows(sheet, default_report_group="salar"):
         # diferencias de acceso se muestran en Altas y/o Roles del informe general.
         if normalized_category == "usuario externo (dominio)":
             type_names = _tipos_acceso_externo(expected, found)
+        elif normalized_category in GENERIC_CATEGORY_SHEETS:
+            # Estas categorias ya se conservan en sus hojas especificas.
+            type_names = []
         else:
-            type_name = CATEGORY_TYPES.get(normalized_category)
-            type_names = [type_name] if type_name else []
+            # Toda categoria sin tipo explicito queda visible como OTRO en el informe.
+            type_names = [CATEGORY_TYPES.get(normalized_category, "OTRO")]
         if not type_names:
             continue
         # En el informe general, el tipo de observación ya indica el alta pendiente;
