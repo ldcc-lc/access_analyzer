@@ -421,8 +421,21 @@ def _temporary_observations(salar_people: list[Persona], domain_people: list[Per
             estado = "conforme" if coincide else "diferencia"
             prefijo = "Fin Acceso Temporal" if end and today > end else "Acceso Temporal"
             temporal_category = f"{prefijo} {estado.capitalize()}"
-            rows.append(_row(temporal_category, salar, domain, field, expected, found,
-                             temp.get("fecha_inicio", ""), temp.get("fecha_fin", "")))
+            row = _row(temporal_category, salar, domain, field, expected, found,
+                       temp.get("fecha_inicio", ""), temp.get("fecha_fin", ""))
+            if end and today > end:
+                row["temporal_source_painted"] = bool(
+                    temp.get("cargo_actual_pintado")
+                )
+            elif both_cargos_painted:
+                row["temporal_source_painted"] = bool(
+                    temp.get("cargo_actual_pintado")
+                )
+            else:
+                row["temporal_source_painted"] = bool(
+                    temp.get("cargo_designado_pintado")
+                )
+            rows.append(row)
     return rows, temporal_fields
 
 
@@ -537,6 +550,11 @@ def agregar_hoja_comparacion(path: str | Path, resultado: dict) -> None:
             if color:
                 temporal_sheet.cell(row_number, 1).fill = PatternFill(
                     "solid", fgColor=color)
+            if row.get("temporal_source_painted"):
+                # Las columnas de cargos temporales se omitieron por ser repetitivas;
+                # se conserva la marca en el valor esperado que se evalu?.
+                temporal_sheet.cell(row_number, 8).fill = PatternFill(
+                    "solid", fgColor="00FF00")
 
         detail = workbook.create_sheet("Detalle SALAR-Dominio")
         detail.append(DOMAIN_DETAIL_HEADERS)

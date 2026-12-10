@@ -231,7 +231,7 @@ def _crear_hoja(workbook, title, headers, records, fields) -> None:
         del workbook[title]
     sheet = workbook.create_sheet(title)
     sheet.append(headers)
-    for item in records:
+    for row_index, item in enumerate(records, start=2):
         values = []
         for key in fields:
             value = item.get(key, "")
@@ -239,6 +239,14 @@ def _crear_hoja(workbook, title, headers, records, fields) -> None:
                 value = _ordenar_roles(value)
             values.append(_mostrar(value))
         sheet.append(values)
+        for flag, field in (
+            ("cargo_actual_pintado", "cargo_actual"),
+            ("cargo_designado_pintado", "cargo_designado"),
+        ):
+            if item.get(flag) and field in fields:
+                sheet.cell(row_index, fields.index(field) + 1).fill = PatternFill(
+                    "solid", fgColor="00FF00"
+                )
     sheet.freeze_panes = "A2"
     sheet.auto_filter.ref = sheet.dimensions
     for cell in sheet[1]:
