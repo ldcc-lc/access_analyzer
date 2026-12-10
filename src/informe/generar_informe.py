@@ -35,6 +35,8 @@ CATEGORY_TYPES = {
     "acceso temporal": "ACCESO TEMPORAL",
     "con acceso temporal": "ACCESO TEMPORAL",
     "fin acceso temporal": "FIN ACCESO TEMPORAL",
+    "acceso temporal diferencia": "ACCESO TEMPORAL",
+    "fin acceso temporal diferencia": "FIN ACCESO TEMPORAL",
     "usuario fuera de salar con acceso pendiente de retirar": "BAJA",
     "usuario fuera de dominio con acceso pendiente de retirar": "BAJA",
     "diferencia de roles": "ROL",
@@ -302,6 +304,9 @@ def _observation_rows(sheet, default_report_group="salar"):
         category_text = str(category).strip()
         normalized_category = _norm(category_text)
         if normalized_category in EXCLUDED_CATEGORIES:
+            continue
+        if (is_domain_comparison and normalized_category in {
+                "acceso temporal conforme", "fin acceso temporal conforme"}):
             continue
         expected = _cell_value(row, expected_i)
         found = _cell_value(row, found_i)
@@ -964,7 +969,7 @@ def generar_informe(analisis: str | Path, plantilla: str | Path = DEFAULT_TEMPLA
             if observations is None:
                 observations = []
                 systems.append(("Dominio", observations))
-            observations.extend(_observation_rows(sheet))
+            observations.extend(_observation_rows(sheet, default_report_group="domain"))
         elif sheet_name == "Historial SALAR-Dominio":
             sheet = workbook[sheet_name]
             rows = sheet.iter_rows(values_only=True)

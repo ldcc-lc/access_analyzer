@@ -506,26 +506,39 @@ def analizar_sistema_externo(matriz: str | Path, salar: str | Path,
                 "No se compararon los roles porque al menos uno no tiene código en Codigos.",
                 config=config_sistema,
                 roles_no_coincidentes=unmapped)
-            observaciones.append(mismatch)
             detalle.append({**mismatch, "resultado": "No evaluable: rol sin código"})
-            if temporal_rows:
+            if len(temporal_rows) == 1:
+                temporal = temporal_rows[0]
+                expected_temporal, _, temporal_problem = _expectativa_temporal_externa(
+                    temporal, person.cargo, expected_by_cargo, duplicate_cargos,
+                    nombre_sistema)
+                fecha_fin = temporal.get("fecha_fin", "")
+                vigencia_finalizada = bool(
+                    fecha_fin and date.today() > date.fromisoformat(fecha_fin))
+                categoria_temporal = ("Fin Acceso Temporal" if vigencia_finalizada
+                                      else "Con Acceso Temporal")
+                temporal_mismatch = {**mismatch,
+                    "categoria": categoria_temporal,
+                    "esperado": _roles_mostrables(expected_temporal, config_sistema),
+                    "encontrado": "; ".join(user.roles),
+                    "cargo_actual": temporal["cargo_actual"],
+                    "cargo_designado": temporal["cargo_designado"],
+                    "cargo_actual_pintado": temporal.get("cargo_actual_pintado", False),
+                    "cargo_designado_pintado": temporal.get("cargo_designado_pintado", False),
+                    "fecha_inicio": temporal.get("fecha_inicio", ""),
+                    "fecha_fin": fecha_fin,
+                    "resultado": "No evaluable: rol sin código",
+                    "motivo": (mismatch["motivo"]
+                        + " Se conserva la asignación temporal y el valor TXT original."
+                        + (f" {temporal_problem}" if temporal_problem else ""))}
+                observaciones_temporales.append(temporal_mismatch)
+            else:
+                observaciones.append(mismatch)
                 if len(temporal_rows) > 1:
                     errores.append({"archivo": Path(archivo_temporales).name,
                         "fila": ", ".join(t["fila"] for t in temporal_rows),
                         "campo": "Usuario (correo)",
                         "descripcion": f"El correo {user.correo!r} aparece varias veces en accesos temporales de {nombre_sistema}."})
-                else:
-                    temporal = temporal_rows[0]
-                    temporal_mismatch = {**mismatch,
-                        "cargo_actual": temporal["cargo_actual"],
-                        "cargo_designado": temporal["cargo_designado"],
-                        "cargo_actual_pintado": temporal.get("cargo_actual_pintado", False),
-                        "cargo_designado_pintado": temporal.get("cargo_designado_pintado", False),
-                        "fecha_inicio": temporal.get("fecha_inicio", ""),
-                        "fecha_fin": temporal.get("fecha_fin", ""),
-                        "resultado": "No evaluable: rol sin código",
-                        "motivo": mismatch["motivo"] + " El caso temporal requiere revisión manual."}
-                    observaciones_temporales.append(temporal_mismatch)
             continue
 
         if temporal_rows:
