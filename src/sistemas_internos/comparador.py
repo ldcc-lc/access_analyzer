@@ -483,14 +483,22 @@ def comparar(personas: list[Persona], cuentas: list[CuentaSistema], reglas: list
     if temporales_por_login:
         # Una fila temporal sustituye la observación ordinaria del mismo login,
         # para que quede agrupada en su categoría específica.
-        logins_sistema_temporales = {
-            normalizar_login_sistema(cuenta.login, config)
+        aliases_sistema_temporales = {
+            alias
             for key in temporales_por_login
             for cuenta in sistema_por_login.get(key, [])
+            for alias in _aliases_temporales(cuenta, config)
         }
+        def es_observacion_temporal(observacion):
+            aliases_observacion = set()
+            for identidad in (observacion.get("login", ""),
+                              observacion.get("login_salar", "")):
+                aliases_observacion.update(
+                    _variantes_alias_temporal(identidad, config))
+            return bool(aliases_observacion & aliases_sistema_temporales)
+
         observaciones[:] = [o for o in observaciones
-                            if normalizar_login_sistema(o["login"], config)
-                            not in logins_sistema_temporales]
+                            if not es_observacion_temporal(o)]
         # Evalúa vigencia, cargos esperados, roles/estado y oficina para cada acceso temporal.
         for key, temporal_rows in temporales_por_login.items():
             cuentas_rows = sistema_por_login.get(key, [])

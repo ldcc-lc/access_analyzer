@@ -289,7 +289,7 @@ def _observation_rows(sheet, default_report_group="salar"):
                     "valor encontrado")
     matrix_cargo_i = index("cargo en matriz")
     report_group_i = index("grupo informe", "grupo del informe")
-    result_i = index("resultado", "resultado de la comparacion")
+    result_i = index("resultado", "resultado de la comparacion", "resultado roles")
     is_domain_comparison = "valor encontrado (dominio)" in columns
     system_name = sheet.title.removeprefix("Observaciones ").removeprefix("Temporal ")
     es_cia = _norm(system_name) == "cia"

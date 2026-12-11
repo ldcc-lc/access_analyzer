@@ -1,0 +1,22 @@
+bdpcvergara|CARLOS ALBERTO VERGARA CASSAS|carlos.vergara@bdp.com.bo|H| 1, 6, 23| Usuario BDP - SAM, Acceso_sistema, Usuario EIF FFHORUM FIPAC
+bdpcrosales|Claudia Alejandra Rosales Torrico|claudia.rosales@bdp.com.bo|H| 1, 6, 9, 18| Usuario BDP - SAM, Acceso_sistema, Encuestas, Usuario BDP SAM FIPOREGA
+bdpdhuanca|DAYSI HUANCA TICONA|daysi.huanca@bdp.com.bo|H| 6, 20| Acceso_sistema, Usuario BDP Créditos Sectoriales
+bdpdpinaya|DUSTIN PINAYA FLORES|dustin.pinaya@bdp.com.bo|H| 1, 6| Usuario BDP - SAM, Acceso_sistema
+bdpesanjinez|Estihb Osiomar Sanjinez Flores|estihb.sanjinez@bdp.com.bo|H| 1, 6, 9, 18| Usuario BDP - SAM, Acceso_sistema, Encuestas, Usuario BDP SAM FIPOREGA
+bdpigalvez|ITALO YAMIL GALVEZ TICONA|italo.galvez@bdp.com.bo|H| 1, 6, 9, 17, 18, 22| Usuario BDP - SAM, Acceso_sistema, Encuestas, Usuario BDP SAM FEPROBE, Usuario BDP SAM FIPOREGA, Usuario EIF FIPOREBO FIBECA
+bdpjarauco|Jenny Marlene Arauco Loza|jenny.arauco@bdp.com.bo|H| 1, 6, 9, 18| Usuario BDP - SAM, Acceso_sistema, Encuestas, Usuario BDP SAM FIPOREGA
+bdpgbaldivia|Laura Giovana Baldivia Guzman|giovana.baldivia@bdp.com.bo|H| 1, 6| Usuario BDP - SAM, Acceso_sistema
+bdplnavarro|Lucio Eduardo Navarro Gallardo|lucio.navarro@bdp.com.bo|H| 6, 20| Acceso_sistema, Usuario BDP Créditos Sectoriales
+bdpmcarrasco|Maria Del Rosario Carrasco Taborga|maria.carrasco@bdp.com.bo|H| 1, 6, 9| Usuario BDP - SAM, Acceso_sistema, Encuestas
+bdpmpalacios|MARLEN RAQUEL PALACIOS BARCO|marlen.palacios@bdp.com.bo|H| 1, 6| Usuario BDP - SAM, Acceso_sistema
+cvargas|Matilde Caterine Vargas Hernandez|caterine.vargas@bdp.com.bo|H| 1, 6, 23| Usuario BDP - SAM, Acceso_sistema, Usuario EIF FFHORUM FIPAC
+bdpmcoarity|MICHAEL RICHAR COARITY LOZA|michael.coarity@bdp.com.bo|H| 1, 6, 9, 17, 18, 20, 22| Usuario BDP - SAM, Acceso_sistema, Encuestas, Usuario BDP SAM FEPROBE, Usuario BDP SAM FIPOREGA, Usuario BDP Créditos Sectoriales, Usuario EIF FIPOREBO FIBECA
+nfloresc|Nelzon Facundo Flores Choque|nelzon.floresc@bdp.com.bo|H| 6, 20| Acceso_sistema, Usuario BDP Créditos Sectoriales
+bdpncussi|NOEL EDDY CUSSI RAMOS|noel.cussi@bdp.com.bo|H| 1, 6, 9, 18| Usuario BDP - SAM, Acceso_sistema, Encuestas, Usuario BDP SAM FIPOREGA
+bdppmejia|PATRICIA TATIANA MEJIA MIRANDA|patricia.mejia@bdp.com.bo|H| 1, 6, 9| Usuario BDP - SAM, Acceso_sistema, Encuestas
+bdprroldan|Rafael Ramiro Roldan Salazar|rafael.roldan@bdp.com.bo|H| 1, 6| Usuario BDP - SAM, Acceso_sistema
+bdprcuiza|Roberto Alvaro Cuiza Bejarano|roberto.cuiza@bdp.com.bo|H| 6, 20| Acceso_sistema, Usuario BDP Créditos Sectoriales
+bdptberdeja|TATIANA BELEN BERDEJA MAMANI|tatiana.berdeja@bdp.com.bo|H| 1, 6, 9, 17, 18, 22| Usuario BDP - SAM, Acceso_sistema, Encuestas, Usuario BDP SAM FEPROBE, Usuario BDP SAM FIPOREGA, Usuario EIF FIPOREBO FIBECA
+bdpvsullca|Vladimir Esteban Sullca Huanca|vladimir.sullca@bdp.com.bo|H| 1, 6, 9, 17, 18, 22| Usuario BDP - SAM, Acceso_sistema, Encuestas, Usuario BDP SAM FEPROBE, Usuario BDP SAM FIPOREGA, Usuario EIF FIPOREBO FIBECA
+bdpxmachaca|Ximena Machaca Apaza|ximena.machaca@bdp.com.bo|H| 1, 6| Usuario BDP - SAM, Acceso_sistema
+bdpycampos|YHERALDINEE CAMPOS CORDERO|yheraldinee.campos@bdp.com.bo|H| 1, 6| Usuario BDP - SAM, Acceso_sistema

@@ -1,0 +1,1000 @@
+edgar.pacosillo@bdp.com.bo|Pacosillo Espejo Edgar Honorato|SICA-AdmEntidadSolicita
+edgar.ramirez@bdp.com.bo|Ramirez Cossio Edgar Rodrigo|SICA-AdmEntidadSolicita
+vladimir.huanto@bdp.com.bo|HUANTO RAMOS VLADIMIR|SICA-AdmEntidadSolicita
+rosa.quispe@bdp.com.bo|QUISPE MORALES ROSA|SICA-AdmEntidadSolicita
+marco.romero@bdp.com.bo|ROMERO TORRICO MARCO ANTONIO|SICA-AdmEntidadSolicita
+orlando.limachi@bdp.com.bo|LIMACHI CUSI ORLANDO|ApruebaAviso
+victor.surco@bdp.com.bo|Surco Ajata Victor Hugo|Reportes Confidenciales
+claudia.almendrast@bdp.com.bo|ALMENDRAS TRINO CLAUDIA PATRICIA|SRF_OperadorEIF
+claudia.almendrast@bdp.com.bo|ALMENDRAS TRINO CLAUDIA PATRICIA|RP_Operador
+claudia.rosales@bdp.com.bo|ROSALES TORRICO CLAUDIA ALEJANDRA|Reportes Confidenciales
+erland.lizarro@bdp.com.bo|LIZARRO PUMA ERLAND DEMIS|Reportes Confidenciales
+silvana.bernal@bdp.com.bo|Bernal Agudo Silvana Alejandra|SRF_ConsultasBaja
+silvana.bernal@bdp.com.bo|Bernal Agudo Silvana Alejandra|RP_Operador
+romina.guerrero@bdp.com.bo|GUERRERO QUIROGA ROMINA FABIANA|Reportes Confidenciales
+jose.armaza@bdp.com.bo|ARMAZA CABEZAS JOSE LUIS|Reportes Confidenciales
+shirley.murillo@bdp.com.bo|MURILLO COSSIO SHIRLEY VIRGINIA|Reportes Confidenciales
+ximena.gutierrez@bdp.com.bo|Gutierrez Baltazar Ximena|SRF_ConsultasBaja
+ximena.gutierrez@bdp.com.bo|Gutierrez Baltazar Ximena|RP_Operador
+roberto.cuiza@bdp.com.bo|Cuiza Bejarano Roberto Alvaro|Reportes Confidenciales
+roberto.poma@bdp.com.bo|Poma Morales Roberto Carlos|Consulta CPOP
+roberto.poma@bdp.com.bo|Poma Morales Roberto Carlos|Reportes Confidenciales
+percy.pinto@bdp.com.bo|Pinto Teran Percy Peter|Reportes Confidenciales
+julio.jimenez@bdp.com.bo|JIMENEZ PRADO JULIO CESAR|Reportes Confidenciales
+rafael.nunez@bdp.com.bo|NUÑEZ VILA LIBER RAFAEL|RecepcionaReclamos
+rafael.nunez@bdp.com.bo|NUÑEZ VILA LIBER RAFAEL|EncargadoRegistroPuntoReclamoEF
+raymundo.vargas@bdp.com.bo|Vargas Choque Raymundo|Consulta CPOP
+raymundo.vargas@bdp.com.bo|Vargas Choque Raymundo|Reportes Confidenciales
+rinel.apaza@bdp.com.bo|Apaza Divapuri Rinel|Consulta CPOP
+rinel.apaza@bdp.com.bo|Apaza Divapuri Rinel|Reportes Confidenciales
+paulino.goytia@bdp.com.bo|Goytia Rios Paulino|Consulta CPOP
+paulino.goytia@bdp.com.bo|Goytia Rios Paulino|Reportes Confidenciales
+fanor.rojas@bdp.com.bo|Rojas Montero Luis Fanor|Consulta CPOP
+fanor.rojas@bdp.com.bo|Rojas Montero Luis Fanor|Reportes Confidenciales
+alejandrina.galarza@bdp.com.bo|Galarza Fernandez Alejandrina|Consulta CPOP
+alejandrina.galarza@bdp.com.bo|Galarza Fernandez Alejandrina|Reportes Confidenciales
+alejandrina.galarza@bdp.com.bo|Galarza Fernandez Alejandrina|EncargadoRegistroPuntoReclamoEF
+arming.coyo@bdp.com.bo|COYO ROJAS ARMING JOSE|Consulta CPOP
+arming.coyo@bdp.com.bo|COYO ROJAS ARMING JOSE|Reportes Confidenciales
+arming.coyo@bdp.com.bo|COYO ROJAS ARMING JOSE|EncargadoRegistroPuntoReclamoEF
+andrea.machaca@bdp.com.bo|Machaca Uruchi Andrea Claudia|Consulta CPOP
+andrea.machaca@bdp.com.bo|Machaca Uruchi Andrea Claudia|Reportes Confidenciales
+andrea.machaca@bdp.com.bo|Machaca Uruchi Andrea Claudia|EncargadoRegistroPuntoReclamoEF
+alvaro.soliz@bdp.com.bo|Soliz Siles Alvaro|Consulta CPOP
+alvaro.soliz@bdp.com.bo|Soliz Siles Alvaro|Reportes Confidenciales
+ana.veizaga@bdp.com.bo|Veizaga Guzman Ana Maria|Consulta CPOP
+ana.veizaga@bdp.com.bo|Veizaga Guzman Ana Maria|Reportes Confidenciales
+ana.veizaga@bdp.com.bo|Veizaga Guzman Ana Maria|EncargadoRegistroPuntoReclamoEF
+claudia.arteaga@bdp.com.bo|ARTEAGA CLAUDIA|Reportes Confidenciales
+danitza.ibanez@bdp.com.bo|Ibañez Mamani Danitza Clarise|Consulta CPOP
+danitza.ibanez@bdp.com.bo|Ibañez Mamani Danitza Clarise|Reportes Confidenciales
+david.mamani@bdp.com.bo|Mamani Cama David|Consulta CPOP
+david.mamani@bdp.com.bo|Mamani Cama David|Reportes Confidenciales
+edwin.angulo@bdp.com.bo|Angulo Camacho Edwin|Consulta CPOP
+edwin.angulo@bdp.com.bo|Angulo Camacho Edwin|Reportes Confidenciales
+edgar.quispe@bdp.com.bo|Quispe Encinas Edgar|Consulta CPOP
+edgar.quispe@bdp.com.bo|Quispe Encinas Edgar|Reportes Confidenciales
+edgar.quispe@bdp.com.bo|Quispe Encinas Edgar|EncargadoRegistroPuntoReclamoEF
+eddy.segura@bdp.com.bo|Segura Villegas Eddy|Consulta CPOP
+eddy.segura@bdp.com.bo|Segura Villegas Eddy|Reportes Confidenciales
+eddy.segura@bdp.com.bo|Segura Villegas Eddy|EncargadoRegistroPuntoReclamoEF
+gabriela.arispe@bdp.com.bo|Arispe Garcia Gabriela|Consulta CPOP
+gabriela.arispe@bdp.com.bo|Arispe Garcia Gabriela|Reportes Confidenciales
+hans.schmidt@bdp.com.bo|Schmidt Perez Hans Federico|Consulta CPOP
+hans.schmidt@bdp.com.bo|Schmidt Perez Hans Federico|Reportes Confidenciales
+jaime.mamani@bdp.com.bo|Mamani Vargas Jaime|Consulta CPOP
+jaime.mamani@bdp.com.bo|Mamani Vargas Jaime|Reportes Confidenciales
+julio.ramirez@bdp.com.bo|Ramirez Gutierrez Julio Cesar|Consulta CPOP
+julio.ramirez@bdp.com.bo|Ramirez Gutierrez Julio Cesar|Reportes Confidenciales
+julio.ramirez@bdp.com.bo|Ramirez Gutierrez Julio Cesar|EncargadoRegistroPuntoReclamoEF
+jhaneth.terrazas@bdp.com.bo|TERRAZAS ROJAS JHANETH|Consulta CPOP
+jhaneth.terrazas@bdp.com.bo|TERRAZAS ROJAS JHANETH|Reportes Confidenciales
+jhaneth.terrazas@bdp.com.bo|TERRAZAS ROJAS JHANETH|EncargadoRegistroPuntoReclamoEF
+jose.valverde@bdp.com.bo|VALVERDE CLAURE JOSE GUIDO|Consulta CPOP
+jose.valverde@bdp.com.bo|VALVERDE CLAURE JOSE GUIDO|Reportes Confidenciales
+josue.villarroel@bdp.com.bo|Villarroel Cayo Josue|Consulta CPOP
+josue.villarroel@bdp.com.bo|Villarroel Cayo Josue|Reportes Confidenciales
+lesly.pozo@bdp.com.bo|Pozo Oliva Lesly|Consulta CPOP
+lesly.pozo@bdp.com.bo|Pozo Oliva Lesly|Reportes Confidenciales
+moises.fernandez@bdp.com.bo|Fernandez Llanos Moises|Consulta CPOP
+moises.fernandez@bdp.com.bo|Fernandez Llanos Moises|Reportes Confidenciales
+moises.fernandez@bdp.com.bo|Fernandez Llanos Moises|EncargadoRegistroPuntoReclamoEF
+maximo.paco@bdp.com.bo|Paco Mamani Maximo|Consulta CPOP
+maximo.paco@bdp.com.bo|Paco Mamani Maximo|Reportes Confidenciales
+ninoska.tarihuma@bdp.com.bo|Tarihuma Claros Ninoska|Consulta CPOP
+ninoska.tarihuma@bdp.com.bo|Tarihuma Claros Ninoska|Reportes Confidenciales
+ninoska.tarihuma@bdp.com.bo|Tarihuma Claros Ninoska|EncargadoRegistroPuntoReclamoEF
+omar.larico@bdp.com.bo|Larico Chura Omar|Consulta CPOP
+omar.larico@bdp.com.bo|Larico Chura Omar|Reportes Confidenciales
+omar.larico@bdp.com.bo|Larico Chura Omar|EncargadoRegistroPuntoReclamoEF
+peggy.acebedo@bdp.com.bo|Acebedo Rivera Peggy|Consulta CPOP
+peggy.acebedo@bdp.com.bo|Acebedo Rivera Peggy|Reportes Confidenciales
+pablo.paraba@bdp.com.bo|PARABA SORUCO PABLO GILBERTO|OperadorEF
+ruben.acsama@bdp.com.bo|Acsama Ancasi Ruben|Consulta CPOP
+ruben.acsama@bdp.com.bo|Acsama Ancasi Ruben|Reportes Confidenciales
+ruth.roca@bdp.com.bo|Roca Oliva Ruth Mary|Consulta CPOP
+ruth.roca@bdp.com.bo|Roca Oliva Ruth Mary|Reportes Confidenciales
+roli.salazar@bdp.com.bo|SALAZAR CHINARI ROLI EUSTAQUIO|Consulta CPOP
+roli.salazar@bdp.com.bo|SALAZAR CHINARI ROLI EUSTAQUIO|Reportes Confidenciales
+sofia.quispe@bdp.com.bo|QUISPE MACHACA SOFIA CAROLINA|Consulta CPOP
+sofia.quispe@bdp.com.bo|QUISPE MACHACA SOFIA CAROLINA|Reportes Confidenciales
+sofia.quispe@bdp.com.bo|QUISPE MACHACA SOFIA CAROLINA|EncargadoRegistroPuntoReclamoEF
+wilson.canaviri@bdp.com.bo|Canaviri Gamboa Wilson|Consulta CPOP
+wilson.canaviri@bdp.com.bo|Canaviri Gamboa Wilson|Reportes Confidenciales
+wilson.canaviri@bdp.com.bo|Canaviri Gamboa Wilson|EncargadoRegistroPuntoReclamoEF
+rolando.huiza@bdp.com.bo|Huiza Mentata Rolando|Consulta CPOP
+rolando.huiza@bdp.com.bo|Huiza Mentata Rolando|Reportes Confidenciales
+rolando.huiza@bdp.com.bo|Huiza Mentata Rolando|EncargadoRegistroPuntoReclamoEF
+paola.cardozo@bdp.com.bo|Cardozo Mendoza Paola Angela|Consulta CPOP
+paola.cardozo@bdp.com.bo|Cardozo Mendoza Paola Angela|Reportes Confidenciales
+paola.cardozo@bdp.com.bo|Cardozo Mendoza Paola Angela|EncargadoRegistroPuntoReclamoEF
+carla.gamarra@bdp.com.bo|Gamarra Rendon Carla Ximena|Consulta CPOP
+carla.gamarra@bdp.com.bo|Gamarra Rendon Carla Ximena|Reportes Confidenciales
+carla.gamarra@bdp.com.bo|Gamarra Rendon Carla Ximena|EncargadoRegistroPuntoReclamoEF
+juan.ardiles@bdp.com.bo|ARDILES GUTIERREZ JUAN PEDRO|Consulta CPOP
+juan.ardiles@bdp.com.bo|ARDILES GUTIERREZ JUAN PEDRO|Reportes Confidenciales
+roger.rios@bdp.com.bo|Rios Zurita Roger Henry|Consulta CPOP
+roger.rios@bdp.com.bo|Rios Zurita Roger Henry|Reportes Confidenciales
+froilan.quizaya@bdp.com.bo|QUIZAYA TARQUI FROILAN|Consulta CPOP
+froilan.quizaya@bdp.com.bo|QUIZAYA TARQUI FROILAN|Reportes Confidenciales
+froilan.quizaya@bdp.com.bo|QUIZAYA TARQUI FROILAN|EncargadoRegistroPuntoReclamoEF
+franz.romero@bdp.com.bo|Romero Rivera Franz Daniel|Consulta CPOP
+franz.romero@bdp.com.bo|Romero Rivera Franz Daniel|Reportes Confidenciales
+franz.romero@bdp.com.bo|Romero Rivera Franz Daniel|EncargadoRegistroPuntoReclamoEF
+freddy.sarmiento@bdp.com.bo|SARMIENTO MARTINEZ FREDDY JEONATAN|Consulta CPOP
+freddy.sarmiento@bdp.com.bo|SARMIENTO MARTINEZ FREDDY JEONATAN|Reportes Confidenciales
+freddy.sarmiento@bdp.com.bo|SARMIENTO MARTINEZ FREDDY JEONATAN|EncargadoRegistroPuntoReclamoEF
+jesus.verduguez@bdp.com.bo|VERDUGUEZ SOTO JESUS SIDENEY|Consulta CPOP
+jesus.verduguez@bdp.com.bo|VERDUGUEZ SOTO JESUS SIDENEY|Reportes Confidenciales
+jesus.verduguez@bdp.com.bo|VERDUGUEZ SOTO JESUS SIDENEY|EncargadoRegistroPuntoReclamoEF
+lumberg.soliz@bdp.com.bo|Soliz Aguilera Lumberg|Consulta CPOP
+lumberg.soliz@bdp.com.bo|Soliz Aguilera Lumberg|Reportes Confidenciales
+lumberg.soliz@bdp.com.bo|Soliz Aguilera Lumberg|EncargadoRegistroPuntoReclamoEF
+marco.torrico@bdp.com.bo|Torrico Villarroel Marco|Consulta CPOP
+marco.torrico@bdp.com.bo|Torrico Villarroel Marco|Reportes Confidenciales
+marco.torrico@bdp.com.bo|Torrico Villarroel Marco|EncargadoRegistroPuntoReclamoEF
+vladimir.sullca@bdp.com.bo|SULLCA HUANCA VLADIMIR ESTEBAN|Reportes Confidenciales
+martin.peralta@bdp.com.bo|Peralta De La Quintana Arturo Martin|AutorizadorEntidad
+martin.peralta@bdp.com.bo|Peralta De La Quintana Arturo Martin|ApruebaAviso
+edwin.marca@bdp.com.bo|Marca Mamani Edwin Victor|OperadorEnvioDocumentos
+edwin.marca@bdp.com.bo|Marca Mamani Edwin Victor|ClaveAutorizadadeEnvio
+edwin.marca@bdp.com.bo|Marca Mamani Edwin Victor|OperadorEntidad
+edwin.marca@bdp.com.bo|Marca Mamani Edwin Victor|OperadorEnvio
+jose.arinez@bdp.com.bo|Ariñez Chory Jose Mauricio|Consulta CPOP
+jose.arinez@bdp.com.bo|Ariñez Chory Jose Mauricio|Reportes Confidenciales
+stefany.pomier@bdp.com.bo|Pomier Madriaga Stefany Vanesa|RegistraAviso
+carlos.murga@bdp.com.bo|Murga Laime Carlos Fernando|Consulta CPOP
+carlos.murga@bdp.com.bo|Murga Laime Carlos Fernando|Reportes Confidenciales
+carlos.murga@bdp.com.bo|Murga Laime Carlos Fernando|EncargadoRegistroPuntoReclamoEF
+emily.salinas@bdp.com.bo|Salinas Rivamontan Emily Daniela|OperadorEntidad
+emily.salinas@bdp.com.bo|Salinas Rivamontan Emily Daniela|OperadorNotificador
+emily.salinas@bdp.com.bo|Salinas Rivamontan Emily Daniela|OperadorRegistroDocumentos
+emily.salinas@bdp.com.bo|Salinas Rivamontan Emily Daniela|RF_ConsultaEntidad
+emily.salinas@bdp.com.bo|Salinas Rivamontan Emily Daniela|SCN-OperadorEntidad
+emily.salinas@bdp.com.bo|Salinas Rivamontan Emily Daniela|HR_OperadorEntidad
+emily.salinas@bdp.com.bo|Salinas Rivamontan Emily Daniela|RP_Operador
+emily.salinas@bdp.com.bo|Salinas Rivamontan Emily Daniela|RAC_OperadorEntidad_EIF
+emily.salinas@bdp.com.bo|Salinas Rivamontan Emily Daniela|RII_Operador_EIF
+reynaldo.villegas@bdp.com.bo|Villegas Fernandez Reynaldo|Consulta CPOP
+reynaldo.villegas@bdp.com.bo|Villegas Fernandez Reynaldo|Reportes Confidenciales
+rodrigo.rodriguez@bdp.com.bo|Rodriguez Galindo Rodrigo|Reportes Confidenciales
+adriana.castro@bdp.com.bo|CASTRO ESTEVEZ ADRIANA VANESA|Consulta CPOP
+adriana.castro@bdp.com.bo|CASTRO ESTEVEZ ADRIANA VANESA|Reportes Confidenciales
+grover.delgado@bdp.com.bo|Delgado Rivero Grover Nils|NRI_AutorizaEntidad
+grover.delgado@bdp.com.bo|Delgado Rivero Grover Nils|OperadorEntidad
+grover.delgado@bdp.com.bo|Delgado Rivero Grover Nils|OperadorNotificador
+grover.delgado@bdp.com.bo|Delgado Rivero Grover Nils|RF_ConsultaEntidad
+grover.delgado@bdp.com.bo|Delgado Rivero Grover Nils|SCN-OperadorEntidad
+grover.delgado@bdp.com.bo|Delgado Rivero Grover Nils|RAC_OperadorEntidad_EIF
+grover.delgado@bdp.com.bo|Delgado Rivero Grover Nils|RII_Operador_EIF
+caterine.vargas@bdp.com.bo|Vargas Hernandez Matilde Caterine|Consulta CPOP
+caterine.vargas@bdp.com.bo|Vargas Hernandez Matilde Caterine|Reportes Confidenciales
+eduardo.salinas@bdp.com.bo|Salinas Saravia Eduardo|Reportes Confidenciales
+ariel.salazar@bdp.com.bo|SALAZAR LOAYZA ARIEL|Consulta CPOP
+ariel.salazar@bdp.com.bo|SALAZAR LOAYZA ARIEL|Reportes Confidenciales
+ariel.salazar@bdp.com.bo|SALAZAR LOAYZA ARIEL|EncargadoRegistroPuntoReclamoEF
+luis.gonzales@bdp.com.bo|Gonzales Salvatierra Luis Miguel|Reportes Confidenciales
+boris.mamani@bdp.com.bo|Mamani Navia Boris Antonio|Consulta CPOP
+boris.mamani@bdp.com.bo|Mamani Navia Boris Antonio|Reportes Confidenciales
+boris.mamani@bdp.com.bo|Mamani Navia Boris Antonio|EncargadoRegistroPuntoReclamoEF
+gustavo.villarroel@bdp.com.bo|Villarroel Sandoval Gustavo|Reportes Confidenciales
+maria.quinteros@bdp.com.bo|QUINTEROS GONZALES MARIA AZUCENA|Consulta CPOP
+maria.quinteros@bdp.com.bo|QUINTEROS GONZALES MARIA AZUCENA|Reportes Confidenciales
+fernando.bellott@bdp.com.bo|Bellott Llano Fernando Felipe|AutorizadorEntidad
+fernando.bellott@bdp.com.bo|Bellott Llano Fernando Felipe|ECCA_AutorizadorEntidad
+cinthia.janco@bdp.com.bo|JANCO RAMIREZ CINTHIA CARLA|Consulta CPOP
+cinthia.janco@bdp.com.bo|JANCO RAMIREZ CINTHIA CARLA|Reportes Confidenciales
+cinthia.janco@bdp.com.bo|JANCO RAMIREZ CINTHIA CARLA|EncargadoRegistroPuntoReclamoEF
+luis.guachalla@bdp.com.bo|Guachalla Jerez Luis Armando|RegistraAviso
+juan.kama@bdp.com.bo|KAMA ALVARADO JUAN SEBASTIAN|Consulta CPOP
+juan.kama@bdp.com.bo|KAMA ALVARADO JUAN SEBASTIAN|Reportes Confidenciales
+ever.merino@bdp.com.bo|Merino Rojas Ever|Consulta CPOP
+ever.merino@bdp.com.bo|Merino Rojas Ever|Reportes Confidenciales
+edson.rejas@bdp.com.bo|REJAS PERLA EDSON JAVIER|SRF_OperadorEIF
+edson.rejas@bdp.com.bo|REJAS PERLA EDSON JAVIER|RP_Operador
+evens.cruz@bdp.com.bo|CRUZ QUISPE EVENS DAVID|Consulta CPOP
+evens.cruz@bdp.com.bo|CRUZ QUISPE EVENS DAVID|Reportes Confidenciales
+diego.yujra@bdp.com.bo|Yujra Quispe Diego Manuel|Consulta CPOP
+diego.yujra@bdp.com.bo|Yujra Quispe Diego Manuel|Reportes Confidenciales
+freddy.pinto@bdp.com.bo|PINTO YUCRA FREDDY|Consulta CPOP
+freddy.pinto@bdp.com.bo|PINTO YUCRA FREDDY|Reportes Confidenciales
+alvaro.aliaga@bdp.com.bo|Aliaga Baeza Alvaro Ivan|Reportes Confidenciales
+alvaro.aliaga@bdp.com.bo|Aliaga Baeza Alvaro Ivan|sw-riesgo-cartera
+nelzon.floresc@bdp.com.bo|Flores Choque Nelzon Facundo|Reportes Confidenciales
+adriana.folsta@bdp.com.bo|FOLSTA ZAMBRANA ADRIANA GRICELDA|RecepcionaReclamos
+adriana.folsta@bdp.com.bo|FOLSTA ZAMBRANA ADRIANA GRICELDA|RecibeCitaciones
+adriana.folsta@bdp.com.bo|FOLSTA ZAMBRANA ADRIANA GRICELDA|AprobadorEF
+adelaida.borja@bdp.com.bo|BORJA CORSO ADELAIDA|Consulta CPOP
+adelaida.borja@bdp.com.bo|BORJA CORSO ADELAIDA|Reportes Confidenciales
+martha.rios@bdp.com.bo|Rios Arrueta Martha Veronica|Reportes Confidenciales
+marcos.pascual@bdp.com.bo|Pascual Villegas Marcos|Consulta CPOP
+marcos.pascual@bdp.com.bo|Pascual Villegas Marcos|Reportes Confidenciales
+lourdes.copa@bdp.com.bo|COPA POMA LOURDES GABRIELA|Consulta CPOP
+lourdes.copa@bdp.com.bo|COPA POMA LOURDES GABRIELA|Reportes Confidenciales
+mike.huanca@bdp.com.bo|HUANCA VILLEGAS MIKE JUNIOR|Consulta CPOP
+mike.huanca@bdp.com.bo|HUANCA VILLEGAS MIKE JUNIOR|Reportes Confidenciales
+hernan.fermin@bdp.com.bo|Fermin Salazar Hernan|Consulta CPOP
+hernan.fermin@bdp.com.bo|Fermin Salazar Hernan|Reportes Confidenciales
+maritza.menacho@bdp.com.bo|MENACHO QUISPE MARITZA ELIANA|Consulta CPOP
+maritza.menacho@bdp.com.bo|MENACHO QUISPE MARITZA ELIANA|Reportes Confidenciales
+daniela.mendoza@bdp.com.bo|MENDOZA ROSALES DANIELA MARIEN|Consulta CPOP
+daniela.mendoza@bdp.com.bo|MENDOZA ROSALES DANIELA MARIEN|Reportes Confidenciales
+alan.veizaga@bdp.com.bo|VEIZAGA ALAN ANGEL|Consulta CPOP
+alan.veizaga@bdp.com.bo|VEIZAGA ALAN ANGEL|Reportes Confidenciales
+alan.veizaga@bdp.com.bo|VEIZAGA ALAN ANGEL|EncargadoRegistroPuntoReclamoEF
+lorena.burela@bdp.com.bo|BURELA CLAROS LORENA|Consulta CPOP
+lorena.burela@bdp.com.bo|BURELA CLAROS LORENA|Reportes Confidenciales
+agustin.barrera@bdp.com.bo|Barrera Rodriguez Agustin|Consulta CPOP
+agustin.barrera@bdp.com.bo|Barrera Rodriguez Agustin|Reportes Confidenciales
+ademar.escalera@bdp.com.bo|Escalera Castillo Ademar Alexander|Reportes Confidenciales
+rudy.mamani@bdp.com.bo|Mamani Huaras Rudy|Consulta CPOP
+rudy.mamani@bdp.com.bo|Mamani Huaras Rudy|Reportes Confidenciales
+milena.herbas@bdp.com.bo|HERBAS SOZA MILENA ESTHER|Consulta CPOP
+milena.herbas@bdp.com.bo|HERBAS SOZA MILENA ESTHER|Reportes Confidenciales
+ximena.santillan@bdp.com.bo|Santillan Butron Ximena Patricia|Reportes Confidenciales
+luis.erquicia@bdp.com.bo|ERQUICIA DAVALOS LUIS GONZALO|AutorizadorEntidad
+luis.erquicia@bdp.com.bo|ERQUICIA DAVALOS LUIS GONZALO|ApruebaAviso
+victoria.serrano@bdp.com.bo|Serrano Berazain Victoria Cintia|Consulta CPOP
+victoria.serrano@bdp.com.bo|Serrano Berazain Victoria Cintia|Reportes Confidenciales
+victoria.serrano@bdp.com.bo|Serrano Berazain Victoria Cintia|EncargadoRegistroPuntoReclamoEF
+felix.chacon@bdp.com.bo|Chacon Orozco Felix Junior|Consulta CPOP
+felix.chacon@bdp.com.bo|Chacon Orozco Felix Junior|Reportes Confidenciales
+cinthia.rojas@bdp.com.bo|ROJAS BARRIGA CINTHIA KARINA|Consulta CPOP
+cinthia.rojas@bdp.com.bo|ROJAS BARRIGA CINTHIA KARINA|Reportes Confidenciales
+keinan.flores@bdp.com.bo|FLORES TARQUINO KEINAN|Consulta CPOP
+keinan.flores@bdp.com.bo|FLORES TARQUINO KEINAN|Reportes Confidenciales
+jose.arce@bdp.com.bo|ARCE SANCHEZ JOSE ESTEBAN|Consulta CPOP
+jose.arce@bdp.com.bo|ARCE SANCHEZ JOSE ESTEBAN|Reportes Confidenciales
+boris.quisbert@bdp.com.bo|Quisbert Ramos Boris Marcos|Consulta CPOP
+boris.quisbert@bdp.com.bo|Quisbert Ramos Boris Marcos|Reportes Confidenciales
+lizbeth.vargas@bdp.com.bo|Vargas Olivera Lizbeth|Consulta CPOP
+lizbeth.vargas@bdp.com.bo|Vargas Olivera Lizbeth|Reportes Confidenciales
+rogelio.campos@bdp.com.bo|Campos Canaza Rogelio|Consulta CPOP
+rogelio.campos@bdp.com.bo|Campos Canaza Rogelio|Reportes Confidenciales
+liders.rosales@bdp.com.bo|Rosales Vallejos Liders|Consulta CPOP
+liders.rosales@bdp.com.bo|Rosales Vallejos Liders|Reportes Confidenciales
+liders.rosales@bdp.com.bo|Rosales Vallejos Liders|EncargadoRegistroPuntoReclamoEF
+esequel.flores@bdp.com.bo|Flores Mamani Esequel Mike|Consulta CPOP
+esequel.flores@bdp.com.bo|Flores Mamani Esequel Mike|Reportes Confidenciales
+jorge.rocha@bdp.com.bo|ROCHA PATZI JORGE DANIEL|Reportes Confidenciales
+olga.delgadillo@bdp.com.bo|DELGADILLO OLGA|Consulta CPOP
+olga.delgadillo@bdp.com.bo|DELGADILLO OLGA|Reportes Confidenciales
+jhonny.choque@bdp.com.bo|CHOQUE JHONNY|Consulta CPOP
+jhonny.choque@bdp.com.bo|CHOQUE JHONNY|Reportes Confidenciales
+jhonny.choque@bdp.com.bo|CHOQUE JHONNY|EncargadoRegistroPuntoReclamoEF
+marcelino.aban@bdp.com.bo|ABAN MARCELINO|Consulta CPOP
+marcelino.aban@bdp.com.bo|ABAN MARCELINO|Reportes Confidenciales
+marcelino.aban@bdp.com.bo|ABAN MARCELINO|EncargadoRegistroPuntoReclamoEF
+luis.terceros@bdp.com.bo|TERCEROS LUIS ANDRES|Consulta CPOP
+luis.terceros@bdp.com.bo|TERCEROS LUIS ANDRES|Reportes Confidenciales
+luis.terceros@bdp.com.bo|TERCEROS LUIS ANDRES|EncargadoRegistroPuntoReclamoEF
+david.chambi@bdp.com.bo|CHAMBI GOMEZ DAVID PEDRO|Consulta CPOP
+david.chambi@bdp.com.bo|CHAMBI GOMEZ DAVID PEDRO|Reportes Confidenciales
+david.chambi@bdp.com.bo|CHAMBI GOMEZ DAVID PEDRO|EncargadoRegistroPuntoReclamoEF
+milton.chambi@bdp.com.bo|CHAMBI CAZON MILTON ANIBAL|Consulta CPOP
+milton.chambi@bdp.com.bo|CHAMBI CAZON MILTON ANIBAL|Reportes Confidenciales
+milton.chambi@bdp.com.bo|CHAMBI CAZON MILTON ANIBAL|EncargadoRegistroPuntoReclamoEF
+freddy.vallejos@bdp.com.bo|VALLEJOS VELASQUEZ FREDDY|Consulta CPOP
+freddy.vallejos@bdp.com.bo|VALLEJOS VELASQUEZ FREDDY|Reportes Confidenciales
+justino.rodriguez@bdp.com.bo|RODRIGUEZ JUSTINO|Consulta CPOP
+justino.rodriguez@bdp.com.bo|RODRIGUEZ JUSTINO|Reportes Confidenciales
+marco.mujica@bdp.com.bo|MUJICA CONDORI MARCO ANDY|Consulta CPOP
+marco.mujica@bdp.com.bo|MUJICA CONDORI MARCO ANDY|Reportes Confidenciales
+elizabeth.soto@bdp.com.bo|SOTO RAMIREZ ELIZABETH|Consulta CPOP
+elizabeth.soto@bdp.com.bo|SOTO RAMIREZ ELIZABETH|Reportes Confidenciales
+lourdes.ollisco@bdp.com.bo|OLLISCO CHOQUE LOURDES|Consulta CPOP
+lourdes.ollisco@bdp.com.bo|OLLISCO CHOQUE LOURDES|Reportes Confidenciales
+biancka.mendoza@bdp.com.bo|MENDOZA MARQUEZ BIANCKA NICKOLE|Consulta CPOP
+biancka.mendoza@bdp.com.bo|MENDOZA MARQUEZ BIANCKA NICKOLE|Reportes Confidenciales
+leny.hinojosa@bdp.com.bo|HINOJOSA URURI LENY|Consulta CPOP
+leny.hinojosa@bdp.com.bo|HINOJOSA URURI LENY|Reportes Confidenciales
+ezequiel.escobar@bdp.com.bo|ESCOBAR CORI EZEQUIEL ISMAEL|Consulta CPOP
+ezequiel.escobar@bdp.com.bo|ESCOBAR CORI EZEQUIEL ISMAEL|Reportes Confidenciales
+bladimir.choquetopa@bdp.com.bo|CHOQUETOPA MARTINEZ BLADIMIR DOROTEO|Consulta CPOP
+bladimir.choquetopa@bdp.com.bo|CHOQUETOPA MARTINEZ BLADIMIR DOROTEO|Reportes Confidenciales
+jose.cassas@bdp.com.bo|Cassas Velarde Jose Ignacio|Reportes Confidenciales
+diana.miranda@bdp.com.bo|MIRANDA SANSUSTE DIANA CAROLINA|Consulta CPOP
+diana.miranda@bdp.com.bo|MIRANDA SANSUSTE DIANA CAROLINA|Reportes Confidenciales
+sergio.lobo@bdp.com.bo|Lobo Huarachi Sergio Brayan|Consulta CPOP
+sergio.lobo@bdp.com.bo|Lobo Huarachi Sergio Brayan|Reportes Confidenciales
+ariel.condori@bdp.com.bo|CONDORI LOPEZ ARIEL TRIFON|Consulta CPOP
+ariel.condori@bdp.com.bo|CONDORI LOPEZ ARIEL TRIFON|Reportes Confidenciales
+ariel.condori@bdp.com.bo|CONDORI LOPEZ ARIEL TRIFON|EncargadoRegistroPuntoReclamoEF
+eulogio.anagua@bdp.com.bo|ANAGUA VILLAFUERTE EULOGIO|Consulta CPOP
+eulogio.anagua@bdp.com.bo|ANAGUA VILLAFUERTE EULOGIO|Reportes Confidenciales
+eulogio.anagua@bdp.com.bo|ANAGUA VILLAFUERTE EULOGIO|EncargadoRegistroPuntoReclamoEF
+juan.condoric@bdp.com.bo|Condori Colque Juan|Consulta CPOP
+juan.condoric@bdp.com.bo|Condori Colque Juan|Reportes Confidenciales
+juan.condoric@bdp.com.bo|Condori Colque Juan|EncargadoRegistroPuntoReclamoEF
+franklin.corina@bdp.com.bo|CORINA MAMANI FRANKLIN|Consulta CPOP
+franklin.corina@bdp.com.bo|CORINA MAMANI FRANKLIN|Reportes Confidenciales
+leoncio.pezoa@bdp.com.bo|PEZOA CAUPI LEONCIO DAGNER|Consulta CPOP
+leoncio.pezoa@bdp.com.bo|PEZOA CAUPI LEONCIO DAGNER|Reportes Confidenciales
+hernan.cruz@bdp.com.bo|Cruz Rodriguez Hernan Rodrigo|Consulta CPOP
+hernan.cruz@bdp.com.bo|Cruz Rodriguez Hernan Rodrigo|Reportes Confidenciales
+vannesa.salcedo@bdp.com.bo|Salcedo Mendoza Vannesa Mayra|SICA-AdmEntidadSolicita
+isaias.rios@bdp.com.bo|RIOS CUSI ISAIAS FRANZ|Consulta CPOP
+isaias.rios@bdp.com.bo|RIOS CUSI ISAIAS FRANZ|Reportes Confidenciales
+maria.cuellar@bdp.com.bo|CUELLAR HERBAS MARIA JOSE|RegistraAviso
+victor.ticona@bdp.com.bo|Ticona Rodriguez Victor|Consulta CPOP
+victor.ticona@bdp.com.bo|Ticona Rodriguez Victor|Reportes Confidenciales
+lfernando.rada@bdp.com.bo|RADA CAMPOS LUIS FERNANDO|wsDetalleOperacionesCIRC
+lfernando.rada@bdp.com.bo|RADA CAMPOS LUIS FERNANDO|WS_OperadorBDP
+lfernando.rada@bdp.com.bo|RADA CAMPOS LUIS FERNANDO|WS_EntidadFinanciera
+fabio.kama@bdp.com.bo|KAMA DURAN FABIO|Consulta CPOP
+fabio.kama@bdp.com.bo|KAMA DURAN FABIO|Reportes Confidenciales
+magaly.cruz@bdp.com.bo|CRUZ TICLLA MAGALY|Consulta CPOP
+magaly.cruz@bdp.com.bo|CRUZ TICLLA MAGALY|Reportes Confidenciales
+tatiana.berdeja@bdp.com.bo|Berdeja Mamani Tatiana Belen|Consulta CPOP
+tatiana.berdeja@bdp.com.bo|Berdeja Mamani Tatiana Belen|Reportes Confidenciales
+vladimir.yugar@bdp.com.bo|Yugar Pinto Vladimir|wsDetalleOperacionesCIRC
+vladimir.yugar@bdp.com.bo|Yugar Pinto Vladimir|WS_OperadorBDP
+vladimir.yugar@bdp.com.bo|Yugar Pinto Vladimir|WS_EntidadFinanciera
+vladimir.yugar@bdp.com.bo|Yugar Pinto Vladimir|WS-OPERADOR-BDP
+vladimir.yugar@bdp.com.bo|Yugar Pinto Vladimir|WS-OPERADOR-EIF
+david.medrano@bdp.com.bo|MEDRANO ACHACATA DAVID BORIS|Consulta CPOP
+david.medrano@bdp.com.bo|MEDRANO ACHACATA DAVID BORIS|Reportes Confidenciales
+david.medrano@bdp.com.bo|MEDRANO ACHACATA DAVID BORIS|EncargadoRegistroPuntoReclamoEF
+jhenny.miranda@bdp.com.bo|MIRANDA QUISPE JHENNY LIZETH|Consulta CPOP
+jhenny.miranda@bdp.com.bo|MIRANDA QUISPE JHENNY LIZETH|Reportes Confidenciales
+raul.balderas@bdp.com.bo|BALDERAS VALDA RAUL ENRIQUE|Consulta CPOP
+raul.balderas@bdp.com.bo|BALDERAS VALDA RAUL ENRIQUE|Reportes Confidenciales
+melisa.martinez@bdp.com.bo|MARTINEZ VARGAS MELISA|Consulta CPOP
+melisa.martinez@bdp.com.bo|MARTINEZ VARGAS MELISA|Reportes Confidenciales
+alvaro.campos@bdp.com.bo|CAMPOS POVEDA ALVARO MAURICIO|Reportes Confidenciales
+maribel.puma@bdp.com.bo|PUMA CAMACHO MARIBEL|Consulta CPOP
+maribel.puma@bdp.com.bo|PUMA CAMACHO MARIBEL|Reportes Confidenciales
+jose.ortiz@bdp.com.bo|ORTIZ CAMPOS JOSE ROGER|Consulta CPOP
+jose.ortiz@bdp.com.bo|ORTIZ CAMPOS JOSE ROGER|Reportes Confidenciales
+carol.soleto@bdp.com.bo|SOLETO PALACIOS CAROL ALEJANDRA|Consulta CPOP
+carol.soleto@bdp.com.bo|SOLETO PALACIOS CAROL ALEJANDRA|Reportes Confidenciales
+juan.flores@bdp.com.bo|FLORES RODRIGUEZ JUAN CARLOS|Consulta CPOP
+juan.flores@bdp.com.bo|FLORES RODRIGUEZ JUAN CARLOS|Reportes Confidenciales
+alexandro.acosta@bdp.com.bo|ACOSTA CABRERA ALEXANDRO|Consulta CPOP
+alexandro.acosta@bdp.com.bo|ACOSTA CABRERA ALEXANDRO|Reportes Confidenciales
+marcos.duran@bdp.com.bo|DURAN MARCOS EVER|Consulta CPOP
+marcos.duran@bdp.com.bo|DURAN MARCOS EVER|Reportes Confidenciales
+nehimias.lopez@bdp.com.bo|LOPEZ VILLCA NEHIMIAS TITO|Consulta CPOP
+nehimias.lopez@bdp.com.bo|LOPEZ VILLCA NEHIMIAS TITO|Reportes Confidenciales
+nehimias.lopez@bdp.com.bo|LOPEZ VILLCA NEHIMIAS TITO|EncargadoRegistroPuntoReclamoEF
+viviana.hilari@bdp.com.bo|HILARI COAQUIRA VIVIANA|Consulta CPOP
+viviana.hilari@bdp.com.bo|HILARI COAQUIRA VIVIANA|Reportes Confidenciales
+mikaela.narvaez@bdp.com.bo|NARVAEZ QUISPE MIKAELA ARIELA|Consulta CPOP
+mikaela.narvaez@bdp.com.bo|NARVAEZ QUISPE MIKAELA ARIELA|Reportes Confidenciales
+jorge.loza@bdp.com.bo|LOZA MAMANI JORGE LUIS|Consulta CPOP
+jorge.loza@bdp.com.bo|LOZA MAMANI JORGE LUIS|Reportes Confidenciales
+wilfredo.mamani@bdp.com.bo|MAMANI FIGUEROA WILFREDO WILLIAMS|Consulta CPOP
+wilfredo.mamani@bdp.com.bo|MAMANI FIGUEROA WILFREDO WILLIAMS|Reportes Confidenciales
+fernando.sanjinez@bdp.com.bo|SANJINEZ GADELLA FERNANDO JOSE|Consulta CPOP
+fernando.sanjinez@bdp.com.bo|SANJINEZ GADELLA FERNANDO JOSE|Reportes Confidenciales
+juan.astorga@bdp.com.bo|ASTORGA MAQUIERA JUAN JAVIER|RecepcionaReclamos
+juan.astorga@bdp.com.bo|ASTORGA MAQUIERA JUAN JAVIER|OperadorEF
+merced.davila@bdp.com.bo|DAVILA MAMANI MERCED NELSON|Consulta CPOP
+merced.davila@bdp.com.bo|DAVILA MAMANI MERCED NELSON|Reportes Confidenciales
+isidoro.castillo@bdp.com.bo|CASTILLO CUELLAR ISIDORO HUMBERTO|Consulta CPOP
+isidoro.castillo@bdp.com.bo|CASTILLO CUELLAR ISIDORO HUMBERTO|Reportes Confidenciales
+sonia.mamani@bdp.com.bo|MAMANI HUALLPA SONIA KATTY|Consulta CPOP
+sonia.mamani@bdp.com.bo|MAMANI HUALLPA SONIA KATTY|Reportes Confidenciales
+roxana.cosme@bdp.com.bo|COSME TRIGUERO ROXANA VANEZA|Consulta CPOP
+roxana.cosme@bdp.com.bo|COSME TRIGUERO ROXANA VANEZA|Reportes Confidenciales
+betzabe.paucara@bdp.com.bo|PAUCARA CHIPANA BETZABE MIREYA|Reportes Confidenciales
+leidy.maraz@bdp.com.bo|MARAZ PANTOJA LEIDY|Consulta CPOP
+leidy.maraz@bdp.com.bo|MARAZ PANTOJA LEIDY|Reportes Confidenciales
+maria.flores@bdp.com.bo|FLORES URQUIDI MARIA ESTHER|Consulta CPOP
+maria.flores@bdp.com.bo|FLORES URQUIDI MARIA ESTHER|Reportes Confidenciales
+mayra.chavez@bdp.com.bo|CHAVEZ AVILA MAYRA ANDREA|SRF_ConsultasBaja
+mayra.chavez@bdp.com.bo|CHAVEZ AVILA MAYRA ANDREA|RP_Operador
+elizabeth.ramirez@bdp.com.bo|RAMIREZ ORTIZ ELIZABETH JAEL|Consulta CPOP
+elizabeth.ramirez@bdp.com.bo|RAMIREZ ORTIZ ELIZABETH JAEL|Reportes Confidenciales
+elizabeth.ramirez@bdp.com.bo|RAMIREZ ORTIZ ELIZABETH JAEL|EncargadoRegistroPuntoReclamoEF
+ronald.escalante@bdp.com.bo|ESCALANTE MARTINEZ RONALD|Consulta CPOP
+ronald.escalante@bdp.com.bo|ESCALANTE MARTINEZ RONALD|Reportes Confidenciales
+brandon.salazar@bdp.com.bo|SALAZAR PARIENTE BRANDON|Consulta CPOP
+brandon.salazar@bdp.com.bo|SALAZAR PARIENTE BRANDON|Reportes Confidenciales
+lorgio.gutierrez@bdp.com.bo|GUTIERREZ GUTIERREZ LORGIO EFREN|Reportes Confidenciales
+jose.floresf@bdp.com.bo|FLORES JOSE ENRIQUE|Reportes Confidenciales
+sergio.bellido@bdp.com.bo|BELLIDO CONCHARI SERGIO|Consulta CPOP
+sergio.bellido@bdp.com.bo|BELLIDO CONCHARI SERGIO|Reportes Confidenciales
+sergio.bellido@bdp.com.bo|BELLIDO CONCHARI SERGIO|EncargadoRegistroPuntoReclamoEF
+ediberto.rojas@bdp.com.bo|ROJAS BARRIENTOS EDIBERTO GUIDO|Consulta CPOP
+ediberto.rojas@bdp.com.bo|ROJAS BARRIENTOS EDIBERTO GUIDO|Reportes Confidenciales
+jaime.murillo@bdp.com.bo|MURILLO ESPINOZA JAIME WILFREDO|Consulta CPOP
+jaime.murillo@bdp.com.bo|MURILLO ESPINOZA JAIME WILFREDO|Reportes Confidenciales
+jaime.murillo@bdp.com.bo|MURILLO ESPINOZA JAIME WILFREDO|EncargadoRegistroPuntoReclamoEF
+maritza.pena@bdp.com.bo|PEÑA RAMIREZ MARITZA|Reportes Confidenciales
+ingrid.carballo@bdp.com.bo|CARBALLO MEDINA INGRID NAZARET|Consulta CPOP
+ingrid.carballo@bdp.com.bo|CARBALLO MEDINA INGRID NAZARET|Reportes Confidenciales
+walter.apaza@bdp.com.bo|APAZA HUANCA WALTER ROLANDO|Consulta CPOP
+walter.apaza@bdp.com.bo|APAZA HUANCA WALTER ROLANDO|Reportes Confidenciales
+walter.apaza@bdp.com.bo|APAZA HUANCA WALTER ROLANDO|EncargadoRegistroPuntoReclamoEF
+ruben.tapia@bdp.com.bo|TAPIA GARCIA RUBEN|Consulta CPOP
+ruben.tapia@bdp.com.bo|TAPIA GARCIA RUBEN|Reportes Confidenciales
+gonzalo.davalos@bdp.com.bo|DAVALOS FLORES GONZALO|Consulta CPOP
+gonzalo.davalos@bdp.com.bo|DAVALOS FLORES GONZALO|Reportes Confidenciales
+gonzalo.davalos@bdp.com.bo|DAVALOS FLORES GONZALO|EncargadoRegistroPuntoReclamoEF
+joel.apaza@bdp.com.bo|APAZA SANCHEZ JOEL PABLO|Consulta CPOP
+joel.apaza@bdp.com.bo|APAZA SANCHEZ JOEL PABLO|Reportes Confidenciales
+jose.rengel@bdp.com.bo|RENGEL ZELADA JOSE LUIS|Consulta CPOP
+jose.rengel@bdp.com.bo|RENGEL ZELADA JOSE LUIS|Reportes Confidenciales
+jose.villarroel@bdp.com.bo|VILLARROEL VARGAS JOSE ANTONIO|Reportes Confidenciales
+silvia.ramos@bdp.com.bo|RAMOS QUINTEROS SILVIA KARINA|Consulta CPOP
+silvia.ramos@bdp.com.bo|RAMOS QUINTEROS SILVIA KARINA|Reportes Confidenciales
+willy.vargas@bdp.com.bo|VARGAS ROCA WILLY ERICK|Consulta CPOP
+willy.vargas@bdp.com.bo|VARGAS ROCA WILLY ERICK|Reportes Confidenciales
+ludwing.antezana@bdp.com.bo|ANTEZANA HERNANI LUDWING PERCY|Reportes Confidenciales
+miguel.alvarez@bdp.com.bo|ALVAREZ SOSSA MIGUEL ANGEL|Consulta CPOP
+miguel.alvarez@bdp.com.bo|ALVAREZ SOSSA MIGUEL ANGEL|Reportes Confidenciales
+rodrigo.marin@bdp.com.bo|MARIN AYALA RODRIGO|Consulta CPOP
+rodrigo.marin@bdp.com.bo|MARIN AYALA RODRIGO|Reportes Confidenciales
+celier.huanapaco@bdp.com.bo|HUAÑAPACO CABRERA CELIER|Consulta CPOP
+celier.huanapaco@bdp.com.bo|HUAÑAPACO CABRERA CELIER|Reportes Confidenciales
+veronica.callizaya@bdp.com.bo|CALLIZAYA PACARI VERONICA RUTH|ApruebaAviso
+santos.lopezp@bdp.com.bo|LOPEZ PANOZO SANTOS|Consulta CPOP
+santos.lopezp@bdp.com.bo|LOPEZ PANOZO SANTOS|Reportes Confidenciales
+patricia.fuentes@bdp.com.bo|FUENTES CHAVARRIA PATRICIA IVETTE|Consulta CPOP
+patricia.fuentes@bdp.com.bo|FUENTES CHAVARRIA PATRICIA IVETTE|Reportes Confidenciales
+patricia.fuentes@bdp.com.bo|FUENTES CHAVARRIA PATRICIA IVETTE|EncargadoRegistroPuntoReclamoEF
+edwin.tucupa@bdp.com.bo|TUCUPA SURCO EDWIN|Reportes Confidenciales
+vicente.ortiz@bdp.com.bo|ORTIZ RIVERA VICENTE FERNANDO|Consulta CPOP
+vicente.ortiz@bdp.com.bo|ORTIZ RIVERA VICENTE FERNANDO|Reportes Confidenciales
+florentino.choque@bdp.com.bo|CHOQUE MARTINEZ FLORENTINO SILVERIO|Consulta CPOP
+florentino.choque@bdp.com.bo|CHOQUE MARTINEZ FLORENTINO SILVERIO|Reportes Confidenciales
+rodrigo.tintaya@bdp.com.bo|TINTAYA VILLCA RODRIGO|Consulta CPOP
+rodrigo.tintaya@bdp.com.bo|TINTAYA VILLCA RODRIGO|Reportes Confidenciales
+sofia.hoyos@bdp.com.bo|HOYOS RIVAS SOFIA BERNARDA|SICA-AdmEntidadAutoriza
+alfredo.quisbert@bdp.com.bo|QUISBERT VARGAS ALFREDO|SICA-AdmEntidadAutoriza
+alfredo.quisbert@bdp.com.bo|QUISBERT VARGAS ALFREDO|wsDetalleOperacionesCIRC
+boris.miranda@bdp.com.bo|MIRANDA PEÑA BORIS ROLANDO|Consulta CPOP
+boris.miranda@bdp.com.bo|MIRANDA PEÑA BORIS ROLANDO|Reportes Confidenciales
+yarmila.quispe@bdp.com.bo|QUISPE CONDORI YARMILA NILDA|Reportes Confidenciales
+silvia.flores@bdp.com.bo|FLORES GUARAYO SILVIA|Consulta CPOP
+silvia.flores@bdp.com.bo|FLORES GUARAYO SILVIA|Reportes Confidenciales
+alessandro.humerez@bdp.com.bo|HUMEREZ VILLEGAS ALESSANDRO KENNETH|Reportes Confidenciales
+pablo.delgadog@bdp.com.bo|DELGADO GONZALES PABLO DANIEL|Consulta CPOP
+pablo.delgadog@bdp.com.bo|DELGADO GONZALES PABLO DANIEL|Reportes Confidenciales
+karla.aldana@bdp.com.bo|ALDANA FLORES KARLA LORENA|Consulta CPOP
+karla.aldana@bdp.com.bo|ALDANA FLORES KARLA LORENA|Reportes Confidenciales
+johnny.ticona@bdp.com.bo|TICONA SALINAS JOHNNY MARTIN|Consulta CPOP
+johnny.ticona@bdp.com.bo|TICONA SALINAS JOHNNY MARTIN|Reportes Confidenciales
+jhonny.tancara@bdp.com.bo|TANCARA CHAVEZ JHONNY FELIPE|Consulta CPOP
+jhonny.tancara@bdp.com.bo|TANCARA CHAVEZ JHONNY FELIPE|Reportes Confidenciales
+yulisse.yohari@bdp.com.bo|YOHARI TECO YULISSE|Consulta CPOP
+yulisse.yohari@bdp.com.bo|YOHARI TECO YULISSE|Reportes Confidenciales
+claudia.sotomayor@bdp.com.bo|SOTOMAYOR CANAVIRE CLAUDIA|Reportes Confidenciales
+fortunato.perez@bdp.com.bo|PEREZ MERIDA FORTUNATO|Consulta CPOP
+fortunato.perez@bdp.com.bo|PEREZ MERIDA FORTUNATO|Reportes Confidenciales
+juan.cardozo@bdp.com.bo|CARDOZO BELTRAN JUAN PABLO|Consulta CPOP
+juan.cardozo@bdp.com.bo|CARDOZO BELTRAN JUAN PABLO|Reportes Confidenciales
+michael.quispe@bdp.com.bo|QUISPE GONZALES MICHAEL|Consulta CPOP
+michael.quispe@bdp.com.bo|QUISPE GONZALES MICHAEL|Reportes Confidenciales
+zenon.mamani@bdp.com.bo|MAMANI ARI ZENON|Consulta CPOP
+zenon.mamani@bdp.com.bo|MAMANI ARI ZENON|Reportes Confidenciales
+zenon.mamani@bdp.com.bo|MAMANI ARI ZENON|EncargadoRegistroPuntoReclamoEF
+karen.gutierrez@bdp.com.bo|GUTIERREZ BENITO KAREN ZAYDA|Consulta CPOP
+karen.gutierrez@bdp.com.bo|GUTIERREZ BENITO KAREN ZAYDA|Reportes Confidenciales
+griselda.rocha@bdp.com.bo|ROCHA GONZALES GRISELDA|Consulta CPOP
+griselda.rocha@bdp.com.bo|ROCHA GONZALES GRISELDA|Reportes Confidenciales
+marlene.surci@bdp.com.bo|SURCI SANCHEZ MARLENE|Consulta CPOP
+marlene.surci@bdp.com.bo|SURCI SANCHEZ MARLENE|Reportes Confidenciales
+jose.tastaca@bdp.com.bo|TASTACA VASQUEZ JOSE EDUARDO|Consulta CPOP
+jose.tastaca@bdp.com.bo|TASTACA VASQUEZ JOSE EDUARDO|Reportes Confidenciales
+david.uchurinca@bdp.com.bo|UCHURINCA ILLIMANI DAVID PASTOR|Consulta CPOP
+david.uchurinca@bdp.com.bo|UCHURINCA ILLIMANI DAVID PASTOR|Reportes Confidenciales
+lidio.apaza@bdp.com.bo|APAZA LIZARRAGA LIDIO|Consulta CPOP
+lidio.apaza@bdp.com.bo|APAZA LIZARRAGA LIDIO|Reportes Confidenciales
+rocio.casas@bdp.com.bo|Casas Choque Rocio Milenka|SRF_ConsultasBaja
+rocio.casas@bdp.com.bo|Casas Choque Rocio Milenka|RP_Operador
+estanislao.rocha@bdp.com.bo|ROCHA LOPEZ ESTANISLAO YAMIL|Reportes Confidenciales
+ronald.perez@bdp.com.bo|PEREZ CHOQUE RONALD AYRTHON|Consulta CPOP
+ronald.perez@bdp.com.bo|PEREZ CHOQUE RONALD AYRTHON|Reportes Confidenciales
+eduardo.bigabriel@bdp.com.bo|BIGABRIEL EDUARDO|Consulta CPOP
+eduardo.bigabriel@bdp.com.bo|BIGABRIEL EDUARDO|Reportes Confidenciales
+rodrigo.cruz@bdp.com.bo|CRUZ DOMINGUEZ RODRIGO ANGEL|Consulta CPOP
+rodrigo.cruz@bdp.com.bo|CRUZ DOMINGUEZ RODRIGO ANGEL|Reportes Confidenciales
+fatima.tola@bdp.com.bo|TOLA AYALA FATIMA|Consulta CPOP
+fatima.tola@bdp.com.bo|TOLA AYALA FATIMA|Reportes Confidenciales
+berithy.valda@bdp.com.bo|VALDA TAPIA KLIZBEY BERITHY|SRF_OperadorEIF
+lourdes.paucara@bdp.com.bo|PAUCARA POMA LOURDES GABRIELA|Consulta CPOP
+lourdes.paucara@bdp.com.bo|PAUCARA POMA LOURDES GABRIELA|Reportes Confidenciales
+gonzalo.sirpa@bdp.com.bo|SIRPA LOBO GONZALO|Consulta CPOP
+gonzalo.sirpa@bdp.com.bo|SIRPA LOBO GONZALO|Reportes Confidenciales
+luis.nina@bdp.com.bo|NINA CORINA LUIS FERNANDO|Consulta CPOP
+luis.nina@bdp.com.bo|NINA CORINA LUIS FERNANDO|Reportes Confidenciales
+natividad.chambi@bdp.com.bo|CHAMBI PEREIRA NATIVIDAD AGUSTINA|Consulta CPOP
+natividad.chambi@bdp.com.bo|CHAMBI PEREIRA NATIVIDAD AGUSTINA|Reportes Confidenciales
+lourdes.mamanim@bdp.com.bo|MAMANI MAMANI LOURDES|Consulta CPOP
+lourdes.mamanim@bdp.com.bo|MAMANI MAMANI LOURDES|Reportes Confidenciales
+gilmar.llanos@bdp.com.bo|LLANOS PEÑARANDA GILMAR|Consulta CPOP
+gilmar.llanos@bdp.com.bo|LLANOS PEÑARANDA GILMAR|Reportes Confidenciales
+victor.paco@bdp.com.bo|PACO CUENCA VICTOR|Consulta CPOP
+victor.paco@bdp.com.bo|PACO CUENCA VICTOR|Reportes Confidenciales
+juan.quispe@bdp.com.bo|QUISPE VISCARRA JUAN CARLOS|Consulta CPOP
+juan.quispe@bdp.com.bo|QUISPE VISCARRA JUAN CARLOS|Reportes Confidenciales
+juan.quispe@bdp.com.bo|QUISPE VISCARRA JUAN CARLOS|EncargadoRegistroPuntoReclamoEF
+miguel.torricof@bdp.com.bo|TORRICO FLORES MIGUEL ANGEL|Reportes Confidenciales
+dixson.vallejos@bdp.com.bo|VALLEJOS MARTINEZ DIXSON|Consulta CPOP
+dixson.vallejos@bdp.com.bo|VALLEJOS MARTINEZ DIXSON|Reportes Confidenciales
+marcia.maine@bdp.com.bo|MAINE SANTOS MARCIA|Consulta CPOP
+marcia.maine@bdp.com.bo|MAINE SANTOS MARCIA|Reportes Confidenciales
+ana.soria@bdp.com.bo|SORIA MARISCAL ANA GRACIELA|Reportes Confidenciales
+ever.humiri@bdp.com.bo|HUMIRI FLORES EVER LUIS|Consulta CPOP
+ever.humiri@bdp.com.bo|HUMIRI FLORES EVER LUIS|Reportes Confidenciales
+wilson.miranda@bdp.com.bo|MIRANDA HUALLPA WILSON AGUSTIN|Consulta CPOP
+wilson.miranda@bdp.com.bo|MIRANDA HUALLPA WILSON AGUSTIN|Reportes Confidenciales
+marcoa.quispe@bdp.com.bo|QUISPE ARROYO MARCO ANTONIO|Consulta CPOP
+marcoa.quispe@bdp.com.bo|QUISPE ARROYO MARCO ANTONIO|Reportes Confidenciales
+marcoa.quispe@bdp.com.bo|QUISPE ARROYO MARCO ANTONIO|EncargadoRegistroPuntoReclamoEF
+fatima.vega@bdp.com.bo|VEGA LAIME FATIMA|Consulta CPOP
+fatima.vega@bdp.com.bo|VEGA LAIME FATIMA|Reportes Confidenciales
+ruth.gutierrez@bdp.com.bo|GUTIERREZ SANCHEZ RUTH NOEMI|Consulta CPOP
+ruth.gutierrez@bdp.com.bo|GUTIERREZ SANCHEZ RUTH NOEMI|Reportes Confidenciales
+jorge.herrera@bdp.com.bo|HERRERA ORIAS JORGE|Consulta CPOP
+jorge.herrera@bdp.com.bo|HERRERA ORIAS JORGE|Reportes Confidenciales
+evo.flores@bdp.com.bo|FLORES ANDRADE EVO|Consulta CPOP
+evo.flores@bdp.com.bo|FLORES ANDRADE EVO|Reportes Confidenciales
+willy.quispe@bdp.com.bo|QUISPE CALLE WILLY VLADIMIR|Consulta CPOP
+willy.quispe@bdp.com.bo|QUISPE CALLE WILLY VLADIMIR|Reportes Confidenciales
+carlos.alvarez@bdp.com.bo|ALVAREZ VARGAS CARLOS CRISTIAN|Consulta CPOP
+carlos.alvarez@bdp.com.bo|ALVAREZ VARGAS CARLOS CRISTIAN|Reportes Confidenciales
+felipe.vargas@bdp.com.bo|VARGAS MAMANI FELIPE GIOVANNI|Consulta CPOP
+felipe.vargas@bdp.com.bo|VARGAS MAMANI FELIPE GIOVANNI|Reportes Confidenciales
+charo.martela@bdp.com.bo|MARTELA MAMANI CHARO|Consulta CPOP
+charo.martela@bdp.com.bo|MARTELA MAMANI CHARO|Reportes Confidenciales
+eynar.lopez@bdp.com.bo|LOPEZ VAQUILA EYNAR MARIO|Consulta CPOP
+eynar.lopez@bdp.com.bo|LOPEZ VAQUILA EYNAR MARIO|Reportes Confidenciales
+enrique.foronda@bdp.com.bo|FORONDA ALARCON ENRIQUE MIGUEL|RecepcionaReclamos
+enrique.foronda@bdp.com.bo|FORONDA ALARCON ENRIQUE MIGUEL|EncargadoRegistroPuntoReclamoEF
+hilda.gutierrez@bdp.com.bo|GUTIERREZ ROJAS HILDA|Consulta CPOP
+hilda.gutierrez@bdp.com.bo|GUTIERREZ ROJAS HILDA|Reportes Confidenciales
+circe.daza@bdp.com.bo|DAZA ANTEZANA CIRCE|Consulta CPOP
+circe.daza@bdp.com.bo|DAZA ANTEZANA CIRCE|Reportes Confidenciales
+sherley.cespedes@bdp.com.bo|CESPEDES SANCHEZ SHERLEY GEOVANA|Consulta CPOP
+sherley.cespedes@bdp.com.bo|CESPEDES SANCHEZ SHERLEY GEOVANA|Reportes Confidenciales
+irene.llave@bdp.com.bo|LLAVE COLQUE IRENE|Consulta CPOP
+irene.llave@bdp.com.bo|LLAVE COLQUE IRENE|Reportes Confidenciales
+ximena.apaza@bdp.com.bo|APAZA MACHACA XIMENA DEYSI|Consulta CPOP
+ximena.apaza@bdp.com.bo|APAZA MACHACA XIMENA DEYSI|Reportes Confidenciales
+carlos.cayuba@bdp.com.bo|CAYUBA CARLOS DANIEL|Consulta CPOP
+carlos.cayuba@bdp.com.bo|CAYUBA CARLOS DANIEL|Reportes Confidenciales
+fabiola.catacora@bdp.com.bo|Catacora Saavedra Fabiola Judith|Reportes Confidenciales
+willy.callizaya@bdp.com.bo|CALLIZAYA MAMANI WILLY QUINTIN|Consulta CPOP
+willy.callizaya@bdp.com.bo|CALLIZAYA MAMANI WILLY QUINTIN|Reportes Confidenciales
+gladys.lopez@bdp.com.bo|LOPEZ FLORES GLADYS|Consulta CPOP
+gladys.lopez@bdp.com.bo|LOPEZ FLORES GLADYS|Reportes Confidenciales
+milenka.iturralde@bdp.com.bo|ITURRALDE PEÑARANDA MILENKA REGINA|Reportes Confidenciales
+jose.villca@bdp.com.bo|VILLCA COCHI JOSE LUIS|Consulta CPOP
+jose.villca@bdp.com.bo|VILLCA COCHI JOSE LUIS|Reportes Confidenciales
+loida.zeballos@bdp.com.bo|ZEBALLOS SOSA LOIDA NOEMI|Consulta CPOP
+loida.zeballos@bdp.com.bo|ZEBALLOS SOSA LOIDA NOEMI|Reportes Confidenciales
+hugo.soliz@bdp.com.bo|SOLIZ QUIROZ HUGO DANIEL|Reportes Confidenciales
+isabel.blanco@bdp.com.bo|BLANCO ARANCIBIA ISABEL|Reportes Confidenciales
+franz.lafuente@bdp.com.bo|LAFUENTE TITO FRANZ|Reportes Confidenciales
+milcar.caracila@bdp.com.bo|CARACILA CACERES MILCAR VIDALLE|Consulta CPOP
+milcar.caracila@bdp.com.bo|CARACILA CACERES MILCAR VIDALLE|Reportes Confidenciales
+milcar.caracila@bdp.com.bo|CARACILA CACERES MILCAR VIDALLE|EncargadoRegistroPuntoReclamoEF
+claudia.paredes@bdp.com.bo|PAREDES CASTRO CLAUDIA|Consulta CPOP
+claudia.paredes@bdp.com.bo|PAREDES CASTRO CLAUDIA|Reportes Confidenciales
+carlos.cuba@bdp.com.bo|CUBA PACHECO CARLOS CARMELO|Consulta CPOP
+carlos.cuba@bdp.com.bo|CUBA PACHECO CARLOS CARMELO|Reportes Confidenciales
+ronaldo.arroyo@bdp.com.bo|ARROYO CHAMO RONALDO|Consulta CPOP
+ronaldo.arroyo@bdp.com.bo|ARROYO CHAMO RONALDO|Reportes Confidenciales
+rene.lopez@bdp.com.bo|LOPEZ SANCHEZ RENE MARCELO|Consulta CPOP
+rene.lopez@bdp.com.bo|LOPEZ SANCHEZ RENE MARCELO|Reportes Confidenciales
+rene.lopez@bdp.com.bo|LOPEZ SANCHEZ RENE MARCELO|EncargadoRegistroPuntoReclamoEF
+noemi.calle@bdp.com.bo|Calle Laime Noemi|Consulta CPOP
+noemi.calle@bdp.com.bo|Calle Laime Noemi|Reportes Confidenciales
+cristian.zelada@bdp.com.bo|ZELADA RODRIGUEZ CRISTIAN GUIDO|Consulta CPOP
+cristian.zelada@bdp.com.bo|ZELADA RODRIGUEZ CRISTIAN GUIDO|Reportes Confidenciales
+juan.calla@bdp.com.bo|CALLA MAMANI JUAN CARLOS|Consulta CPOP
+juan.calla@bdp.com.bo|CALLA MAMANI JUAN CARLOS|Reportes Confidenciales
+cristian.cuba@bdp.com.bo|CUBA LIMACHI CRISTIAN OMAR|Consulta CPOP
+cristian.cuba@bdp.com.bo|CUBA LIMACHI CRISTIAN OMAR|Reportes Confidenciales
+juan.fuentes@bdp.com.bo|FUENTES MERINO JUAN BAUTISTA|Consulta CPOP
+juan.fuentes@bdp.com.bo|FUENTES MERINO JUAN BAUTISTA|Reportes Confidenciales
+eidy.chauri@bdp.com.bo|CHAURI VILLALBA EIDY FAVIOLA|Consulta CPOP
+eidy.chauri@bdp.com.bo|CHAURI VILLALBA EIDY FAVIOLA|Reportes Confidenciales
+luis.lucana@bdp.com.bo|LUCANA FERNANDEZ LUIS ALFREDO|Consulta CPOP
+luis.lucana@bdp.com.bo|LUCANA FERNANDEZ LUIS ALFREDO|Reportes Confidenciales
+yobana.romero@bdp.com.bo|ROMERO HILARION YOBANA|Consulta CPOP
+yobana.romero@bdp.com.bo|ROMERO HILARION YOBANA|Reportes Confidenciales
+suelen.serrudo@bdp.com.bo|SERRUDO MONTIEL SUELEN LORENA|Consulta CPOP
+suelen.serrudo@bdp.com.bo|SERRUDO MONTIEL SUELEN LORENA|Reportes Confidenciales
+dani.calcina@bdp.com.bo|CALCINA MAMANI DANI GONZALO|Consulta CPOP
+dani.calcina@bdp.com.bo|CALCINA MAMANI DANI GONZALO|Reportes Confidenciales
+sergio.vidal@bdp.com.bo|VIDAL LOPEZ SERGIO MAURICIO|Consulta CPOP
+sergio.vidal@bdp.com.bo|VIDAL LOPEZ SERGIO MAURICIO|Reportes Confidenciales
+sergio.vidal@bdp.com.bo|VIDAL LOPEZ SERGIO MAURICIO|EncargadoRegistroPuntoReclamoEF
+gustavo.ancalle@bdp.com.bo|ANCALLE MAMANI GUSTAVO|Consulta CPOP
+gustavo.ancalle@bdp.com.bo|ANCALLE MAMANI GUSTAVO|Reportes Confidenciales
+rina.perez@bdp.com.bo|PEREZ LIZARAZU RINA|Consulta CPOP
+rina.perez@bdp.com.bo|PEREZ LIZARAZU RINA|Reportes Confidenciales
+ninoska.mondaqui@bdp.com.bo|MONDAQUI MARIN NINOSKA JOSCELIN|Consulta CPOP
+ninoska.mondaqui@bdp.com.bo|MONDAQUI MARIN NINOSKA JOSCELIN|Reportes Confidenciales
+maria.colquechambi@bdp.com.bo|COLQUECHAMBI ZEA O PHELAN MARIA DE LOS ANGELES|Reportes Confidenciales
+jose.yanez@bdp.com.bo|YAÑEZ MONTECINOS JOSE LUIS|Consulta CPOP
+jose.yanez@bdp.com.bo|YAÑEZ MONTECINOS JOSE LUIS|Reportes Confidenciales
+rully.pacha@bdp.com.bo|PACHA MAURI RULLY|Consulta CPOP
+rully.pacha@bdp.com.bo|PACHA MAURI RULLY|Reportes Confidenciales
+jose.fernandez@bdp.com.bo|FERNANDEZ POZO JOSE CARLOS|Consulta CPOP
+jose.fernandez@bdp.com.bo|FERNANDEZ POZO JOSE CARLOS|Reportes Confidenciales
+braulio.cueto@bdp.com.bo|CUETO ZARATE BRAULIO NELSON|Consulta CPOP
+braulio.cueto@bdp.com.bo|CUETO ZARATE BRAULIO NELSON|Reportes Confidenciales
+jose.miranda@bdp.com.bo|MIRANDA LAZO JOSE PABLO|Consulta CPOP
+jose.miranda@bdp.com.bo|MIRANDA LAZO JOSE PABLO|Reportes Confidenciales
+yheraldinee.campos@bdp.com.bo|CAMPOS CORDERO YHERALDINEE|NRI_OperadorEntidad
+yheraldinee.campos@bdp.com.bo|CAMPOS CORDERO YHERALDINEE|OperadorEntidad
+yheraldinee.campos@bdp.com.bo|CAMPOS CORDERO YHERALDINEE|OperadorNotificador
+yheraldinee.campos@bdp.com.bo|CAMPOS CORDERO YHERALDINEE|RF_ConsultaEntidad
+yheraldinee.campos@bdp.com.bo|CAMPOS CORDERO YHERALDINEE|SCN-OperadorEntidad
+yheraldinee.campos@bdp.com.bo|CAMPOS CORDERO YHERALDINEE|RII_Operador_EIF
+yheraldinee.campos@bdp.com.bo|CAMPOS CORDERO YHERALDINEE|RAC_OperadorEntidad_EIF
+liliana.farell@bdp.com.bo|FARELL PEÑA LILIANA|Consulta CPOP
+liliana.farell@bdp.com.bo|FARELL PEÑA LILIANA|Reportes Confidenciales
+ximena.machaca@bdp.com.bo|Machaca Apaza Ximena|OperadorEntidad
+brayan.pari@bdp.com.bo|PARI FLORES BRAYAN|Consulta CPOP
+brayan.pari@bdp.com.bo|PARI FLORES BRAYAN|Reportes Confidenciales
+luz.torrez@bdp.com.bo|TORREZ TORREZ LUZ JAQUELINE|SICA-AdmEntidadAutoriza
+ivan.vallejos@bdp.com.bo|VALLEJOS AGUILAR IVAN|Consulta CPOP
+ivan.vallejos@bdp.com.bo|VALLEJOS AGUILAR IVAN|Reportes Confidenciales
+rosario.posiabo@bdp.com.bo|POSIABO FLORES ROSARIO|Consulta CPOP
+rosario.posiabo@bdp.com.bo|POSIABO FLORES ROSARIO|Reportes Confidenciales
+rosario.posiabo@bdp.com.bo|POSIABO FLORES ROSARIO|EncargadoRegistroPuntoReclamoEF
+cristina.rojas@bdp.com.bo|ROJAS BESERRA CRISTINA|Consulta CPOP
+cristina.rojas@bdp.com.bo|ROJAS BESERRA CRISTINA|Reportes Confidenciales
+denilsson.cuaquira@bdp.com.bo|CUAQUIRA APAZA DENILSSON|Consulta CPOP
+denilsson.cuaquira@bdp.com.bo|CUAQUIRA APAZA DENILSSON|Reportes Confidenciales
+john.vasquez@bdp.com.bo|VASQUEZ RIVERA JOHN ERICK|Consulta CPOP
+john.vasquez@bdp.com.bo|VASQUEZ RIVERA JOHN ERICK|Reportes Confidenciales
+melva.cuevas@bdp.com.bo|CUEVAS MIRABAL MELVA YADIRA|Consulta CPOP
+melva.cuevas@bdp.com.bo|CUEVAS MIRABAL MELVA YADIRA|Reportes Confidenciales
+pamela.cruz@bdp.com.bo|CRUZ RODRIGUEZ PAMELA MARIA|RegistraAviso
+joaquin.quispe@bdp.com.bo|QUISPE CONDORI JOAQUIN|Consulta CPOP
+joaquin.quispe@bdp.com.bo|QUISPE CONDORI JOAQUIN|Reportes Confidenciales
+lucia.huallpa@bdp.com.bo|HUALLPA VALENCIA LUCIA ANA|Consulta CPOP
+lucia.huallpa@bdp.com.bo|HUALLPA VALENCIA LUCIA ANA|Reportes Confidenciales
+paula.huariste@bdp.com.bo|HUARISTE OCHOA PAULA|Consulta CPOP
+paula.huariste@bdp.com.bo|HUARISTE OCHOA PAULA|Reportes Confidenciales
+claudia.molina@bdp.com.bo|MOLINA MORALES CLAUDIA ANDREA|Reportes Confidenciales
+lucia.loayza@bdp.com.bo|LOAYZA GARNICA LUCIA JASMINE|Consulta CPOP
+lucia.loayza@bdp.com.bo|LOAYZA GARNICA LUCIA JASMINE|Reportes Confidenciales
+anahi.barrera@bdp.com.bo|BARRERA MAMANI ANAHI|Consulta CPOP
+anahi.barrera@bdp.com.bo|BARRERA MAMANI ANAHI|Reportes Confidenciales
+marlene.autalio@bdp.com.bo|AUTALIO CHURA MARLENE MAIDA|Consulta CPOP
+marlene.autalio@bdp.com.bo|AUTALIO CHURA MARLENE MAIDA|Reportes Confidenciales
+giovana.baldivia@bdp.com.bo|BALDIVIA GUZMAN LAURA GIOVANA|OperadorEntidad
+mariela.mamani@bdp.com.bo|MAMANI MERCADO MARIELA|Consulta CPOP
+mariela.mamani@bdp.com.bo|MAMANI MERCADO MARIELA|Reportes Confidenciales
+esmeralda.tejerina@bdp.com.bo|TEJERINA OLARTE ESMERALDA JHORENI|Consulta CPOP
+esmeralda.tejerina@bdp.com.bo|TEJERINA OLARTE ESMERALDA JHORENI|Reportes Confidenciales
+orlando.juanes@bdp.com.bo|JUANES HEREDIA ORLANDO JOSUE|Consulta CPOP
+orlando.juanes@bdp.com.bo|JUANES HEREDIA ORLANDO JOSUE|Reportes Confidenciales
+arnold.mamani@bdp.com.bo|MAMANI LOZANO ARNOLD MIJAEL|Consulta CPOP
+arnold.mamani@bdp.com.bo|MAMANI LOZANO ARNOLD MIJAEL|Reportes Confidenciales
+sandivel.sapana@bdp.com.bo|SAPANA OCHOA SANDIVEL VALQUIDIA|Consulta CPOP
+sandivel.sapana@bdp.com.bo|SAPANA OCHOA SANDIVEL VALQUIDIA|Reportes Confidenciales
+lidio.sompero@bdp.com.bo|SOMPERO CAPIONA LIDIO JUAN|Consulta CPOP
+lidio.sompero@bdp.com.bo|SOMPERO CAPIONA LIDIO JUAN|Reportes Confidenciales
+reinaldo.cruz@bdp.com.bo|CRUZ OCHOA REINALDO|Consulta CPOP
+reinaldo.cruz@bdp.com.bo|CRUZ OCHOA REINALDO|Reportes Confidenciales
+angelina.yucra@bdp.com.bo|YUCRA YUCRA ANGELINA CUSTODIA|Consulta CPOP
+angelina.yucra@bdp.com.bo|YUCRA YUCRA ANGELINA CUSTODIA|Reportes Confidenciales
+ramiro.pinto@bdp.com.bo|PINTO ESCOBAR RAMIRO|Reportes Confidenciales
+jesus.ticona@bdp.com.bo|TICONA LOPEZ JESUS|Reportes Confidenciales
+jose.montoya@bdp.com.bo|MONTOYA ARAMAYO JOSE LUIS|Consulta CPOP
+jose.montoya@bdp.com.bo|MONTOYA ARAMAYO JOSE LUIS|Reportes Confidenciales
+diego.morales@bdp.com.bo|MORALES SANCHEZ DIEGO ARMANDO|Consulta CPOP
+diego.morales@bdp.com.bo|MORALES SANCHEZ DIEGO ARMANDO|Reportes Confidenciales
+herlan.zunagua@bdp.com.bo|ZUÑAGUA SORUCO HERLAN EMILIO|Consulta CPOP
+herlan.zunagua@bdp.com.bo|ZUÑAGUA SORUCO HERLAN EMILIO|Reportes Confidenciales
+joel.padilla@bdp.com.bo|PADILLA HERING JOEL NELSON|Consulta CPOP
+joel.padilla@bdp.com.bo|PADILLA HERING JOEL NELSON|Reportes Confidenciales
+joel.padilla@bdp.com.bo|PADILLA HERING JOEL NELSON|EncargadoRegistroPuntoReclamoEF
+daysi.huanca@bdp.com.bo|HUANCA TICONA DAYSI|Reportes Confidenciales
+marlen.palacios@bdp.com.bo|Palacios Barco Marlen Raquel|NRI_OperadorEntidad
+marlen.palacios@bdp.com.bo|Palacios Barco Marlen Raquel|OperadorEntidad
+marlen.palacios@bdp.com.bo|Palacios Barco Marlen Raquel|OperadorNotificador
+marlen.palacios@bdp.com.bo|Palacios Barco Marlen Raquel|SCN-OperadorEntidad
+marlen.palacios@bdp.com.bo|Palacios Barco Marlen Raquel|RII_Operador_EIF
+lucio.navarro@bdp.com.bo|Navarro Gallardo Lucio Eduardo|Reportes Confidenciales
+lucio.navarro@bdp.com.bo|Navarro Gallardo Lucio Eduardo|ECCA_AutorizadorEntidad
+maria.maidana@bdp.com.bo|MAIDANA DEL RIO MARIA JOSE|Reportes Confidenciales
+joel.jimenez@bdp.com.bo|JIMENEZ HUAYHUATA JOEL CHARLI|Consulta CPOP
+joel.jimenez@bdp.com.bo|JIMENEZ HUAYHUATA JOEL CHARLI|Reportes Confidenciales
+vicente.vargas@bdp.com.bo|VARGAS ORTIZ VICENTE|Consulta CPOP
+vicente.vargas@bdp.com.bo|VARGAS ORTIZ VICENTE|Reportes Confidenciales
+claudia.cocha@bdp.com.bo|COCHA SARMIENTO CLAUDIA|Reportes Confidenciales
+alvaro.gonzales@bdp.com.bo|GONZALES BILBAO ALVARO ALFONSO|Reportes Confidenciales
+josue.castro@bdp.com.bo|CASTRO HIDALGO JOSUE ARTURO|Reportes Confidenciales
+victor.mallcu@bdp.com.bo|MALLCU HUAYLLA VICTOR MOISES|Consulta CPOP
+victor.mallcu@bdp.com.bo|MALLCU HUAYLLA VICTOR MOISES|Reportes Confidenciales
+jorge.espinoza@bdp.com.bo|ESPINOZA FARRO JORGE MARIO|Consulta CPOP
+jorge.espinoza@bdp.com.bo|ESPINOZA FARRO JORGE MARIO|Reportes Confidenciales
+jorge.espinoza@bdp.com.bo|ESPINOZA FARRO JORGE MARIO|EncargadoRegistroPuntoReclamoEF
+pamela.paredes@bdp.com.bo|PAREDES AVILA PAMELA KATY|OperadorEntidad
+pamela.paredes@bdp.com.bo|PAREDES AVILA PAMELA KATY|HR_OperadorEntidad
+alexander.abuna@bdp.com.bo|Abuna Alarcon Alexander Marcelo|SRF_ConsultasBaja
+alexander.abuna@bdp.com.bo|Abuna Alarcon Alexander Marcelo|RP_Operador
+moises.yucra@bdp.com.bo|YUCRA SEGURA MOISES|Consulta CPOP
+moises.yucra@bdp.com.bo|YUCRA SEGURA MOISES|Reportes Confidenciales
+mena.ponce@bdp.com.bo|PONCE SALINAS MENA MARIZOL|Consulta CPOP
+mena.ponce@bdp.com.bo|PONCE SALINAS MENA MARIZOL|Reportes Confidenciales
+herman.cervantes@bdp.com.bo|CERVANTES TILCARA HERMAN|Consulta CPOP
+herman.cervantes@bdp.com.bo|CERVANTES TILCARA HERMAN|Reportes Confidenciales
+libya.peralta@bdp.com.bo|PERALTA CRUZ LIBYA|Consulta CPOP
+libya.peralta@bdp.com.bo|PERALTA CRUZ LIBYA|Reportes Confidenciales
+candelaria.aguirre@bdp.com.bo|AGUIRRE ZEBALLOS CANDELARIA|Consulta CPOP
+candelaria.aguirre@bdp.com.bo|AGUIRRE ZEBALLOS CANDELARIA|Reportes Confidenciales
+maria.copa@bdp.com.bo|COPA GONZALES MARIA|Consulta CPOP
+maria.copa@bdp.com.bo|COPA GONZALES MARIA|Reportes Confidenciales
+williams.martinez@bdp.com.bo|MARTINEZ FLORES WILLIAMS MAURICIO|Reportes Confidenciales
+jose.lisme@bdp.com.bo|LISME MAYDANA JOSE LUIS|Reportes Confidenciales
+victor.guzman@bdp.com.bo|GUZMAN CISNEROS VICTOR HUGO|Consulta CPOP
+victor.guzman@bdp.com.bo|GUZMAN CISNEROS VICTOR HUGO|Reportes Confidenciales
+michael.coarity@bdp.com.bo|COARITY LOZA MICHAEL RICHAR|Reportes Confidenciales
+cristhian.paniagua@bdp.com.bo|PANIAGUA SANCHEZ CRISTHIAN|Consulta CPOP
+cristhian.paniagua@bdp.com.bo|PANIAGUA SANCHEZ CRISTHIAN|Reportes Confidenciales
+fernando.sanabria@bdp.com.bo|SANABRIA PEÑALOZA FERNANDO ANDRES|Consulta CPOP
+fernando.sanabria@bdp.com.bo|SANABRIA PEÑALOZA FERNANDO ANDRES|Reportes Confidenciales
+ricardo.andia@bdp.com.bo|ANDIA ALVAREZ RICARDO AUGUSTO|Consulta CPOP
+ricardo.andia@bdp.com.bo|ANDIA ALVAREZ RICARDO AUGUSTO|Reportes Confidenciales
+ricardo.andia@bdp.com.bo|ANDIA ALVAREZ RICARDO AUGUSTO|EncargadoRegistroPuntoReclamoEF
+cuper.prado@bdp.com.bo|PRADO TERAN CUPER EDGAR|Reportes Confidenciales
+jaime.zambrana@bdp.com.bo|ZAMBRANA OLGUIN JAIME MICHEL|Consulta CPOP
+jaime.zambrana@bdp.com.bo|ZAMBRANA OLGUIN JAIME MICHEL|Reportes Confidenciales
+dony.viveros@bdp.com.bo|VIVEROS RIVAROLA DONY|Consulta CPOP
+dony.viveros@bdp.com.bo|VIVEROS RIVAROLA DONY|Reportes Confidenciales
+erick.arana@bdp.com.bo|ARANA ARANA ERICK JOSHEP|Consulta CPOP
+erick.arana@bdp.com.bo|ARANA ARANA ERICK JOSHEP|Reportes Confidenciales
+emilio.muriel@bdp.com.bo|MURIEL FERNANDEZ EMILIO|Consulta CPOP
+emilio.muriel@bdp.com.bo|MURIEL FERNANDEZ EMILIO|Reportes Confidenciales
+isidro.mamani@bdp.com.bo|MAMANI ISIDRO|Consulta CPOP
+isidro.mamani@bdp.com.bo|MAMANI ISIDRO|Reportes Confidenciales
+cesar.carrasco@bdp.com.bo|CARRASCO ALANES CESAR|Consulta CPOP
+cesar.carrasco@bdp.com.bo|CARRASCO ALANES CESAR|Reportes Confidenciales
+sara.rua@bdp.com.bo|RUA ESPINOZA SARA MARIA|Consulta CPOP
+sara.rua@bdp.com.bo|RUA ESPINOZA SARA MARIA|Reportes Confidenciales
+santiago.flores@bdp.com.bo|FLORES CONDORI SANTIAGO RICARDO|Consulta CPOP
+santiago.flores@bdp.com.bo|FLORES CONDORI SANTIAGO RICARDO|Reportes Confidenciales
+cesar.fernandez@bdp.com.bo|FERNANDEZ BOLAÑOS CESAR GABRIEL|Consulta CPOP
+cesar.fernandez@bdp.com.bo|FERNANDEZ BOLAÑOS CESAR GABRIEL|Reportes Confidenciales
+yonathan.flores@bdp.com.bo|FLORES YONATHAN|Consulta CPOP
+yonathan.flores@bdp.com.bo|FLORES YONATHAN|Reportes Confidenciales
+edner.hannover@bdp.com.bo|HANNOVER QUISBERTH EDNER ROGER|Consulta CPOP
+edner.hannover@bdp.com.bo|HANNOVER QUISBERTH EDNER ROGER|Reportes Confidenciales
+reynaldo.quevedo@bdp.com.bo|QUEVEDO ALCAZAR REYNALDO|Consulta CPOP
+reynaldo.quevedo@bdp.com.bo|QUEVEDO ALCAZAR REYNALDO|Reportes Confidenciales
+iver.velardes@bdp.com.bo|VELARDES KUHN IVER|Consulta CPOP
+iver.velardes@bdp.com.bo|VELARDES KUHN IVER|Reportes Confidenciales
+maria.rodrigueza@bdp.com.bo|RODRIGUEZ AZOGUE MARIA FERNANDA|Consulta CPOP
+maria.rodrigueza@bdp.com.bo|RODRIGUEZ AZOGUE MARIA FERNANDA|Reportes Confidenciales
+gina.solano@bdp.com.bo|SOLANO HURTADO GINA ESTEFANY|Consulta CPOP
+gina.solano@bdp.com.bo|SOLANO HURTADO GINA ESTEFANY|Reportes Confidenciales
+fabiola.choque@bdp.com.bo|CHOQUE CHOQUE FABIOLA|Consulta CPOP
+fabiola.choque@bdp.com.bo|CHOQUE CHOQUE FABIOLA|Reportes Confidenciales
+rene.jorgin@bdp.com.bo|JORGIN COCA RENE FERNANDO|Consulta CPOP
+rene.jorgin@bdp.com.bo|JORGIN COCA RENE FERNANDO|Reportes Confidenciales
+gabriela.chuquimia@bdp.com.bo|CHUQUIMIA CLAVIJO GABRIELA NOEMI|RegistraAviso
+joel.muriel@bdp.com.bo|MURIEL ZARATE JOEL FERNANDO|Consulta CPOP
+joel.muriel@bdp.com.bo|MURIEL ZARATE JOEL FERNANDO|Reportes Confidenciales
+vladimir.moron@bdp.com.bo|MORON HIDALGO VLADIMIR|Consulta CPOP
+vladimir.moron@bdp.com.bo|MORON HIDALGO VLADIMIR|Reportes Confidenciales
+elizabet.macias@bdp.com.bo|MACIAS ACHACOLLO ELIZABET|Consulta CPOP
+elizabet.macias@bdp.com.bo|MACIAS ACHACOLLO ELIZABET|Reportes Confidenciales
+willy.mendez@bdp.com.bo|MENDEZ MENDOZA WILLY|Reportes Confidenciales
+guillermo.mamaniv@bdp.com.bo|MAMANI VILLCA GUILLERMO|Consulta CPOP
+guillermo.mamaniv@bdp.com.bo|MAMANI VILLCA GUILLERMO|Reportes Confidenciales
+yony.melendres@bdp.com.bo|MELENDRES JALDIN YONY|Consulta CPOP
+yony.melendres@bdp.com.bo|MELENDRES JALDIN YONY|Reportes Confidenciales
+hellen.perez@bdp.com.bo|PEREZ APAZA HELLEN ADRIANA|RegistraAviso
+eli.casupa@bdp.com.bo|CASUPA ARANA ELI FROILAN|Consulta CPOP
+eli.casupa@bdp.com.bo|CASUPA ARANA ELI FROILAN|Reportes Confidenciales
+elvis.mendoza@bdp.com.bo|MENDOZA LOPEZ ELVIS|Consulta CPOP
+elvis.mendoza@bdp.com.bo|MENDOZA LOPEZ ELVIS|Reportes Confidenciales
+dayana.duchen@bdp.com.bo|DUCHEN LOAYZA DAYANA MIRIAM|OperadorEnvioDocumentos
+mauricio.jauregui@bdp.com.bo|Jauregui Aranibar Mauricio Fernando|OperadorRegistroDocumentos
+jhon.lecona@bdp.com.bo|LECOÑA SARAVIA JHON MICHAEL|ECCA_OperadorEntidad
+juan.miranda@bdp.com.bo|MIRANDA QUEZADA JUAN CARLOS|Consulta CPOP
+juan.miranda@bdp.com.bo|MIRANDA QUEZADA JUAN CARLOS|Reportes Confidenciales
+gonzalo.silva@bdp.com.bo|SILVA ORAQUENI GONZALO RONALD|Consulta CPOP
+gonzalo.silva@bdp.com.bo|SILVA ORAQUENI GONZALO RONALD|Reportes Confidenciales
+nicole.pabon@bdp.com.bo|PABON MOSCOSO NICOLE NAZARET|Consulta CPOP
+nicole.pabon@bdp.com.bo|PABON MOSCOSO NICOLE NAZARET|Reportes Confidenciales
+juan.granier@bdp.com.bo|GRANIER ROMERO JUAN LUIS|Consulta CPOP
+juan.granier@bdp.com.bo|GRANIER ROMERO JUAN LUIS|Reportes Confidenciales
+juan.granier@bdp.com.bo|GRANIER ROMERO JUAN LUIS|EncargadoRegistroPuntoReclamoEF
+gibran.ortega@bdp.com.bo|ORTEGA SORUCO GIBRAN YEISON|Consulta CPOP
+gibran.ortega@bdp.com.bo|ORTEGA SORUCO GIBRAN YEISON|Reportes Confidenciales
+silvia.torrejon@bdp.com.bo|TORREJON ALBORNOZ SILVIA|Consulta CPOP
+silvia.torrejon@bdp.com.bo|TORREJON ALBORNOZ SILVIA|Reportes Confidenciales
+silvia.torrejon@bdp.com.bo|TORREJON ALBORNOZ SILVIA|EncargadoRegistroPuntoReclamoEF
+randy.layme@bdp.com.bo|LAYME OPORTO RANDY OTTMAR|Consulta CPOP
+randy.layme@bdp.com.bo|LAYME OPORTO RANDY OTTMAR|Reportes Confidenciales
+silver.aruquipa@bdp.com.bo|ARUQUIPA FLORES SILVER ALONSO|Reportes Confidenciales
+gabriela.palmero@bdp.com.bo|PALMERO DE LA BARRA GABRIELA CECILIA|Reportes Confidenciales
+ariana.carlo@bdp.com.bo|CARLO LOPEZ ARIANA CAMILA|Consulta CPOP
+ariana.carlo@bdp.com.bo|CARLO LOPEZ ARIANA CAMILA|Reportes Confidenciales
+juan.jimenezc@bdp.com.bo|JIMENEZ CAYOJA JUAN CARLOS|Consulta CPOP
+juan.jimenezc@bdp.com.bo|JIMENEZ CAYOJA JUAN CARLOS|Reportes Confidenciales
+carlos.vergara@bdp.com.bo|Vergara Cassas Carlos Alberto|Consulta CPOP
+carlos.vergara@bdp.com.bo|Vergara Cassas Carlos Alberto|Reportes Confidenciales
+joaquin.albarracin@bdp.com.bo|ALBARRACIN MURILLO JOAQUIN ALFONSO|Consulta CPOP
+joaquin.albarracin@bdp.com.bo|ALBARRACIN MURILLO JOAQUIN ALFONSO|Reportes Confidenciales
+liscien.santalla@bdp.com.bo|SANTALLA ANCE LISCIEN MARIELA|Consulta CPOP
+liscien.santalla@bdp.com.bo|SANTALLA ANCE LISCIEN MARIELA|Reportes Confidenciales
+eliane.paz@bdp.com.bo|PAZ RIVERO ELIANE|Consulta CPOP
+eliane.paz@bdp.com.bo|PAZ RIVERO ELIANE|Reportes Confidenciales
+mariela.rivera@bdp.com.bo|RIVERA GARECA MARIELA CINTHYA|Consulta CPOP
+mariela.rivera@bdp.com.bo|RIVERA GARECA MARIELA CINTHYA|Reportes Confidenciales
+franz.fernandezm@bdp.com.bo|FERNANDEZ MIRANDA FRANZ NIEL|Consulta CPOP
+franz.fernandezm@bdp.com.bo|FERNANDEZ MIRANDA FRANZ NIEL|Reportes Confidenciales
+hugo.gutierrez@bdp.com.bo|GUTIERREZ MOSCOSO HUGO ORLANDO|Consulta CPOP
+hugo.gutierrez@bdp.com.bo|GUTIERREZ MOSCOSO HUGO ORLANDO|Reportes Confidenciales
+jorge.vargas@bdp.com.bo|VARGAS RIOS JORGE ALBERTO|Consulta CPOP
+jorge.vargas@bdp.com.bo|VARGAS RIOS JORGE ALBERTO|Reportes Confidenciales
+nobel.camacho@bdp.com.bo|CAMACHO ROCHA NOBEL CAYO|Consulta CPOP
+nobel.camacho@bdp.com.bo|CAMACHO ROCHA NOBEL CAYO|Reportes Confidenciales
+diego.gonzales@bdp.com.bo|GONZALES BALDELLON DIEGO ALBERTO|Consulta CPOP
+diego.gonzales@bdp.com.bo|GONZALES BALDELLON DIEGO ALBERTO|Reportes Confidenciales
+diego.gonzales@bdp.com.bo|GONZALES BALDELLON DIEGO ALBERTO|EncargadoRegistroPuntoReclamoEF
+nelson.barrios@bdp.com.bo|BARRIOS CASTILLO NELSON RAMON|Consulta CPOP
+nelson.barrios@bdp.com.bo|BARRIOS CASTILLO NELSON RAMON|Reportes Confidenciales
+gabriel.pereira@bdp.com.bo|PEREIRA RIBERA GABRIEL|Consulta CPOP
+gabriel.pereira@bdp.com.bo|PEREIRA RIBERA GABRIEL|Reportes Confidenciales
+rodolfo.gutierrezq@bdp.com.bo|GUTIERREZ QUISPE RODOLFO|Consulta CPOP
+rodolfo.gutierrezq@bdp.com.bo|GUTIERREZ QUISPE RODOLFO|Reportes Confidenciales
+leyna.choque@bdp.com.bo|CHOQUE MAMANI LEYNA LEONOR|ECCA_OperadorEntidad
+claudia.llusco@bdp.com.bo|Llusco Mamani Claudia|ECCA_AutorizadorEntidad
+juan.cabrera@bdp.com.bo|CABRERA DURAN JUAN PABLO|Consulta CPOP
+juan.cabrera@bdp.com.bo|CABRERA DURAN JUAN PABLO|Reportes Confidenciales
+juan.cabrera@bdp.com.bo|CABRERA DURAN JUAN PABLO|EncargadoRegistroPuntoReclamoEF
+rodrigo.siles@bdp.com.bo|SILES RODRIGUEZ RODRIGO|Consulta CPOP
+rodrigo.siles@bdp.com.bo|SILES RODRIGUEZ RODRIGO|Reportes Confidenciales
+daniel.herrera@bdp.com.bo|Herrera Santander Daniel Luis|DesarrolladorEF
+carlo.carrasco@bdp.com.bo|CARRASCO PARAVICINI CARLO ADOLFO|Consulta CPOP
+carlo.carrasco@bdp.com.bo|CARRASCO PARAVICINI CARLO ADOLFO|Reportes Confidenciales
+leandro.ramos@bdp.com.bo|Ramos Mayta Leandro|Reportes Confidenciales
+viviana.guzmanf@bdp.com.bo|GUZMAN FERREL VIVIANA|Consulta CPOP
+viviana.guzmanf@bdp.com.bo|GUZMAN FERREL VIVIANA|Reportes Confidenciales
+silvia.limachi@bdp.com.bo|LIMACHI JIMENEZ SILVIA PAMELA|OperadorEF
+aldo.flores@bdp.com.bo|FLORES AZURDUY ALDO BISMARK|OperadorEF
+rocio.arismendi@bdp.com.bo|ARISMENDI FLORES ROCIO|OperadorEF
+keneth.ponce@bdp.com.bo|PONCE INARRA KENETH ROXANA|EncargadoRegistroPuntoReclamoEF
+raul.vargas@bdp.com.bo|VARGAS PEÑARANDA RAUL|EncargadoRegistroPuntoReclamoEF
+abel.garcia@bdp.com.bo|Garcia Angelo Abel|EncargadoRegistroPuntoReclamoEF
+carmen.arcani@bdp.com.bo|ARCANI POMA CARMEN OTILIA|EncargadoRegistroPuntoReclamoEF
+claudia.sanchez@bdp.com.bo|SANCHEZ RAICH CLAUDIA ISELA|EncargadoRegistroPuntoReclamoEF
+claudia.antelo@bdp.com.bo|Antelo Encinas Claudia Veronica|EncargadoRegistroPuntoReclamoEF
+edgar.galindo@bdp.com.bo|GALINDO GONZALES QUINT EDGAR CARLOS|EncargadoRegistroPuntoReclamoEF
+eldy.bascope@bdp.com.bo|Bascope Castro Eldy Milena|EncargadoRegistroPuntoReclamoEF
+esperanza.antelo@bdp.com.bo|Antelo Siani Esperanza|EncargadoRegistroPuntoReclamoEF
+estefany.merida@bdp.com.bo|MERIDA VILLARROEL ESTEFANY RUBY|EncargadoRegistroPuntoReclamoEF
+filomena.gutierrez@bdp.com.bo|Gutierrez Cahuaya Filomena|EncargadoRegistroPuntoReclamoEF
+hanna.iriarte@bdp.com.bo|IRIARTE MONJE HANNA RAISA|EncargadoRegistroPuntoReclamoEF
+hector.callahuara@bdp.com.bo|CALLAHUARA LIA HECTOR JORGE|EncargadoRegistroPuntoReclamoEF
+jose.munoz@bdp.com.bo|Muñoz Jerez Jose Maria|EncargadoRegistroPuntoReclamoEF
+lido.espinoza@bdp.com.bo|Espinoza Claure Lido Carlos|EncargadoRegistroPuntoReclamoEF
+limbert.garcia@bdp.com.bo|GARCIA FLORES LIMBERT|EncargadoRegistroPuntoReclamoEF
+lizardo.mamani@bdp.com.bo|MAMANI CHAMBI LIZARDO|EncargadoRegistroPuntoReclamoEF
+luis.cortez@bdp.com.bo|CORTEZ PAUCARA LUIS ALBERTO|EncargadoRegistroPuntoReclamoEF
+magaly.balcazar@bdp.com.bo|BALCAZAR PEDRAZA MAGALY|EncargadoRegistroPuntoReclamoEF
+maria.cayo@bdp.com.bo|CAYO CARI MARIA ELENA|EncargadoRegistroPuntoReclamoEF
+maria.ponce@bdp.com.bo|Ponce Achu Maria Esther|EncargadoRegistroPuntoReclamoEF
+maria.velasquez@bdp.com.bo|VELASQUEZ CARDENAS MARIA LISBETH|EncargadoRegistroPuntoReclamoEF
+maria.rodriguez@bdp.com.bo|RODRIGUEZ QUISPE MARIA|EncargadoRegistroPuntoReclamoEF
+maria.coaquira@bdp.com.bo|Coaquira Mamani Maria Rosaly|EncargadoRegistroPuntoReclamoEF
+marleny.conde@bdp.com.bo|CONDE MAMANI MARLENY|EncargadoRegistroPuntoReclamoEF
+martha.calizaya@bdp.com.bo|Calizaya Garcia Martha|EncargadoRegistroPuntoReclamoEF
+mirian.laura@bdp.com.bo|LAURA CABEZAS MIRIAN SEVERINA|EncargadoRegistroPuntoReclamoEF
+monica.mamani@bdp.com.bo|MAMANI CAYO MONICA|EncargadoRegistroPuntoReclamoEF
+nolberto.medina@bdp.com.bo|MEDINA OCAMPO NOLBERTO|EncargadoRegistroPuntoReclamoEF
+paola.aliaga@bdp.com.bo|Aliaga Montellano Paola Rosa|EncargadoRegistroPuntoReclamoEF
+rosendo.ibarra@bdp.com.bo|Ibarra Quiroga Rosendo|EncargadoRegistroPuntoReclamoEF
+silvia.villarroel@bdp.com.bo|VILLARROEL OROSCO SILVIA|EncargadoRegistroPuntoReclamoEF
+teresa.davila@bdp.com.bo|DAVILA LUNA TERESA ANDREA|EncargadoRegistroPuntoReclamoEF
+vetzabe.ajllahuanca@bdp.com.bo|AJLLAHUANCA BENITO VETZABE|EncargadoRegistroPuntoReclamoEF
+victor.quiroz@bdp.com.bo|QUIROZ MENDOZA VICTOR LEONARDO|EncargadoRegistroPuntoReclamoEF
+wilmer.quispe@bdp.com.bo|Quispe Salgado Wilmer Franz|EncargadoRegistroPuntoReclamoEF
+wilson.carrasco@bdp.com.bo|CARRASCO MURILLO WILSON SERGIO|EncargadoRegistroPuntoReclamoEF
+yanette.zambrana@bdp.com.bo|ZAMBRANA PAZ YANETTE VANIA|EncargadoRegistroPuntoReclamoEF
+alberto.salazar@bdp.com.bo|SALAZAR HERRERA ALBERTO|Consulta CPOP
+alberto.salazar@bdp.com.bo|SALAZAR HERRERA ALBERTO|Reportes Confidenciales
+alberto.salazar@bdp.com.bo|SALAZAR HERRERA ALBERTO|EncargadoRegistroPuntoReclamoEF
+elva.hilaquita@bdp.com.bo|HILAQUITA RUFINO ELVA|Consulta CPOP
+elva.hilaquita@bdp.com.bo|HILAQUITA RUFINO ELVA|Reportes Confidenciales
+cimar.callapa@bdp.com.bo|CALLAPA FLORES CIMAR|Consulta CPOP
+cimar.callapa@bdp.com.bo|CALLAPA FLORES CIMAR|Reportes Confidenciales
+yohan.cuellar@bdp.com.bo|CUELLAR RODRIGUEZ YOHAN SANDERS|Consulta CPOP
+yohan.cuellar@bdp.com.bo|CUELLAR RODRIGUEZ YOHAN SANDERS|Reportes Confidenciales
+heydi.serrano@bdp.com.bo|SERRANO SANCHEZ HEYDI VALERIA|Consulta CPOP
+heydi.serrano@bdp.com.bo|SERRANO SANCHEZ HEYDI VALERIA|Reportes Confidenciales
+miguel.diazp@bdp.com.bo|DIAZ POQUECHOQUE MIGUEL ANGEL|Consulta CPOP
+miguel.diazp@bdp.com.bo|DIAZ POQUECHOQUE MIGUEL ANGEL|Reportes Confidenciales
+carlos.pinto@bdp.com.bo|PINTO URQUIZU CARLOS MARCELO|Consulta CPOP
+carlos.pinto@bdp.com.bo|PINTO URQUIZU CARLOS MARCELO|Reportes Confidenciales
+sergio.torres@bdp.com.bo|TORRES UGARTE SERGIO CAMILO|Consulta CPOP
+sergio.torres@bdp.com.bo|TORRES UGARTE SERGIO CAMILO|Reportes Confidenciales
+noe.gareca@bdp.com.bo|GARECA CHINCHILA NOE FERNANDO|Consulta CPOP
+noe.gareca@bdp.com.bo|GARECA CHINCHILA NOE FERNANDO|Reportes Confidenciales
+guadalupe.mamani@bdp.com.bo|MAMANI RAMOS GUADALUPE MARIBEL|Consulta CPOP
+guadalupe.mamani@bdp.com.bo|MAMANI RAMOS GUADALUPE MARIBEL|Reportes Confidenciales
+yoselin.cruz@bdp.com.bo|CRUZ LEON YOSELIN|Consulta CPOP
+yoselin.cruz@bdp.com.bo|CRUZ LEON YOSELIN|Reportes Confidenciales
+silvia.huayhua@bdp.com.bo|HUAYHUA COAQUIRA SILVIA EVA|Consulta CPOP
+silvia.huayhua@bdp.com.bo|HUAYHUA COAQUIRA SILVIA EVA|Reportes Confidenciales
+walter.padilla@bdp.com.bo|PADILLA PEREZ WALTER|Consulta CPOP
+walter.padilla@bdp.com.bo|PADILLA PEREZ WALTER|Reportes Confidenciales
+jorge.rivero@bdp.com.bo|RIVERO NUÑEZ JORGE ENRIQUE|Consulta CPOP
+jorge.rivero@bdp.com.bo|RIVERO NUÑEZ JORGE ENRIQUE|Reportes Confidenciales
+yamile.cruz@bdp.com.bo|CRUZ BONIFAZ YAMILE NATALY|Consulta CPOP
+yamile.cruz@bdp.com.bo|CRUZ BONIFAZ YAMILE NATALY|Reportes Confidenciales
+grover.yujra@bdp.com.bo|YUJRA SEGALES GROVER|Consulta CPOP
+grover.yujra@bdp.com.bo|YUJRA SEGALES GROVER|Reportes Confidenciales
+cristian.pacari@bdp.com.bo|PACARI CHOQUE CRISTIAN RONALD|Consulta CPOP
+cristian.pacari@bdp.com.bo|PACARI CHOQUE CRISTIAN RONALD|Reportes Confidenciales
+edwin.alvarezs@bdp.com.bo|ALVAREZ SALAZAR EDWIN|Consulta CPOP
+edwin.alvarezs@bdp.com.bo|ALVAREZ SALAZAR EDWIN|Reportes Confidenciales
+ronant.natusch@bdp.com.bo|NATUSCH RUBI RONANT|Consulta CPOP
+ronant.natusch@bdp.com.bo|NATUSCH RUBI RONANT|Reportes Confidenciales
+ronant.natusch@bdp.com.bo|NATUSCH RUBI RONANT|EncargadoRegistroPuntoReclamoEF
+veimar.gutierrez@bdp.com.bo|GUTIERREZ GUZMAN VEIMAR|Consulta CPOP
+veimar.gutierrez@bdp.com.bo|GUTIERREZ GUZMAN VEIMAR|Reportes Confidenciales
+alvaro.luna@bdp.com.bo|LUNA MANSILLA ALVARO GABRIEL|OperadorEntidad
+alvaro.luna@bdp.com.bo|LUNA MANSILLA ALVARO GABRIEL|OperadorNotificador
+alvaro.luna@bdp.com.bo|LUNA MANSILLA ALVARO GABRIEL|OperadorRegistroDocumentos
+alvaro.luna@bdp.com.bo|LUNA MANSILLA ALVARO GABRIEL|RF_ConsultaEntidad
+alvaro.luna@bdp.com.bo|LUNA MANSILLA ALVARO GABRIEL|HR_OperadorEntidad
+alvaro.luna@bdp.com.bo|LUNA MANSILLA ALVARO GABRIEL|RP_Operador
+alvaro.luna@bdp.com.bo|LUNA MANSILLA ALVARO GABRIEL|RII_Operador_EIF
+edson.vega@bdp.com.bo|VEGA ZUBIETA EDSON LEO|Reportes Confidenciales
+roxana.segovia@bdp.com.bo|SEGOVIA CALZADILLA ROXANA EVELIN|Consulta CPOP
+roxana.segovia@bdp.com.bo|SEGOVIA CALZADILLA ROXANA EVELIN|Reportes Confidenciales
+alondra.caballero@bdp.com.bo|CABALLERO MENDIETA ALONDRA TOPACIO|Consulta CPOP
+alondra.caballero@bdp.com.bo|CABALLERO MENDIETA ALONDRA TOPACIO|Reportes Confidenciales
+zulma.caceres@bdp.com.bo|CACERES CUELLAR ZULMA|Consulta CPOP
+zulma.caceres@bdp.com.bo|CACERES CUELLAR ZULMA|Reportes Confidenciales
+jairo.escudero@bdp.com.bo|ESCUDERO RODAS JAIRO VLADIMIR|Consulta CPOP
+jairo.escudero@bdp.com.bo|ESCUDERO RODAS JAIRO VLADIMIR|Reportes Confidenciales
+jhovana.torrico@bdp.com.bo|TORRICO ORELLANA JHOVANA|Consulta CPOP
+jhovana.torrico@bdp.com.bo|TORRICO ORELLANA JHOVANA|Reportes Confidenciales
+cintya.narvaez@bdp.com.bo|NARVAEZ QUIROGA CINTYA|Consulta CPOP
+cintya.narvaez@bdp.com.bo|NARVAEZ QUIROGA CINTYA|Reportes Confidenciales
+cintya.narvaez@bdp.com.bo|NARVAEZ QUIROGA CINTYA|EncargadoRegistroPuntoReclamoEF
+denis.zambrana@bdp.com.bo|ZAMBRANA IRIARTE DENIS ERNESTO|Consulta CPOP
+denis.zambrana@bdp.com.bo|ZAMBRANA IRIARTE DENIS ERNESTO|Reportes Confidenciales
+jose.oro@bdp.com.bo|ORO BALDIVIEZO JOSE LUIS|Consulta CPOP
+jose.oro@bdp.com.bo|ORO BALDIVIEZO JOSE LUIS|Reportes Confidenciales
+juan.canaza@bdp.com.bo|CANAZA RODRIGUEZ JUAN CARLOS|Consulta CPOP
+juan.canaza@bdp.com.bo|CANAZA RODRIGUEZ JUAN CARLOS|Reportes Confidenciales
+raul.ayala@bdp.com.bo|AYALA ALCON RAUL|Consulta CPOP
+raul.ayala@bdp.com.bo|AYALA ALCON RAUL|Reportes Confidenciales
+stephani.bustillos@bdp.com.bo|BUSTILLOS VELA STEPHANI INGRID|Consulta CPOP
+stephani.bustillos@bdp.com.bo|BUSTILLOS VELA STEPHANI INGRID|Reportes Confidenciales
+edson.cuizara@bdp.com.bo|CUIZARA BORGES EDSON ERNESTO|Consulta CPOP
+edson.cuizara@bdp.com.bo|CUIZARA BORGES EDSON ERNESTO|Reportes Confidenciales
+juan.rodriguez@bdp.com.bo|RODRIGUEZ MENDEZ JUAN CARLOS|Consulta CPOP
+juan.rodriguez@bdp.com.bo|RODRIGUEZ MENDEZ JUAN CARLOS|Reportes Confidenciales
+beatriz.encinas@bdp.com.bo|ENCINAS BOTELLO BEATRIZ CAROLINA|Consulta CPOP
+beatriz.encinas@bdp.com.bo|ENCINAS BOTELLO BEATRIZ CAROLINA|Reportes Confidenciales
+jose.perez@bdp.com.bo|PEREZ VARGAS JOSE DIEGO|Consulta CPOP
+jose.perez@bdp.com.bo|PEREZ VARGAS JOSE DIEGO|Reportes Confidenciales
+dayana.valle@bdp.com.bo|VALLE FLORES DAYANA|Reportes Confidenciales
+yesica.ergueta@bdp.com.bo|ERGUETA MARIACA YESICA MARINA|Consulta CPOP
+yesica.ergueta@bdp.com.bo|ERGUETA MARIACA YESICA MARINA|Reportes Confidenciales
+erick.arandia@bdp.com.bo|ARANDIA FLORES ERICK|Consulta CPOP
+erick.arandia@bdp.com.bo|ARANDIA FLORES ERICK|Reportes Confidenciales
+karen.zambrana@bdp.com.bo|ZAMBRANA ALVAREZ KAREN WENDY|Consulta CPOP
+karen.zambrana@bdp.com.bo|ZAMBRANA ALVAREZ KAREN WENDY|Reportes Confidenciales
+juan.sosa@bdp.com.bo|Sosa Gutierrez Juan Carlos|Consulta CPOP
+juan.sosa@bdp.com.bo|Sosa Gutierrez Juan Carlos|Reportes Confidenciales
+maiber.ramos@bdp.com.bo|Ramos Cesari Maiber Jesus|Consulta CPOP
+maiber.ramos@bdp.com.bo|Ramos Cesari Maiber Jesus|Reportes Confidenciales
+meison.martinez@bdp.com.bo|MARTINEZ MONTERO MEISON|Consulta CPOP
+meison.martinez@bdp.com.bo|MARTINEZ MONTERO MEISON|Reportes Confidenciales
+sarai.choque@bdp.com.bo|CHOQUE COPA SARAI DANIELA|Consulta CPOP
+sarai.choque@bdp.com.bo|CHOQUE COPA SARAI DANIELA|Reportes Confidenciales
+monserrat.callejas@bdp.com.bo|CALLEJAS MONSERRAT MATILDE|Consulta CPOP
+monserrat.callejas@bdp.com.bo|CALLEJAS MONSERRAT MATILDE|Reportes Confidenciales
+roberto.barja@bdp.com.bo|BARJA RENDON ROBERTO REMI|Consulta CPOP
+roberto.barja@bdp.com.bo|BARJA RENDON ROBERTO REMI|Reportes Confidenciales
+celia.zurita@bdp.com.bo|ZURITA BALLEJOS CELIA|Consulta CPOP
+celia.zurita@bdp.com.bo|ZURITA BALLEJOS CELIA|Reportes Confidenciales

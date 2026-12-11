@@ -46,7 +46,7 @@ Dominio complementa la revisión, no reemplaza SALAR como fuente principal:
 En los TXT de personas, el correo literal `Null` se interpreta como un correo ausente. Esas filas no se cruzan ni generan altas automáticamente por ese valor.
 
 1. Si una persona SALAR no tiene correo, se busca un nombre idéntico en Dominio. Solo una coincidencia única aporta el login y correo de Dominio; el cargo y los demás datos laborales siguen siendo de SALAR. Los nombres ambiguos quedan para revisión.
-2. Si una cuenta del sistema no se encuentra en SALAR, se busca una identidad única en Dominio. Si aparece, el cargo de Dominio permite consultar la matriz y comparar el acceso. Si no aparece en ninguna fuente, se clasifica como cuenta externa pendiente de revisar o retirar.
+2. Si una cuenta del sistema no se encuentra en SALAR, se busca una identidad única en Dominio. Si aparece, el cargo de Dominio permite consultar la matriz y comparar el acceso; esa cuenta se clasifica como usuario externo. Si no aparece ni en SALAR ni en Dominio, se clasifica como baja pendiente de retirar.
 3. Se recorren las personas de SALAR y las personas que solo están en Dominio para detectar accesos esperados sin cuenta. Si la matriz asigna acceso, se genera una observación de alta; si no lo asigna, no se crea esa alerta.
 
 Los duplicados, cargos ambiguos en la matriz, formatos de rol desconocidos y coincidencias no únicas no se resuelven eligiendo una fila al azar: se registran como error o caso no evaluable.

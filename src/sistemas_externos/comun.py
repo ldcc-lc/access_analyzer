@@ -458,15 +458,15 @@ def analizar_sistema_externo(matriz: str | Path, salar: str | Path,
             "domain" if person is not None else "external")
         temporal_rows = temporales_by_email.get(email_key, [])
         if person is None:
-            # No existe una identidad única ni en SALAR ni en Dominio.
+            # Una cuenta sin identidad en SALAR ni Dominio queda como baja pendiente.
             observation = _observacion_acceso_externo(
-                "Usuario Externo", user, None, "", found_with_unmapped,
-                "external", False,
-                f"El correo de {nombre_sistema} no se encontró de forma única en SALAR ni Dominio.",
+                "Usuario fuera de SALAR con acceso pendiente de retirar", user, None,
+                "", found_with_unmapped, "both", False,
+                f"La cuenta de {nombre_sistema} no aparece en SALAR ni Dominio; corresponde revisar y retirar el acceso.",
                 config=config_sistema)
-            if found_with_unmapped:
-                observaciones.append(observation)
-            detalle.append({**observation, "resultado": "Usuario externo; identidad no encontrada"})
+            observaciones.append(observation)
+            detalle.append({**observation,
+                "resultado": "Baja pendiente: identidad ausente en SALAR y Dominio"})
             continue
 
         cargo_key = normalizar_cargo(person.cargo)

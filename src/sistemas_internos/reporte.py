@@ -79,7 +79,7 @@ def generar_reporte(resultado: dict, archivos: dict, salida: str | Path,
             encabezados_temporales.extend(["Oficina (sistema)", "Oficina (temporal, designada)"])
         encabezados_temporales.extend([
             "Valor esperado (matriz)", "Valor encontrado (sistema)",
-            "Fecha inicio (temporal)", "Fecha fin (temporal)",
+            "Fecha inicio (temporal)", "Fecha fin (temporal)", "Resultado roles",
         ])
         # Mantener una tabla por tipo de caso evita columnas temporales vacías
         # en observaciones ordinarias y campos SALAR irrelevantes en temporales.
@@ -151,7 +151,8 @@ def _fila_temporal(observacion, incluir_oficina):
             for texto, color in segmentos
         ])
     fila.extend([esperado, observacion["encontrado"],
-                 observacion["fecha_inicio"], observacion["fecha_fin"]])
+                 observacion["fecha_inicio"], observacion["fecha_fin"],
+                 observacion.get("resultado_roles", "")])
     return fila
 
 

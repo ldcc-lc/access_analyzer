@@ -1,0 +1,331 @@
+
+bdpaborja_fg|Adelaida Borja Corso|adelaida.borja@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpacastro_fg|Adriana Vanesa Castro Estevez|adriana.castro@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpabarrera_fg|Agustin Barrera Rodriguez|agustin.barrera@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpaaveizaga_fg|Alan Angel . Veizaga |alan.veizaga@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpasalazarh_fg|ALBERTO SALAZAR HERRERA|alberto.salazar@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpagalarza_fg|Alejandrina Galarza Fernandez|alejandrina.galarza@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpaacosta_fg|ALEXANDRO ACOSTA CABRERA|alexandro.acosta@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpacaballero_fg|ALONDRA TOPACIO CABALLERO MENDIETA|alondra.caballero@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpasoliz_fg|Alvaro Soliz Siles|alvaro.soliz@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpaveizaga_fg|Ana Maria Veizaga Guzman|ana.veizaga@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpabarreram_fg|ANAHI BARRERA MAMANI|anahi.barrera@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpayucra_fg|ANGELINA CUSTODIA YUCRA YUCRA|angelina.yucra@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpacarlo_fg|ARIANA CAMILA CARLO LOPEZ|ariana.carlo@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpacondoril_fg|Ariel Trifon Condori Lopez |ariel.condori@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpamamanil_fg|ARNOLD MIJAEL MAMANI LOZANO|arnold.mamani@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpbencinas_fg|BEATRIZ CAROLINA ENCINAS BOTELLO|beatriz.encinas@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpbmendoza_fg|Biancka Nickole Mendoza Marquez |biancka.mendoza@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpbchoquetopa_fg|Bladimir Doroteo Choquetopa Martinez |bladimir.choquetopa@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpbmamani_fg|Boris Antonio Mamani Navia|boris.mamani@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpbquisbert_fg|Boris Marcos Quisbert Ramos|boris.quisbert@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpbmiranda_fg|BORIS ROLANDO MIRANDA PEÃ‘A|boris.miranda@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpbsalazarp_fg|BRANDON SALAZAR PARIENTE|brandon.salazar@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpbcueto_fg|BRAULIO NELSON CUETO ZARATE|braulio.cueto@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpbpari_fg|BRAYAN PARI FLORES|brayan.pari@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpcaguirre_fg|CANDELARIA AGUIRRE ZEBALLOS|candelaria.aguirre@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpccubap_fg|CARLOS CARMELO CUBA PACHECO|carlos.cuba@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpcalvarez_fg|CARLOS CRISTIAN ALVAREZ VARGAS|carlos.alvarez@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpccayuba_fg|CARLOS DANIEL CAYUBA|carlos.cayuba@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpcpinto_fg|CARLOS MARCELO PINTO URQUIZU|carlos.pinto@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpcsoleto_fg|CAROL ALEJANDRA SOLETO PALACIOS|carol.soleto@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpchuanapaco_fg|CELIER HUAÃ‘APACO CABRERA|celier.huanapaco@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpccarrasco_fg|CESAR CARRASCO ALANES|cesar.carrasco@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpcfernandez_fg|CESAR GABRIEL FERNANDEZ BOLAÃ‘OS|cesar.fernandez@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpcmartela_fg|CHARO MARTELA MAMANI|charo.martela@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpccallapa_fg|CIMAR CALLAPA FLORES|cimar.callapa@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpcjanco_fg|Cinthia Carla Janco Ramirez|cinthia.janco@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpcrojasb_fg|Cinthia Karina Rojas Barriga|cinthia.rojas@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpcdaza_fg|CIRCE DAZA ANTEZANA|circe.daza@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpcparedesc_fg|CLAUDIA PAREDES CASTRO|claudia.paredes@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpcpaniaguas_fg|CRISTHIAN PANIAGUA SANCHEZ|cristhian.paniagua@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpczelada_fg|CRISTIAN GUIDO ZELADA RODRIGUEZ|cristian.zelada@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpccuba_fg|CRISTIAN OMAR CUBA LIMACHI|cristian.cuba@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpcpacari_fg|CRISTIAN RONALD PACARI CHOQUE|cristian.pacari@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpcrojasbe_fg|CRISTINA ROJAS BESERRA|cristina.rojas@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpdcalcina_fg|DANI GONZALO CALCINA MAMANI|dani.calcina@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpdmendoza_fg|Daniela Marien Mendoza Rosales |daniela.mendoza@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpdibanez_fg|Danitza Clarise Ibañez Mamani|danitza.ibanez@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpdmedrano_fg|DAVID BORIS MEDRANO ACHACATA|david.medrano@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpdmamanic_fg|David Mamani Cama|david.mamani@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpduchurinca_fg|DAVID PASTOR UCHURINCA ILLIMANI|david.uchurinca@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpdcuaquira_fg|DENILSSON CUAQUIRA APAZA|denilsson.cuaquira@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpdzambrana_fg|DENIS ERNESTO ZAMBRANA IRIARTE|denis.zambrana@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpdmiranda_fg|Diana Carolina Miranda Sansuste |diana.miranda@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpdgonzales_fg|DIEGO ALBERTO GONZALES BALDELLON|diego.gonzales@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpdmorales_fg|DIEGO ARMANDO MORALES SANCHEZ|diego.morales@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpdyujra_fg|Diego Manuel Yujra Quispe|diego.yujra@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpdvallejos_fg|DIXSON VALLEJOS MARTINEZ|dixson.vallejos@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpdviveros_fg|DONY VIVEROS RIVAROLA|dony.viveros@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpesegura_fg|Eddy Segura Villegas|eddy.segura@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdperojasb_fg|EDIBERTO GUIDO ROJAS BARRIENTO|ediberto.rojas@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpehannover_fg|EDNER ROGER HANNOVER QUISBERTH|edner.hannover@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpecuizara_fg|EDSON ERNESTO CUIZARA BORGES|edson.cuizara@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpebigabriel_fg|EDUARDO . BIGABRIEL|eduardo.bigabriel@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpealvarezs_fg|EDWIN ALVAREZ SALAZAR|edwin.alvarezs@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpeangulo_fg|Edwin Angulo Camacho|edwin.angulo@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpechauri_fg|EIDY FAVIOLA CHAURI VILLALBA|eidy.chauri@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpecasupa_fg|ELI FROILAN CASUPA ARANA|eli.casupa@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpepaz_fg|ELIANE PAZ RIVERO|eliane.paz@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpemacias_fg|ELIZABET MACIAS ACHACOLLO|elizabet.macias@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdperamirezo_fg|ELIZABETH JAEL RAMIREZ ORTIZ|elizabeth.ramirez@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpesoto_fg|Elizabeth Soto Ramirez |elizabeth.soto@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpehilaquita_fg|ELVA HILAQUITA RUFINO|elva.hilaquita@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpemendoza_fg|ELVIS MENDOZA LOPEZ|elvis.mendoza@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpemuriel_fg|EMILIO MURIEL FERNANDEZ|emilio.muriel@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpearana_fg|ERICK JOSHEP ARANA ARANA|erick.arana@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpefloresm_fg|Esequel Mike Flores Mamani |esequel.flores@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpetejerina_fg|ESMERALDA JHORENI TEJERINA OLARTE|esmeralda.tejerina@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpeanagua_fg|Eulogio Anagua Villafuerte|eulogio.anagua@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpecruzq_fg|Evens David Cruz Quispe|evens.cruz@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpehumiri_fg|EVER LUIS HUMIRI FLORES|ever.humiri@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpemerino_fg|Ever Merino Rojas|ever.merino@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpefloresa_fg|EVO FLORES ANDRADE|evo.flores@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpelopezv_fg|EYNAR MARIO LOPEZ VAQUILA|eynar.lopez@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpeescobar_fg|Ezequiel Ismael Escobar Cori |ezequiel.escobar@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpfkama_fg|Fabio Kama Duran |fabio.kama@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpfchoquec_fg|FABIOLA CHOQUE CHOQUE|fabiola.choque@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpftolaa_fg|FATIMA TOLA AYALA|fatima.tola@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpfvega_fg|FATIMA VEGA LAIME|fatima.vega@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpfvargas_fg|FELIPE GIOVANNI VARGAS MAMANI|felipe.vargas@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpfchacon_fg|Felix Junior Chacon Orozco|felix.chacon@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpfsanabria_fg|FERNANDO ANDRES SANABRIA PEÃ‘ALOZA|fernando.sanabria@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpfsoria_fg|Fernando Eddy Soria Hurtado|fernando.soria@bdp.com.bo|H| 6, 14, 26, 27, 28| Acceso_sistema, Operador BDP Fondo de Garantias, Usuario FG Form. FOGABYSEN, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpfsanjinez_fg|FERNANDO JOSE SANJINEZ GADELLA|fernando.sanjinez@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpfchoque_fg|FLORENTINO SILVERIO CHOQUE MARTINEZ|florentino.choque@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpfperezm_fg|FORTUNATO PEREZ MERIDA|fortunato.perez@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpfcorina_fg|FRANKLIN CORINA MAMANI|franklin.corina@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpfromero_fg|Franz Daniel Romero Rivera|franz.romero@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpffernandezm_fg|FRANZ NIEL FERNANDEZ MIRANDA|franz.fernandezm@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpfsarmiento_fg|Freddy Jeonatan Sarmiento Martinez|freddy.sarmiento@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpfpinto_fg|Freddy Pinto Yucra|freddy.pinto@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpfvallejos_fg|Freddy Vallejos Velasquez |freddy.vallejos@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpfquizaya_fg|Froilan Quizaya Tarqui|froilan.quizaya@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpgpereira_fg|GABRIEL PEREIRA RIBERA|gabriel.pereira@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpgarispe_fg|Gabriela Arispe Garcia|gabriela.arispe@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpgjacinto_fg|Gabriela Jacinto Vela |gabriela.jacinto@bdp.com.bo|H| 6, 14, 26, 27, 28| Acceso_sistema, Operador BDP Fondo de Garantias, Usuario FG Form. FOGABYSEN, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpgortega_fg|GIBRAN YEISON ORTEGA SORUCO|gibran.ortega@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpgllanos_fg|GILMAR LLANOS PEÃƒâ€˜ARANDA|gilmar.llanos@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpgsolano_fg|GINA ESTEFANY SOLANO HURTADO|gina.solano@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpglopezf_fg|GLADYS LOPEZ FLORES|gladys.lopez@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpgsirpa_fg|GONZALO SIRPA LOBO|gonzalo.sirpa@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpgrochag_fg|GRISELDA ROCHA GONZALES|griselda.rocha@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpgyujra_fg|GROVER YUJRA SEGALES|grover.yujra@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpgmamanir_fg|GUADALUPE MARIBEL MAMANI RAMOS|guadalupe.mamani@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpgmamaniv_fg|GUILLERMO MAMANI VILLCA|guillermo.mamaniv@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpgancalle_fg|GUSTAVO ANCALLE MAMANI|gustavo.ancalle@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdphschmidt_fg|Hans Federico Schmidt Perez|hans.schmidt@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdphzunagua_fg|HERLAN EMILIO ZUÃ‘AGUA SORUCO|herlan.zunagua@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdphcervantes_fg|Herman Cervantes Tilcara |herman.cervantes@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdphfermin_fg|Hernan Fermin Salazar|hernan.fermin@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdphcruzr_fg|Hernan Rodrigo Cruz Rodriguez |hernan.cruz@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdphserrano_fg|HEYDI VALERIA SERRANO SANCHEZ|heydi.serrano@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdphgutierrez_fg|HILDA GUTIERREZ ROJAS|hilda.gutierrez@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdphgutierrezm_fg|HUGO ORLANDO GUTIERREZ MOSCOSO|hugo.gutierrez@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpicarballo_fg|INGRID NAZARET CARBALLO MEDINA|ingrid.carballo@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpillave_fg|IRENE LLAVE COLQUE|irene.llave@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpirios_fg|ISAIAS FRANZ RIOS CUSI|isaias.rios@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpicastilloc_fg|ISIDORO HUMBERTO CASTILLO CUELLAR|isidoro.castillo@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpismamani_fg|ISIDRO MAMANI|isidro.mamani@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpilujan_fg|IVAN CARLOS LUJAN LLANOS|ivan.lujan@bdp.com.bo|H|6| Acceso_sistema
+bdpivallejos_fg|IVAN VALLEJOS AGUILAR|ivan.vallejos@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpivelardes_fg|IVER VELARDES KUHN|iver.velardes@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjmamaniv_fg|Jaime Mamani Vargas|jaime.mamani@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjzambrana_fg|JAIME MICHEL ZAMBRANA OLGUIN|jaime.zambrana@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjescudero_fg|JAIRO VLADIMIR ESCUDERO RODAS|jairo.escudero@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjverduguez_fg|Jesus Sideney Verduguez Soto|jesus.verduguez@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjterrazas_fg|Jhaneth Terrazas Rojas|jhaneth.terrazas@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjmirandaq_fg|JHENNY LIZETH MIRANDA QUISPE|jhenny.miranda@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjchoque_fg|Jhonny . Choque|jhonny.choque@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjtancara_fg|JHONNY FELIPE TANCARA CHAVEZ|jhonny.tancara@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjtorrico_fg|JHOVANA TORRICO ORELLANA|jhovana.torrico@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjalbarracinm_fg|JOAQUIN ALFONSO ALBARRACIN MURILLO|joaquin.albarracin@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjquispec_fg|JOAQUIN QUISPE CONDORI|joaquin.quispe@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjjimenezh_fg|JOEL CHARLI JIMENEZ HUAYHUATA|joel.jimenez@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjmuriel_fg|JOEL FERNANDO MURIEL ZARATE|joel.muriel@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjpadilla_fg|JOEL NELSON PADILLA HERING|joel.padilla@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjapazas_fg|JOEL PABLO APAZA SANCHEZ|joel.apaza@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjvasquezr_fg|JOHN ERICK VASQUEZ RIVERA|john.vasquez@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjticona_fg|Johnny Martin Ticona Salinas|johnny.ticona@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjrivero_fg|JORGE ENRIQUE RIVERO NUÑEZ|jorge.rivero@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjherrera_fg|JORGE HERRERA ORIAS|jorge.herrera@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjlozam_fg|JORGE LUIS LOZA MAMANI|jorge.loza@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjespinozaf_fg|JORGE MARIO ESPINOZA FARRO|jorge.espinoza@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjfernandezp_fg|JOSE CARLOS FERNANDEZ POZO|jose.fernandez@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjperezv_fg|JOSE DIEGO PEREZ VARGAS|jose.perez@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjtastaca_fg|JOSE EDUARDO TASTACA VASQUEZ|jose.tastaca@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjarce_fg|Jose Esteban Arce Sanchez|jose.arce@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjvalverde_fg|Jose Guido Valverde Claure|jose.valverde@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjmontoya_fg|JOSE LUIS MONTOYA ARAMAYO|jose.montoya@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjoro_fg|JOSE LUIS ORO BALDIVIEZO|jose.oro@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjrengel_fg|JOSE LUIS RENGEL ZELADA|jose.rengel@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjvillca_fg|JOSE LUIS VILLCA COCHI|jose.villca@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjyanez_fg|JOSE LUIS YAÑEZ MONTECINOS|jose.yanez@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjmirandal_fg|JOSE PABLO MIRANDA LAZO|jose.miranda@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjortizc_fg|JOSE ROGER ORTIZ CAMPOS|jose.ortiz@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjvillarroel_fg|Josue Villarroel Cayo|josue.villarroel@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjfuentesm_fg|JUAN BAUTISTA FUENTES MERINO|juan.fuentes@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjcalla_fg|JUAN CARLOS CALLA MAMANI|juan.calla@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjcanaza_fg|JUAN CARLOS CANAZA RODRIGUEZ|juan.canaza@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjcflores_fg|JUAN CARLOS FLORES RODRIGUEZ|juan.flores@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjjimenezc_fg|JUAN CARLOS JIMENEZ CAYOJA|juan.jimenezc@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjcmiranda_fg|JUAN CARLOS MIRANDA QUEZADA|juan.miranda@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjrodriguezm_fg|JUAN CARLOS RODRIGUEZ MENDEZ|juan.rodriguez@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjcondoric_fg|JUAN CONDORI COLQUE|juan.condoric@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjcardozob_fg|JUAN PABLO CARDOZO BELTRAN|juan.cardozo@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjkama_fg|Juan Sebastian Kama Alvarado|juan.kama@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpjurodriguez_fg|Justino . Rodriguez|justino.rodriguez@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpkgutierrez_fg|KAREN ZAYDA GUTIERREZ BENITO|karen.gutierrez@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpkescobar_fg|KARENT HASEL ESCOBAR AGREDA|karent.escobar@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpkergueta_fg|KARLA FELIPA ERGUETA MACHICADO|karla.ergueta@bdp.com.bo|H| 6, 14, 26, 27, 28| Acceso_sistema, Operador BDP Fondo de Garantias, Usuario FG Form. FOGABYSEN, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpkaldana_fg|KARLA LORENA ALDANA FLORES|karla.aldana@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpkflores_fg|Keinan Flores Tarquino|keinan.flores@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdplmaraz_fg|LEIDY MARAZ PANTOJA|leidy.maraz@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdplhinojosa_fg|Leny Hinojosa Ururi |leny.hinojosa@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdplpezoa_fg|Leoncio Dagner Pezoa Caupi |leoncio.pezoa@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdplpozo_fg|Lesly Pozo Oliva|lesly.pozo@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdplperalta_fg|LIBYA PERALTA CRUZ|libya.peralta@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdplapaza_fg|LIDIO APAZA LIZARRAGA|lidio.apaza@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdplsompero_fg|LIDIO JUAN SOMPERO CAPIONA|lidio.sompero@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdplfarell_fg|LILIANA FARELL PEÑA|liliana.farell@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdplsantalla_fg|LISCIEN MARIELA SANTALLA ANCE|liscien.santalla@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdplvargas_fg|Lizbeth Vargas Olivera|lizbeth.vargas@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdplzeballos_fg|LOIDA NOEMI ZEBALLOS SOSA DE RODRIGUEZ|loida.zeballos@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdplburela_fg|LORENA BURELA CLAROS|lorena.burela@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdplcopa_fg|Lourdes Gabriela Copa Poma |lourdes.copa@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdplpaucarap_fg|LOURDES GABRIELA PAUCARA POMA|lourdes.paucara@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdplmamanim_fg|LOURDES MAMANI MAMANI|lourdes.mamanim@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdplollisco_fg|Lourdes Ollisco Choque |lourdes.ollisco@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdplhuallpa_fg|Lucia Ana Huallpa Valencia|lucia.huallpa@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdplloayza_fg|LUCIA JASMINE LOAYZA GARNICA|lucia.loayza@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpllucana_fg|LUIS ALFREDO LUCANA FERNANDEZ|luis.lucana@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdplterceros_fg|Luis Andres . Terceros|luis.terceros@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpfrojas_fg|Luis Fanor Rojas Montero|fanor.rojas@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdplnina_fg|LUIS FERNANDO NINA CORINA|luis.nina@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdplsoliz_fg|Lumberg Soliz Aguilera|lumberg.soliz@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpmcruzt_fg|Magaly Cruz Ticlla |magaly.cruz@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpmaban_fg|Marcelino . Aban|marcelino.aban@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpmmaine_fg|MARCIA MAINE SANTOS|marcia.maine@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpmmujica_fg|Marco Andy Mujica Condori |marco.mujica@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpmtorricov_fg|Marco Torrico Villarroel|marco.torrico@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpmduran_fg|MARCOS EVER . DURAN|marcos.duran@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpmpascual_fg|Marcos Pascual Villegas|marcos.pascual@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpmquinteros_fg|Maria Azucena Quinteros Gonzales |maria.quinteros@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpmcopa_fg|MARIA COPA GONZALES|maria.copa@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpmflores_fg|MARIA ESTHER FLORES URQUIDI|maria.flores@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpmrodrigueza_fg|MARIA FERNANDA RODRIGUEZ AZOGUE|maria.rodrigueza@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpmpuma_fg|MARIBEL PUMA CAMACHO|maribel.puma@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpmrivera_fg|Mariela Cinthya Rivera Gareca|mariela.rivera@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpmmamanim_fg|MARIELA MAMANI MERCADO|mariela.mamani@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpmmenacho_fg|Maritza Eliana Menacho Quispe |maritza.menacho@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpmautalio_fg|MARLENE MAIDA AUTALIO CHURA|marlene.autalio@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpmsurci_fg|MARLENE SURCI SANCHEZ|marlene.surci@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpmpaco_fg|Maximo Paco Mamani|maximo.paco@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpmmartinezv_fg|MELISA MARTINEZ VARGAS|melisa.martinez@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpmcuevas_fg|MELVA YADIRA CUEVAS MIRABAL|melva.cuevas@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpmponces_fg|MENA MARIZOL PONCE SALINAS|mena.ponce@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpmdavila_fg|MERCED NELSON DAVILA MAMANI|merced.davila@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpmquispeg_fg|MICHAEL QUISPE GONZALES|michael.quispe@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpmalvarezs_fg|MIGUEL ANGEL ALVAREZ SOSSA|miguel.alvarez@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpmdiazp_fg|MIGUEL ANGEL DIAZ POQUECHOQUE|miguel.diazp@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpmramos_fg|Miguel Angel Ramos Tellez|miguel.ramos@bdp.com.bo|H| 6, 14, 26, 27, 28| Acceso_sistema, Operador BDP Fondo de Garantias, Usuario FG Form. FOGABYSEN, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpmnarvaezq_fg|MIKAELA ARIELA NARVAEZ QUISPE|mikaela.narvaez@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpmhuanca_fg|Mike Junior Huanca Villegas |mike.huanca@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpmherbas_fg|Milena Esther Herbas Soza|milena.herbas@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpmfernandezl_fg|Moises Fernandez Llanos|moises.fernandez@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpmyucras_fg|MOISES YUCRA SEGURA|moises.yucra@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpnchambi_fg|NATIVIDAD AGUSTINA CHAMBI PEREIRA|natividad.chambi@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpnlopez_fg|NEHIMIAS TITO LOPEZ VILLCA|nehimias.lopez@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpnbarrios_fg|NELSON RAMON BARRIOS CASTILLO|nelson.barrios@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpnmondaqui_fg|NINOSKA JOSCELIN MONDAQUI MARIN|ninoska.mondaqui@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpntarihuma_fg|Ninoska Tarihuma Claros|ninoska.tarihuma@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpncamacho_fg|NOBEL CAYO CAMACHO ROCHA|nobel.camacho@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpngareca_fg|NOE FERNANDO GARECA CHINCHILA|noe.gareca@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpncallel_fg|NOEMI CALLE LAIME|noemi.calle@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpodelgadillo_fg|Olga . Delgadillo|olga.delgadillo@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpolarico_fg|Omar Larico Chura|omar.larico@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpojuanes_fg|ORLANDO JOSUE JUANES HEREDIA|orlando.juanes@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdppdelgadog_fg|PABLO DANIEL DELGADO GONZALES|pablo.delgadog@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdppalvares_fg|PAMELA ROSARIO ALVARES CABRERA|pamela.alvares@bdp.com.bo|H| 6, 14, 26| Acceso_sistema, Operador BDP Fondo de Garantias, Usuario FG Form. FOGABYSEN
+bdppcardozo_fg|Paola Angela Cardozo Mendoza|paola.cardozo@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdppfuentesc_fg|PATRICIA IVETTE FUENTES CHAVARRIA|patricia.fuentes@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpphuariste_fg|PAULA HUARISTE OCHOA|paula.huariste@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpppaton_fg|Paula Rita Paton Navarro|paula.paton@bdp.com.bo|H| 6, 14, 26, 27, 28| Acceso_sistema, Operador BDP Fondo de Garantias, Usuario FG Form. FOGABYSEN, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdppgoytia_fg|Paulino Goytia Rios|paulino.goytia@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdppacebedo_fg|Peggy Acebedo Rivera|peggy.acebedo@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdprayala_fg|RAUL AYALA ALCON|raul.ayala@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdprbalderas_fg|RAUL ENRIQUE BALDERAS VALDA|raul.balderas@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdprvargasc_fg|Raymundo Vargas Choque|raymundo.vargas@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdprcruzo_fg|REINALDO CRUZ OCHOA|reinaldo.cruz@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdprjorgin_fg|RENE FERNANDO JORGIN COCA|rene.jorgin@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdprlopezs_fg|RENE MARCELO LOPEZ SANCHEZ|rene.lopez@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdprquevedo_fg|REYNALDO QUEVEDO ALCAZAR|reynaldo.quevedo@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdprvillegas_fg|Reynaldo Villegas Fernandez|reynaldo.villegas@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdprandia_fg|RICARDO AUGUSTO ANDIA ALVAREZ|ricardo.andia@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdprperezl_fg|RINA PEREZ LIZARAZU|rina.perez@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdprapaza_fg|Rinel Apaza Divapuri|rinel.apaza@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdprgutierrezq_fg|RODOLFO GUTIERREZ QUISPE|rodolfo.gutierrezq@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdprcruzd_fg|RODRIGO ANGEL CRUZ DOMINGUEZ|rodrigo.cruz@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdprmarina_fg|RODRIGO MARIN AYALA|rodrigo.marin@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdprsiles_fg|RODRIGO SILES RODRIGUEZ|rodrigo.siles@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdprtintaya_fg|RODRIGO TINTAYA VILLCA|rodrigo.tintaya@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdprcampos_fg|Rogelio Campos Canaza|rogelio.campos@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdprrios_fg|Roger Henry Rios Zurita|roger.rios@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdprhuiza_fg|Rolando Huiza Mentata|rolando.huiza@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdprsalazarc_fg|Roli Eustaquio Salazar Chinari|roli.salazar@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdprperezc_fg|RONALD AYRTHON PEREZ CHOQUE|ronald.perez@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdprescalantem_fg|RONALD ESCALANTE MARTINEZ|ronald.escalante@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdprarroyo_fg|RONALDO ARROYO CHAMO|ronaldo.arroyo@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdprsegovia_fg|ROXANA EVELIN SEGOVIA CALZADILLA|roxana.segovia@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdprcosme_fg|ROXANA VANEZA COSME TRIGUERO|roxana.cosme@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpracsama_fg|Ruben Acsama Ancasi|ruben.acsama@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdprtapiag_fg|RUBEN TAPIA GARCIA|ruben.tapia@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdprmamani_fg|Rudy Mamani Huaras|rudy.mamani@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdprpacha_fg|RULLY PACHA MAURI|rully.pacha@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdprroca_fg|Ruth Mary Roca Oliva|ruth.roca@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdprgutierrez_fg|RUTH NOEMI GUTIERREZ SANCHEZ|ruth.gutierrez@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpssapana_fg|SANDIVEL VALQUIDIA SAPANA OCHOA|sandivel.sapana@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpsfloresc_fg|SANTIAGO RICARDO FLORES CONDORI|santiago.flores@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpslopezp_fg|Santos Lopez Panozo|santos.lopezp@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpsrua_fg|SARA MARIA RUA ESPINOZA|sara.rua@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpsbellido_fg|SERGIO BELLIDO CONCHARI|sergio.bellido@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpslobo_fg|Sergio Brayan Lobo Huarachi |sergio.lobo@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpstorres_fg|SERGIO CAMILO TORRES UGARTE|sergio.torres@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpsvidal_fg|SERGIO MAURICIO VIDAL LOPEZ|sergio.vidal@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpscespedes_fg|SHERLEY GEOVANA CESPEDES SANCHEZ|sherley.cespedes@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpshuayhuac_fg|SILVIA EVA HUAYHUA COAQUIRA|silvia.huayhua@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpsfloresg_fg|SILVIA FLORES GUARAYO|silvia.flores@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpsramos_fg|SILVIA KARINA RAMOS QUINTEROS|silvia.ramos@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpstorrejon_fg|SILVIA TORREJON ALBORNOZ|silvia.torrejon@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpsmamani_fg|SONIA KATTY MAMANI HUALLPA|sonia.mamani@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpsbustillos_fg|STEPHANI INGRID BUSTILLOS VELA|stephani.bustillos@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpsserrudo_fg|SUELEN LORENA SERRUDO MONTIEL|suelen.serrudo@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdptberdeja_fg|TATIANA BELEN BERDEJA MAMANI|tatiana.berdeja@bdp.com.bo|H| 6, 28| Acceso_sistema, Usuario FG Form. FA-BDP
+bdpvgutierrezg_fg|VEIMAR GUTIERREZ GUZMAN|veimar.gutierrez@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpvortiz_fg|VICENTE FERNANDO ORTIZ RIVERA|vicente.ortiz@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpvvargaso_fg|VICENTE VARGAS ORTIZ|vicente.vargas@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpvguzmanc_fg|VICTOR HUGO GUZMAN CISNEROS|victor.guzman@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpvmallcu_fg|VICTOR MOISES MALLCU HUAYLLA|victor.mallcu@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpvpaco_fg|VICTOR PACO CUENCA|victor.paco@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpvticona_fg|Victor Ticona Rodriguez |victor.ticona@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpvserrano_fg|Victoria Cintia Serrano Berazain|victoria.serrano@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpvguzmanf_fg|VIVIANA GUZMAN FERREL|viviana.guzmanf@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpvhilari_fg|VIVIANA HILARI COAQUIRA|viviana.hilari@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpvmoron_fg|VLADIMIR MORON HIDALGO|vladimir.moron@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpwpadilla_fg|WALTER PADILLA PEREZ|walter.padilla@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpwmamanif_fg|WILFREDO WILLIAMS MAMANI FIGUEROA|wilfredo.mamani@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpwcallizaya_fg|WILLY QUINTIN CALLIZAYA MAMANI|willy.callizaya@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpwquispec_fg|WILLY VLADIMIR QUISPE CALLE|willy.quispe@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpwmirandah_fg|WILSON AGUSTIN MIRANDA HUALLPA|wilson.miranda@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpwcanaviri_fg|Wilson Canaviri Gamboa|wilson.canaviri@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpwcruz_fg|WILSON CRUZ JAVIER|wilson.cruz@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpxapaza_fg|XIMENA DEYSI APAZA MACHACA|ximena.apaza@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpycruzb_fg|YAMILE NATALY CRUZ BONIFAZ|yamile.cruz@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpyromero_fg|YOBANA ROMERO HILARION|yobana.romero@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpycuellar_fg|YOHAN SANDERS CUELLAR RODRIGUEZ|yohan.cuellar@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpyoflores_fg|YONATHAN FLORES .|yonathan.flores@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpymelendres_fg|YONY MELENDRES JALDIN|yony.melendres@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpycruz_fg|YOSELIN CRUZ LEON|yoselin.cruz@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpyyohari_fg|YULISSE YOHARI TECO|yulisse.yohari@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpzmamani_fg|ZENON MAMANI ARI|zenon.mamani@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
+bdpzcaceres_fg|ZULMA CACERES CUELLAR|zulma.caceres@bdp.com.bo|H| 6, 27, 28| Acceso_sistema, Usuario FG Form. FOGADIN, Usuario FG Form. FA-BDP
